@@ -1,0 +1,143 @@
+{
+  "spec": "SPEC-UI-CLEANUP-POLISH-V1",
+  "slice_label": "TRAIN_FIT (2019-01..10) → VALIDATION (2020-01..04)",
+  "reference_split": "TRAIN_FIT",
+  "reference_period": "2019-01..2019-10",
+  "evaluation_split": "VALIDATION",
+  "evaluation_period": "2020-01..2020-04",
+  "test_rows": 0,
+  "num_bins": 10,
+  "thresholds": {
+    "warning": 0.1,
+    "critical": 0.25
+  },
+  "status": "MODERATE_SHIFT",
+  "rows": 226794,
+  "total_features": 134,
+  "stable_count": 118,
+  "warning_count": 6,
+  "critical_count": 10,
+  "mean_csi": 0.1848,
+  "max_csi": 4.446,
+  "top_drifting_features": [
+    {
+      "feature": "has_tax_records",
+      "csi": 4.446029,
+      "status": "SIGNIFICANT_DRIFT",
+      "missing_rate": 0.0,
+      "baseline_missing_rate": 0.0
+    },
+    {
+      "feature": "tax_employer_distinct_count",
+      "csi": 4.151368,
+      "status": "SIGNIFICANT_DRIFT",
+      "missing_rate": 0.0,
+      "baseline_missing_rate": 0.0
+    },
+    {
+      "feature": "tax_employer_pmt_max",
+      "csi": 3.322642,
+      "status": "SIGNIFICANT_DRIFT",
+      "missing_rate": 1.0,
+      "baseline_missing_rate": 0.5141
+    },
+    {
+      "feature": "tax_employer_pmt_mean",
+      "csi": 3.322203,
+      "status": "SIGNIFICANT_DRIFT",
+      "missing_rate": 1.0,
+      "baseline_missing_rate": 0.5141
+    },
+    {
+      "feature": "tax_record_count",
+      "csi": 3.103034,
+      "status": "SIGNIFICANT_DRIFT",
+      "missing_rate": 0.0,
+      "baseline_missing_rate": 0.0
+    },
+    {
+      "feature": "cba_closed_monthly_instalment_mean",
+      "csi": 0.76124,
+      "status": "SIGNIFICANT_DRIFT",
+      "missing_rate": 0.1336,
+      "baseline_missing_rate": 0.513
+    },
+    {
+      "feature": "cba_closed_credit_purpose_distinct_count",
+      "csi": 0.744557,
+      "status": "SIGNIFICANT_DRIFT",
+      "missing_rate": 0.0,
+      "baseline_missing_rate": 0.0
+    },
+    {
+      "feature": "cba_record_count",
+      "csi": 0.736571,
+      "status": "SIGNIFICANT_DRIFT",
+      "missing_rate": 0.0,
+      "baseline_missing_rate": 0.0
+    },
+    {
+      "feature": "cba_closed_status_distinct_count",
+      "csi": 0.725413,
+      "status": "SIGNIFICANT_DRIFT",
+      "missing_rate": 0.0,
+      "baseline_missing_rate": 0.0
+    },
+    {
+      "feature": "cba_closed_total_amount_max",
+      "csi": 0.675667,
+      "status": "SIGNIFICANT_DRIFT",
+      "missing_rate": 0.1566,
+      "baseline_missing_rate": 0.5287
+    }
+  ],
+  "temporal_trend": [
+    {
+      "period": "2020-01",
+      "rows": 86750,
+      "total_features": 134,
+      "stable_count": 121,
+      "warning_count": 3,
+      "critical_count": 10,
+      "mean_csi": 0.1691,
+      "max_csi": 4.446
+    },
+    {
+      "period": "2020-02",
+      "rows": 75183,
+      "total_features": 134,
+      "stable_count": 116,
+      "warning_count": 8,
+      "critical_count": 10,
+      "mean_csi": 0.1966,
+      "max_csi": 4.446
+    },
+    {
+      "period": "2020-03",
+      "rows": 60748,
+      "total_features": 134,
+      "stable_count": 107,
+      "warning_count": 17,
+      "critical_count": 10,
+      "mean_csi": 0.2113,
+      "max_csi": 4.446
+    },
+    {
+      "period": "2020-04",
+      "rows": 4113,
+      "total_features": 134,
+      "stable_count": 110,
+      "warning_count": 14,
+      "critical_count": 10,
+      "mean_csi": 0.2022,
+      "max_csi": 4.446
+    }
+  ],
+  "sources": {
+    "X_train_fit_v2.parquet": "f012285a412221db41fb588dd0458733b592bfe39e4acac384ff924f1bb5ba05",
+    "y_train_fit_v2.parquet": "2488f6b599382066fb5d8e0d3dc1782754cf60ed06d922df039f9bdaefc88934",
+    "X_validation_v2.parquet": "af89a3da68455aaa3ddc64091e4763caf5346307335a1e29dc7396447c85db7f",
+    "y_validation_v2.parquet": "b4d1324803e3067610e3b1c8feb802b584d1c9c4303d1fdc921e1a8c973068f6",
+    "feature_list.json": "ad865b0d5396b869c3c55d856a64ee9871ede1a04e09f06f26cc621420e6be2d"
+  }
+}

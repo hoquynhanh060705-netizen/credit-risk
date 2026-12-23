@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "reference_id": "reference_train_v2",
+  "psi_warning": 0.1,
+  "psi_critical": 0.25,
+  "quantile_bins": 10,
+  "rare_category_min_share": 0.001,
+  "epsilon": 1e-06,
+  "sparse_missingness_only_at": 0.95,
+  "exclude_missingness_above": 0.995,
+  "near_constant_share": 0.995,
+  "minimum_observed": 200,
+  "summary_rule": "max_severity",
+  "alert_interpretation": "Distribution shift only; not model performance or customer risk",
+  "drift_blocks_pipeline": false,
+  "feature_threshold_policy": "train_weekly_envelope",
+  "feature_threshold_overrides": {},
+  "threshold_artifact": "storage://05_artifacts/reports/monitoring/drift/reference_train_v2_thresholds_v1.json",
+  "threshold_sha256": "cedabf8c7c6c4eb729cf984c5fd3de8ef220e9c20038386650b342d7c03a046e",
+  "output_root": "storage://05_artifacts/reports/monitoring/drift/reports"
+}

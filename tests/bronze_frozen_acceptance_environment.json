@@ -1,0 +1,125 @@
+{
+  "recorded_at": "2026-10-31T00:13:09.947086+07:00",
+  "role": "Independent Reviewer; acceptance tests only; no implementation changes",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\Quynh Anh\\Desktop\\\u0110A2\\Credit Risk\\.venv\\Scripts\\python.exe",
+  "os": "Windows-11-10.0.26100-SP0",
+  "dependencies": {
+    "duckdb": "1.5.6",
+    "pytest": "9.1.1",
+    "pyarrow": "25.0.1",
+    "PyYAML": "6.0.3",
+    "psutil": "7.2.2",
+    "numpy": "2.5.3"
+  },
+  "git_commit": "219e05687ce9148ba9acc6d6a8ca5d03a030982a",
+  "working_tree_note": "Commit alone does not identify uncommitted implementation; file SHA256 snapshots below are authoritative for this test run.",
+  "git_status_scoped": [
+    "?? src/credit_risk/ingestion/",
+    "?? tests/integration/test_bronze_frozen_acceptance.py"
+  ],
+  "pytest_command": ".venv/Scripts/python.exe -B -m pytest tests/integration/test_bronze_frozen_acceptance.py --basetemp=scratch/bronze_frozen_acceptance_20261031 --junitxml=scratch/bronze_frozen_acceptance_20261031.xml -q --tb=short",
+  "pytest_exit_code": 1,
+  "results": {
+    "red": 13,
+    "pass": 6,
+    "total": 19
+  },
+  "test_results": [
+    {
+      "test": "test_h01_list_does_not_certify_corrupt_payload",
+      "result": "RED"
+    },
+    {
+      "test": "test_h01_retry_rejects_tampered_manifest_without_resealing",
+      "result": "RED"
+    },
+    {
+      "test": "test_h01_verifier_checks_metadata_against_payload",
+      "result": "RED"
+    },
+    {
+      "test": "test_h02_racing_writer_cannot_be_overwritten",
+      "result": "RED"
+    },
+    {
+      "test": "test_h05_missing_requested_partition_rejects_commit[SINGLE_TABLE]",
+      "result": "RED"
+    },
+    {
+      "test": "test_h05_missing_requested_partition_rejects_commit[EXPLICIT_BATCH]",
+      "result": "RED"
+    },
+    {
+      "test": "test_h05_missing_requested_partition_rejects_commit[FULL_DATASET]",
+      "result": "RED"
+    },
+    {
+      "test": "test_h05_complete_scope_accepts_exact_inventory[SINGLE_TABLE]",
+      "result": "PASS"
+    },
+    {
+      "test": "test_h05_complete_scope_accepts_exact_inventory[EXPLICIT_BATCH]",
+      "result": "PASS"
+    },
+    {
+      "test": "test_h05_complete_scope_accepts_exact_inventory[FULL_DATASET]",
+      "result": "PASS"
+    },
+    {
+      "test": "test_h05_explicit_missing_only_file_is_not_success",
+      "result": "RED"
+    },
+    {
+      "test": "test_duplicate_logical_destination_requires_matching_checksum[conflicting]",
+      "result": "RED"
+    },
+    {
+      "test": "test_duplicate_logical_destination_requires_matching_checksum[identical]",
+      "result": "PASS"
+    },
+    {
+      "test": "test_schema_contract_is_enforced_by_ingestion[case_id_type]",
+      "result": "RED"
+    },
+    {
+      "test": "test_schema_contract_is_enforced_by_ingestion[target_type]",
+      "result": "RED"
+    },
+    {
+      "test": "test_schema_contract_is_enforced_by_ingestion[missing_date]",
+      "result": "RED"
+    },
+    {
+      "test": "test_schema_contract_is_enforced_by_ingestion[missing_target]",
+      "result": "PASS"
+    },
+    {
+      "test": "test_schema_contract_is_enforced_by_ingestion[missing_case_id]",
+      "result": "PASS"
+    },
+    {
+      "test": "test_retry_dry_run_preserves_success_marker_and_all_bytes",
+      "result": "RED"
+    }
+  ],
+  "file_sha256": {
+    "tests/integration/test_bronze_frozen_acceptance.py": "26d47a70dfc61f8fddffb190c89d139b5e1b34ae5a8b27dd207ea568c0ef9588",
+    "src/credit_risk/ingestion/__init__.py": "af017092e6499b3048ced2fc65220830a8db7d240aa23ff3bfceb31817b11edf",
+    "src/credit_risk/ingestion/cli.py": "f9374b0038e0fc7c4d23dad4401651ba7b5404c24f8738e8ca738ed007e4cf02",
+    "src/credit_risk/ingestion/discovery.py": "0245423c65ccf8a1c7a85e756eb1d24ecdee12f7ba54f9ea3db89af3d9313751",
+    "src/credit_risk/ingestion/pipeline.py": "8c5ef6906fce1484c847a9f6bb219c5de0a1c8dcc53c03b07a086443282891fb",
+    "src/credit_risk/ingestion/validation.py": "302f4f53548da63f4cd05959d82dbfc83ef858beca59bf2c1d17c1caa03a1af2",
+    "src/credit_risk/ingestion/verification.py": "6ea37c5433a42ed5370834b3a92374d3299498a59c454ca5a6e7f9e75b605fe7",
+    "src/credit_risk/common/storage.py": "e560f725c7a3d950f7565bef2ac2cefd593fe752171d4a75d0cf6effee6f26e1",
+    "pyproject.toml": "7561d46deecaf825d0583d81f91dcd3e95e6d148f5aa023c8c890fd797dccee3"
+  },
+  "junit_path": "scratch/bronze_frozen_acceptance_20261031.xml",
+  "junit_sha256": "4d886030cc228fbd9a545e2c72eacb2f5f06c9caf49847ff523f4aa8ecf56c14",
+  "scope_contract": {
+    "SINGLE_TABLE": "table_filter logical table string: all TRAIN partitions of that table",
+    "EXPLICIT_BATCH": "table_filter exact destination filename list: all and only declared files",
+    "FULL_DATASET": "table_filter=None: all 32 TRAIN partitions/17 tables in this synthetic TRAIN-only dataset; no claim about real TEST coverage"
+  },
+  "race_injection": "shutil.copy2 boundary simulates another writer publishing after existence check; hook must execute. If publication is refactored, preserve this interleaving and assertions when adapting hook."
+}

@@ -1,0 +1,9 @@
+# Generated file compared byte-for-byte by tests/unit/test_ui_research_snapshot.py: keep LF on every checkout (core.autocrlf=true).
+frontend/src/data/researchSnapshot.ts text eol=lf
+
+# Gold pit1 (DEC-EXP-019): SHA-256-pinned artifacts are stored and checked out byte for byte (core.autocrlf=true must not touch them).
+docs/handoffs/gold_pit1_*.json -text
+docs/handoffs/cr_gold_pit1_candidate.json -text
+docs/handoffs/GOLD_PIT1_IMPLEMENTATION_HANDOFF.md -text
+models/challenger_v5/gold_pit1/** -text
+reports/experiments/gold_pit1/** -text

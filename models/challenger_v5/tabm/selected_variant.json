@@ -1,0 +1,57 @@
+{
+  "spec_id": "SPEC-E04-TABM-V1",
+  "selected_variant": "tabm_mini_ple",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mode": "full",
+  "selection_metric": "mean_train_stop_roc_auc_over_seeds",
+  "train_stop_roc_auc": {
+    "plain_mlp": {
+      "mean": 0.76959,
+      "std": 0.000742,
+      "n": 3
+    },
+    "tabm_mini": {
+      "mean": 0.773474,
+      "std": 0.000267,
+      "n": 3
+    },
+    "tabm_mini_ple": {
+      "mean": 0.779054,
+      "std": 0.000683,
+      "n": 3
+    }
+  },
+  "representative_seed": 42,
+  "runs": {
+    "42": {
+      "weights_file": "tabm_model_tabm_mini_ple_seed42.pt",
+      "prediction_files": {
+        "train_stop": "predictions_train_stop_tabm_mini_ple_seed42.parquet",
+        "validation": "predictions_validation_tabm_mini_ple_seed42.parquet"
+      }
+    },
+    "43": {
+      "weights_file": "tabm_model_tabm_mini_ple_seed43.pt",
+      "prediction_files": {
+        "train_stop": "predictions_train_stop_tabm_mini_ple_seed43.parquet",
+        "validation": "predictions_validation_tabm_mini_ple_seed43.parquet"
+      }
+    },
+    "44": {
+      "weights_file": "tabm_model_tabm_mini_ple_seed44.pt",
+      "prediction_files": {
+        "train_stop": "predictions_train_stop_tabm_mini_ple_seed44.parquet",
+        "validation": "predictions_validation_tabm_mini_ple_seed44.parquet"
+      }
+    }
+  },
+  "preprocessor": {
+    "meta": "preprocessor_meta.json",
+    "arrays": "preprocessor_arrays.npz"
+  },
+  "timestamp_utc": "2026-11-20T17:31:38.338524+00:00"
+}

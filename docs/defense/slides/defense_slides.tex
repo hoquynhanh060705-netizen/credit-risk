@@ -1,0 +1,1250 @@
+\documentclass[t, aspectratio=169, 10pt]{beamer}
+\usepackage[utf8]{vietnam}
+\usepackage{amsthm,amsmath,amssymb,mathtools}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc, fit}
+
+% --- CẤU HÌNH LỀ THEO TEMPLATE HUST ---
+\def\slideContentLeftMargin{0.60cm}
+\def\slideContentRightMargin{0.60cm}
+\def\hustHeaderHeight{0.92cm}
+\def\slideContentTopPadding{0.10cm}
+\def\slideContentBotMargin{1.20cm}
+
+% Giữ nguyên hệ thống thiết kế HUST Beamer (màu xanh dương kỹ thuật, 16:9)
+\usepackage[blue, 169]{beamerthemeHUST}
+
+% --- BẢNG MÀU NHẤT QUÁN ---
+\definecolor{hustdark}{HTML}{0b2e4f}
+\definecolor{hustred}{HTML}{ce1628}
+\definecolor{hustteal}{HTML}{0f766e}
+\definecolor{hustamber}{HTML}{b45309}
+\definecolor{hustslate}{HTML}{475569}
+\definecolor{hustbg}{HTML}{f1f5f9}
+\definecolor{hustredbg}{HTML}{fff1f2}
+\definecolor{husttealbg}{HTML}{f0fdfa}
+\definecolor{hustamberbg}{HTML}{fffbeb}
+
+% --- TÙY CHỈNH KHỐI HIỂN THỊ SẠCH, THOÁNG ---
+\setbeamercolor{block title}{bg=hustprimary, fg=white}
+\setbeamercolor{block body}{bg=hustbg, fg=black!90}
+\setbeamercolor{block title alerted}{bg=hustred, fg=white}
+\setbeamercolor{block body alerted}{bg=hustredbg, fg=black!90}
+\setbeamercolor{block title example}{bg=hustteal, fg=white}
+\setbeamercolor{block body example}{bg=husttealbg, fg=black!90}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize item}{\color{hustprimary}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{hustslate}--}
+
+% Giữ lại \srcnote cho phụ lục không chỉnh sửa và các ghi chú nguồn gọn
+\newcommand{\srcnote}[1]{%
+	\begin{tikzpicture}[remember picture, overlay]
+		\node[anchor=south east, xshift=-1.10cm, yshift=0.14cm] at (current page.south east) {%
+			\tiny\color{hustslate}\textit{Nguồn: #1}%
+		};
+	\end{tikzpicture}%
+}
+
+% Hộp thẻ phẳng nhẹ giúp đa dạng bố cục (tránh lặp khung xanh-đỏ)
+\newenvironment{softcard}[2][hustprimary]{%
+	\begin{tikzpicture}
+		\node[draw=#1!35, fill=hustbg!70, rounded corners=4pt, inner sep=5pt, text width=\linewidth-12pt, align=left] \bgroup
+		{\small\bfseries\color{#1}#2}\par\vspace{2pt}\footnotesize
+}{%
+		\egroup;
+	\end{tikzpicture}
+}
+
+% --- CĂN CHỈNH TRANG BÌA (GIỮ NGUYÊN TEMPLATE) ---
+\renewcommand{\titlePageTitleX}{-0.35cm}
+\renewcommand{\titlePageTitleY}{0.10cm}
+\renewcommand{\hustTitleAlign}{\alignLeft}
+\renewcommand{\hustSubtitleAlign}{\alignLeft}
+\renewcommand{\hustAuthorAlign}{\alignLeft}
+\renewcommand{\hustInstAlign}{\alignLeft}
+
+\title{\texorpdfstring{{\LARGE Xây dựng hệ thống hỗ trợ đánh giá \\ rủi ro tín dụng khách hàng}}{Xây dựng hệ thống hỗ trợ đánh giá rủi ro tín dụng khách hàng}}
+\subtitle{\normalsize Đồ án 2 -- Chuyên ngành Toán--Tin (Định hướng Toán ứng dụng)}
+\author{\texorpdfstring{
+	\normalsize \textbf{Hồ Quỳnh Anh} -- MSSV: 20237289 \\[3pt]
+	\normalsize {\color{hustprimary}\textbf{Giảng viên hướng dẫn:}} ThS. Nguyễn Danh Tú
+}{Hồ Quỳnh Anh - 20237289}}
+\institute{KHOA TOÁN - TIN, ĐH BÁCH KHOA HÀ NỘI \quad|\quad HÀ NỘI, 2026}
+
+\begin{document}
+
+% =====================================================================
+% SLIDE 1. TRANG BÌA
+% =====================================================================
+\husttitlepage
+\resetPageCount
+\showPageNumber
+
+% =====================================================================
+% PHẦN I. GIỚI THIỆU BÀI TOÁN
+% =====================================================================
+\useStyleLogoOnly
+\useThinBar
+\section{Giới thiệu bài toán}
+
+% --- SLIDE 2. ĐẶT VẤN ĐỀ ---
+\begin{frame}{1. Đặt vấn đề: Mở rộng tín dụng và bài toán kiểm soát rủi ro}
+	\vspace{0.1cm}
+	\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\textbf{\color{hustprimary}Thực trạng tín dụng tiêu dùng tại Việt Nam}\\[6pt]
+			\begin{tikzpicture}
+				\node[draw=hustprimary, thick, fill=hustbg, rounded corners=5pt, text width=6.4cm, inner sep=8pt, align=left] (c1) {
+					{\footnotesize\bfseries\color{hustprimary}Toàn hệ thống (tháng 8/2026)}\\
+					{\Large\bfseries\color{hustdark}4,62 triệu tỷ đồng}\; {\small\color{hustteal}\textbf{(+21,75\% so với cùng kỳ)}}\\
+					{\footnotesize Dư nợ cho vay phục vụ đời sống và tín dụng qua thẻ. \textit{(Nguồn: VNBA)}}
+				};
+				\node[draw=hustred, thick, fill=hustredbg, rounded corners=5pt, text width=6.4cm, inner sep=8pt, align=left, below=0.28cm of c1] (c2) {
+					{\footnotesize\bfseries\color{hustred}Nhóm Công ty Tài chính (2023--2025)}\\
+					{\Large\bfseries\color{hustred}11,2\% $\longrightarrow$ 7,2\%}\; {\small\color{hustdark}tỷ lệ nợ xấu}\\
+					{\footnotesize Áp lực nợ xấu buộc siết chuẩn thẩm định. \textit{(Nguồn: CafeF)}}
+				};
+				\node[below=0.12cm of c2, font=\tiny\itshape, color=hustslate] {*Hai chuỗi số liệu thuộc hai phạm vi và kỳ thống kê khác nhau.};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.49\textwidth}
+			\textbf{\color{hustprimary}Mâu thuẫn nghiệp vụ \& Nhu cầu nghiên cứu}\\[6pt]
+			\small
+			\begin{itemize}\setlength\itemsep{7pt}
+				\item \textbf{Xung đột mục tiêu:} Mở rộng tín dụng thiếu kiểm soát dễ làm tăng áp lực nợ xấu và chi phí dự phòng; thắt chặt quá mức lại thu hẹp dư nợ.
+				\item \textbf{Khó khăn thực tế:} Khách hàng vay tiêu dùng thường ít tài sản bảo đảm, dữ liệu phân mảnh nhiều nguồn và nhạy cảm với biến động kinh tế.
+				\item \textbf{Yêu cầu bài toán:} Đánh giá định lượng xác suất vỡ nợ của từng hồ sơ tại thời điểm thẩm định, đồng thời giải thích được lý do cho chuyên viên.
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- SLIDE 3. PHÁT BIỂU BÀI TOÁN VÀ MỤC TIÊU NGHIÊN CỨU ---
+\begin{frame}{2. Phát biểu bài toán và Mục tiêu nghiên cứu}
+	\vspace{-0.15cm}
+	\begin{center}
+	\begin{tikzpicture}[
+		node distance=0.40cm,
+		box/.style={draw=hustprimary, thick, rounded corners=4pt, fill=hustbg, align=center, inner sep=4pt, minimum height=1.68cm, font=\footnotesize},
+		arr/.style={->, >=Latex, thick, color=hustdark}
+	]
+		\node[box, text width=4.00cm] (in) {\textbf{\color{hustprimary}Đầu vào ($X$)}\\[2pt]Thông tin khách hàng, khoản vay,\\lịch sử tín dụng \& trả nợ};
+		\node[box, right=of in, text width=3.45cm, fill=husttealbg, draw=hustteal] (mod) {\textbf{\color{hustteal}Bài toán}\\[2pt]Ước lượng xác suất vỡ nợ\\có điều kiện $p(X)$};
+		\node[box, right=of mod, text width=4.35cm] (out) {\textbf{\color{hustprimary}Đầu ra hỗ trợ}\\[2pt]Xác suất vỡ nợ, điểm \& mức rủi ro,\\yếu tố ảnh hưởng, khuyến nghị};
+		\draw[arr] (in) -- (mod);
+		\draw[arr] (mod) -- (out);
+	\end{tikzpicture}
+	\end{center}
+	\par\vspace{-0.05cm}
+	\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\textbf{\color{hustprimary}Phát biểu toán học}\\[3pt]
+			\small
+			\textbullet~\textbf{Đầu vào $X$:} vector đặc trưng của từng hồ sơ đăng ký vay tại thời điểm thẩm định.\\[2pt]
+			\textbullet~\textbf{Biến mục tiêu $Y \in \{0,1\}$:} trạng thái khoản vay ($Y=1$: vỡ nợ; $Y=0$: không ghi nhận sự kiện vỡ nợ theo nhãn dữ liệu).
+			\vspace{-0.12cm}
+			\[
+				p(X) = \mathbb{P}(Y = 1 \mid X)
+			\]
+			\vspace{-0.15cm}
+			\par\noindent{\scriptsize
+			\textit{Giới hạn nhãn dữ liệu:} Chỉ quan sát các hồ sơ đã gắn nhãn từ nhà cung cấp; không có mã định danh liên kết các hồ sơ của cùng khách hàng, chưa đủ thông tin đánh giá hồ sơ bị từ chối và không công bố kỳ hạn vỡ nợ.\par}
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\textbf{\color{hustprimary}Ba mục tiêu nghiên cứu}\\[3pt]
+			\small
+			\begin{enumerate}\setlength\itemsep{5pt}
+				\item Khai thác và biểu diễn hiệu quả dữ liệu tín dụng đa bảng theo thời gian.
+				\item Xây dựng và đánh giá mô hình ước lượng xác suất vỡ nợ cả về xếp hạng lẫn độ tin cậy xác suất.
+				\item Kết hợp xác suất dự báo với giải thích mô hình vào quy trình hỗ trợ thẩm định tín dụng.
+			\end{enumerate}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- SLIDE 4. TỔNG QUAN GIẢI PHÁP ĐỀ XUẤT ---
+\begin{frame}{3. Tổng quan giải pháp đề xuất}
+	\vspace{0.35cm}
+	\begin{center}
+	\begin{tikzpicture}[
+		stagebase/.style={very thick, rounded corners=6pt, text width=2.84cm, minimum height=5.05cm, align=center, inner sep=6pt},
+		arr/.style={->, >=Latex, ultra thick, color=hustdark}
+	]
+		\node[stagebase, draw=hustprimary, fill=hustbg] (s1) {
+			{\normalsize\bfseries\color{hustprimary}1. Xử lý dữ liệu}\\[10pt]
+			\footnotesize
+			\textbullet~Chuẩn hóa 17 bảng dữ liệu nhiều cấp\\[6pt]
+			\textbullet~Tách biến mục tiêu \& giữ nguyên ngữ nghĩa giá trị thiếu\\[6pt]
+			\textbullet~Kiểm soát mốc thời gian thẩm định
+		};
+		\node[stagebase, draw=hustteal, fill=husttealbg, right=0.42cm of s1] (s2) {
+			{\normalsize\bfseries\color{hustteal}2. Biểu diễn dữ liệu}\\[10pt]
+			\footnotesize
+			\textbullet~Tổng hợp đặc trưng thống kê hành vi\\[6pt]
+			\textbullet~Biểu diễn dạng tập hợp \& chuỗi thời gian\\[6pt]
+			\textbullet~Mô hình hóa đồ thị cục bộ quanh hồ sơ
+		};
+		\node[stagebase, draw=hustamber, fill=hustamberbg, right=0.42cm of s2] (s3) {
+			{\normalsize\bfseries\color{hustamber}3. Mô hình \& Kiểm định}\\[10pt]
+			\footnotesize
+			\textbullet~Huấn luyện mô hình dự báo \& kết hợp mô hình\\[6pt]
+			\textbullet~Hiệu chuẩn xác suất dự báo\\[6pt]
+			\textbullet~Kiểm định ngoài thời gian \& đánh giá tập đặc trưng
+		};
+		\node[stagebase, draw=hustred, fill=hustredbg, right=0.42cm of s3] (s4) {
+			{\normalsize\bfseries\color{hustred}4. Hỗ trợ quyết định}\\[10pt]
+			\footnotesize
+			\textbullet~Phân tầng rủi ro theo ngưỡng chính sách\\[6pt]
+			\textbullet~Giải thích yếu tố ảnh hưởng từng hồ sơ\\[6pt]
+			\textbullet~Kiểm soát hai cấp (lập -- duyệt)
+		};
+
+		\draw[arr] (s1) -- (s2);
+		\draw[arr] (s2) -- (s3);
+		\draw[arr] (s3) -- (s4);
+	\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+% =====================================================================
+% PHẦN II. DỮ LIỆU VÀ PHƯƠNG PHÁP NGHIÊN CỨU
+% =====================================================================
+\section{Dữ liệu và Phương pháp nghiên cứu}
+
+% --- SLIDE 5. PHÂN TÍCH VÀ XỬ LÝ DỮ LIỆU ---
+\begin{frame}{4. Phân tích và xử lý dữ liệu: Home Credit 2024}
+	\vspace{-0.22cm}
+	\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\textbf{\color{hustprimary}Cấu trúc đa bảng, đa cấp (17 bảng, 243,4 triệu dòng)}\\[3pt]
+			\centering
+			\begin{tikzpicture}[
+				tbl/.style={draw=hustprimary, thick, rounded corners=3pt, fill=hustbg, align=center, font=\footnotesize, inner sep=3.5pt},
+				arr/.style={->, >=Latex, thick, color=hustdark}
+			]
+				\node[tbl, text width=5.65cm] (base) {\textbf{Bảng hồ sơ gốc} (\texttt{case\_id})\\1.526.659 hồ sơ · 01/2019--10/2020};
+				\node[tbl, below=0.20cm of base, text width=5.65cm, fill=white] (d1) {\textbf{Cấp 1 (1:N):} Đơn vay cũ, Thuế, Hợp đồng tín dụng};
+				\node[tbl, below=0.20cm of d1, text width=5.65cm, fill=hustamberbg, draw=hustamber] (d2) {\textbf{Cấp 2 (bảng con của Cấp 1):} Lịch sử trả nợ theo tháng (\textbf{188,3 triệu dòng})};
+				\draw[arr] (base) -- node[right, font=\tiny]{1 : N} (d1);
+				\draw[arr] (d1) -- node[right, font=\tiny]{1 : M} (d2);
+			\end{tikzpicture}
+			\par\vspace{0.04cm}
+			\raggedright\footnotesize
+			\begin{itemize}\setlength\itemsep{1.5pt}
+				\item \textbf{Quan hệ lồng nhiều cấp:} Nối bảng trực tiếp dễ gây nhân bản dòng nếu không tổng hợp đúng cấp.
+				\item \textbf{Thách thức về tài nguyên xử lý:} Khối lượng lớn (243,4 triệu dòng) đòi hỏi xử lý theo phân vùng và ép kiểu tối ưu.
+				\item \textbf{Độ phủ không đồng đều:} Lịch sử khác biệt giữa khách hàng mới và cũ.
+			\end{itemize}
+		\end{column}
+		\begin{column}{0.49\textwidth}
+			\textbf{\color{hustprimary}Quy trình xử lý dữ liệu (Bronze--Silver--Gold)}\\[3pt]
+			\centering
+			\begin{tikzpicture}[
+				st/.style={draw=hustteal, thick, rounded corners=3pt, fill=husttealbg, align=center, font=\tiny, inner sep=3.5pt, text width=1.86cm},
+				arr/.style={->, >=Latex, thick, color=hustteal}
+			]
+				\node[st] (br) {\textbf{Bronze (Thô)}\\Dữ liệu gốc\\theo phân vùng};
+				\node[st, right=0.28cm of br] (si) {\textbf{Silver (Sạch)}\\Chuẩn hóa kiểu\\\& khóa nối};
+				\node[st, right=0.28cm of si] (go) {\textbf{Gold (Đặc trưng)}\\Tổng hợp hành vi\\\& tách nhãn};
+				\draw[arr] (br) -- (si);
+				\draw[arr] (si) -- (go);
+			\end{tikzpicture}
+			\par\vspace{0.10cm}
+			\raggedright\footnotesize
+			\begin{itemize}\setlength\itemsep{2.5pt}
+				\item \textbf{Mất cân bằng lớp và biến động tỷ lệ vỡ nợ:} Tỷ lệ vỡ nợ 2,2\%--4,4\%, thay đổi theo thời gian.
+				\item \textbf{Ngữ nghĩa dữ liệu thiếu:} Phân biệt \textit{không có lịch sử}, \textit{khuyết thông tin} và \textit{giá trị 0}.
+			\end{itemize}
+			\par\vspace{0.14cm}
+			\textbf{\color{hustprimary}Kiểm soát thông tin theo thời điểm (Point-in-Time)}\\[4pt]
+			\centering
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				% Vùng trước T0 (kiểm tra điều kiện khả dụng)
+				\fill[husttealbg!70, rounded corners=3pt] (0, 0.30) rectangle (3.15, 1.02);
+				\node[font=\scriptsize\bfseries\color{hustteal}] at (1.57, 0.78) {Trước $T_0$: Lịch sử};
+				\node[font=\tiny\color{hustdark}] at (1.57, 0.48) {Chỉ dùng nếu khả dụng $\le T_0$};
+
+				% Vùng sau T0 (cấm)
+				\fill[hustredbg!75, rounded corners=3pt] (3.35, 0.30) rectangle (6.50, 1.02);
+				\node[font=\scriptsize\bfseries\color{hustred}] at (4.92, 0.78) {Sau $T_0$: Tương lai};
+				\node[font=\tiny\color{hustdark}] at (4.92, 0.48) {Không được phép dùng};
+
+				% Trục thời gian & mốc T0
+				\draw[->, >=Latex, thick, color=hustdark] (0, 0.22) -- (6.65, 0.22);
+				\draw[very thick, color=hustprimary] (3.25, 0.12) -- (3.25, 1.10);
+				\node[anchor=south, font=\scriptsize\bfseries\color{hustprimary}] at (3.25, 1.08) {$T_0$ (Thẩm định)};
+			\end{tikzpicture}
+			\par\vspace{0.06cm}
+			\raggedright\scriptsize
+			\textbf{Điều kiện:} $t_{\text{khả dụng}} \leq T_0$ ($t_{\text{khả dụng}}$: thời điểm thông tin khả dụng; $T_0$: thời điểm thẩm định) — ngăn rò rỉ thông tin tương lai.\\[2pt]
+			{\color{hustslate}\textit{Lưu ý:} Thời điểm sự kiện $\neq$ thời điểm khả dụng; bộ dữ liệu chưa đủ thông tin để xác minh hoàn toàn điều kiện này.}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- SLIDE 6. PHƯƠNG PHÁP BIỂU DIỄN DỮ LIỆU ---
+\begin{frame}{5. Các phương pháp biểu diễn dữ liệu tín dụng}
+	\vspace{-0.28cm}
+	\begin{center}
+		{\scriptsize\color{hustdark}
+		\textbf{Lý do:} Dữ liệu tín dụng có cấu trúc đa bảng, đa cấp và số lượng bản ghi thay đổi theo từng hồ sơ.\\[-1pt]
+		\textbf{Ký hiệu:} $H$: Hồ sơ hiện tại \quad\textbullet\quad $P_i$: Đơn vay trước đây \quad\textbullet\quad $C_j$: Hợp đồng tín dụng}
+	\end{center}
+	\par\vspace{-0.20cm}
+	\begin{columns}[T]
+		\begin{column}{0.49\textwidth}
+			% --- 1. BIỂU DIỄN THỐNG KÊ ---
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\draw[draw=hustprimary!65, fill=hustbg!45, thick, rounded corners=4pt] (0,0) rectangle (7.05, 2.66);
+				\node[anchor=west, font=\footnotesize\bfseries\color{hustprimary}] at (0.16, 2.46) {1. Biểu diễn thống kê (Tổng hợp bảng)};
+
+				% Input: base record + historical records
+				\node[draw=hustprimary, fill=hustprimary!12, rounded corners=2pt, font=\tiny, minimum width=1.60cm, inner sep=2pt] (sh) at (1.02, 2.08) {\textbf{$H$}: Hồ sơ gốc};
+				\node[draw=hustamber, fill=hustamberbg, rounded corners=2pt, font=\tiny, minimum width=1.60cm, inner sep=2pt] (sp) at (1.02, 1.58) {$\{P_1, \dots, P_k\}$};
+				\node[draw=hustteal, fill=husttealbg, rounded corners=2pt, font=\tiny, minimum width=1.60cm, inner sep=2pt] (sc) at (1.02, 1.10) {$\{C_1, \dots, C_m\}$};
+
+				% Historical aggregation block (Vietnamese stats)
+				\node[draw=hustprimary, fill=white, thick, rounded corners=4pt, align=center, font=\tiny, text width=1.52cm, inner sep=2pt] (agg) at (3.00, 1.34) {\textbf{Tổng hợp lịch sử}\\TB, nhỏ/lớn nhất,\\đếm, tỷ lệ};
+
+				\draw[->, >=Latex, thick, color=hustamber] (sp.east) -- (agg.155);
+				\draw[->, >=Latex, thick, color=hustteal] (sc.east) -- (agg.205);
+
+				% Combine base + aggregated history
+				\node[draw=hustprimary, fill=hustprimary!12, thick, rounded corners=3pt, font=\tiny\bfseries, inner sep=2.2pt] (comb) at (4.42, 1.72) {Ghép};
+				\draw[->, >=Latex, thick, color=hustprimary] (sh.east) -| (comb.north);
+				\draw[->, >=Latex, thick, color=hustdark] (agg.east) -- (comb.south west);
+
+				% Fixed-width vector
+				\node[font=\tiny\bfseries\color{hustprimary}] at (5.88, 2.08) {Vector cố định};
+				\draw[draw=hustprimary, fill=hustprimary!15, thick] (4.98, 1.56) rectangle (6.78, 1.88);
+				\draw[hustprimary!60] (5.34, 1.56) -- (5.34, 1.88) (5.70, 1.56) -- (5.70, 1.88) (6.06, 1.56) -- (6.06, 1.88) (6.42, 1.56) -- (6.42, 1.88);
+				\node[font=\tiny] at (5.16, 1.72) {$H$};
+				\node[font=\tiny] at (5.52, 1.72) {$x_1$};
+				\node[font=\tiny] at (5.88, 1.72) {$x_2$};
+				\node[font=\tiny] at (6.24, 1.72) {$\cdots$};
+				\node[font=\tiny] at (6.60, 1.72) {$x_d$};
+				\node[font=\tiny\color{hustslate}] at (5.88, 1.34) {(Chiều cố định)};
+
+				\draw[->, >=Latex, thick, color=hustdark] (comb.east) -- (4.96, 1.72);
+
+				\node[anchor=north west, text width=6.72cm, font=\scriptsize, align=left] at (0.16, 0.72) {\textbf{\color{hustprimary}Khai thác:} Quy mô nợ, tỷ lệ tài chính và trạng thái thiếu dạng vector cố định.};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.49\textwidth}
+			% --- 2. BIỂU DIỄN TẬP HỢP ---
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\draw[draw=hustslate!65, fill=hustbg!45, thick, rounded corners=4pt] (0,0) rectangle (7.05, 2.66);
+				\node[anchor=west, font=\footnotesize\bfseries\color{hustslate}] at (0.16, 2.46) {2. Biểu diễn tập hợp (Deep Sets)};
+
+				% Unordered set container (strictly no ordering arrows between elements)
+				\draw[draw=hustamber, dashed, thick, fill=hustamberbg!50, rounded corners=8pt] (0.28, 1.06) rectangle (2.10, 2.22);
+				\node[font=\tiny\bfseries\color{hustamber}] at (1.19, 2.08) {Tập không thứ tự};
+				\node[draw=hustamber, fill=white, rounded corners=2pt, font=\tiny, inner sep=2pt] (u1) at (0.74, 1.74) {$P_1$};
+				\node[draw=hustamber, fill=white, rounded corners=2pt, font=\tiny, inner sep=2pt] (u2) at (1.60, 1.62) {$P_2$};
+				\node[draw=hustamber, fill=white, rounded corners=2pt, font=\tiny, inner sep=2pt] (uk) at (1.04, 1.28) {$\dots, P_k$};
+				\node[font=\tiny\color{hustslate}] at (1.19, 0.88) {(Số phần tử $k$ thay đổi)};
+
+				% Shared encoder phi
+				\node[draw=hustslate, fill=white, rounded corners=2pt, font=\tiny, inner sep=1.8pt, minimum width=0.80cm] (e1) at (2.96, 2.04) {$\phi(P_1)$};
+				\node[draw=hustslate, fill=white, rounded corners=2pt, font=\tiny, inner sep=1.8pt, minimum width=0.80cm] (e2) at (2.96, 1.64) {$\phi(P_2)$};
+				\node[draw=hustslate, fill=white, rounded corners=2pt, font=\tiny, inner sep=1.8pt, minimum width=0.80cm] (ek) at (2.96, 1.24) {$\phi(P_k)$};
+				\node[font=\tiny\color{hustslate}] at (2.96, 0.88) {Mã hóa $\phi$ chung};
+
+				\draw[->, >=Latex, thin, color=hustamber] (2.12, 1.94) -- (e1.west);
+				\draw[->, >=Latex, thin, color=hustamber] (2.12, 1.64) -- (e2.west);
+				\draw[->, >=Latex, thin, color=hustamber] (2.12, 1.32) -- (ek.west);
+
+				% Symmetric pooling (Mean + Max per PreviousDeepSets)
+				\node[draw=hustslate, fill=white, thick, rounded corners=4pt, align=center, font=\tiny, text width=1.62cm, inner sep=2.5pt] (pool) at (4.78, 1.64) {\textbf{Gộp đối xứng}\\Trung bình \&\\Cực đại};
+				\draw[->, >=Latex, thick, color=hustslate] (e1.east) -- (pool.west);
+				\draw[->, >=Latex, thick, color=hustslate] (e2.east) -- (pool.west);
+				\draw[->, >=Latex, thick, color=hustslate] (ek.east) -- (pool.west);
+
+				% Set embedding output
+				\node[draw=hustslate, fill=hustslate!15, thick, rounded corners=2pt, font=\tiny\bfseries, inner sep=3pt] (zset) at (6.42, 1.68) {$\mathbf{z}_{\text{tập}}$};
+				\node[font=\tiny\color{hustslate}, align=center] at (6.42, 1.24) {Bất biến\\hoán vị};
+				\draw[->, >=Latex, thick, color=hustdark] (pool.east) -- (zset.west);
+
+				\node[anchor=north west, text width=6.72cm, font=\scriptsize, align=left] at (0.16, 0.72) {\textbf{\color{hustslate}Khai thác:} Tổng hợp đối xứng các đơn vay cũ ($P_i$), bất biến theo thứ tự.};
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+
+	\par\vspace{0.05cm}
+
+	\begin{columns}[T]
+		\begin{column}{0.49\textwidth}
+			% --- 3. BIỂU DIỄN CHUỖI ---
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\draw[draw=hustamber!70, fill=hustamberbg!35, thick, rounded corners=4pt] (0,0) rectangle (7.05, 2.72);
+				\node[anchor=west, font=\footnotesize\bfseries\color{hustamber}] at (0.16, 2.52) {3. Biểu diễn chuỗi (GRU \& CoLES)};
+
+				% Timeline axis + ordered events
+				\draw[->, >=Latex, color=hustslate, thin] (0.28, 1.72) -- (4.68, 1.72);
+				\node[font=\tiny\color{hustslate}] at (4.84, 1.72) {$t$};
+				\node[draw=hustamber, fill=white, rounded corners=2pt, font=\tiny, inner sep=1.8pt] (s1) at (0.72, 1.72) {$P_{(1)}$};
+				\node[draw=hustamber, fill=white, rounded corners=2pt, font=\tiny, inner sep=1.8pt] (s2) at (1.82, 1.72) {$P_{(2)}$};
+				\node[font=\tiny\bfseries\color{hustamber}] (sd) at (2.82, 1.72) {$\cdots$};
+				\node[draw=hustamber, fill=white, rounded corners=2pt, font=\tiny, inner sep=1.8pt] (sk) at (3.85, 1.72) {$P_{(k)}$};
+				\node[font=\tiny\color{hustslate}] at (1.27, 1.85) {$\Delta t$};
+
+				% Top branch: Supervised GRU recurrent states
+				\node[draw=hustamber, fill=hustamberbg, rounded corners=2pt, font=\tiny, inner sep=1.8pt] (h1) at (0.72, 2.22) {$h_1$};
+				\node[draw=hustamber, fill=hustamberbg, rounded corners=2pt, font=\tiny, inner sep=1.8pt] (h2) at (1.82, 2.22) {$h_2$};
+				\node[font=\tiny\color{hustamber}] (hd) at (2.82, 2.22) {$\cdots$};
+				\node[draw=hustamber, fill=hustamberbg, thick, rounded corners=2pt, font=\tiny\bfseries, inner sep=1.8pt] (hk) at (3.85, 2.22) {$h_k$};
+				\draw[->, >=Latex, thin, color=hustamber] (h1) -- (h2);
+				\draw[->, >=Latex, thin, color=hustamber] (h2) -- (hd);
+				\draw[->, >=Latex, thin, color=hustamber] (hd) -- (hk);
+				\draw[->, >=Latex, thin, color=hustdark] (s1) -- (h1);
+				\draw[->, >=Latex, thin, color=hustdark] (s2) -- (h2);
+				\draw[->, >=Latex, thin, color=hustdark] (sk) -- (hk);
+				\node[draw=hustamber, fill=white, rounded corners=3pt, font=\tiny, align=center, inner sep=2.2pt] (gru) at (5.88, 2.22) {\textbf{GRU}\\Quỹ đạo \& $h_k$};
+				\draw[->, >=Latex, thick, color=hustamber] (hk.east) -- (gru.west);
+
+				% Bottom branch: CoLES splits same sequence into two views -> shared encoder + contrastive loss
+				\node[draw=hustteal, fill=husttealbg, rounded corners=2pt, font=\tiny, inner sep=1.8pt] (c1) at (1.30, 1.04) {Chuỗi con A};
+				\node[draw=hustteal, fill=husttealbg, rounded corners=2pt, font=\tiny, inner sep=1.8pt] (c2) at (3.20, 1.30) {Chuỗi con B};
+				\draw[->, >=Latex, dashed, color=hustteal] (1.30, 1.56) -- (c1.north);
+				\draw[->, >=Latex, dashed, color=hustteal] (3.20, 1.56) -- (c2.north);
+				\node[draw=hustteal, fill=white, rounded corners=3pt, font=\tiny, align=center, inner sep=2.2pt] (coles) at (5.72, 1.16) {\textbf{CoLES (GRU chung)}\\Đối chiếu hai chuỗi con};
+				\draw[->, >=Latex, thick, color=hustteal] (c2.east) -- (coles.165);
+				\draw[->, >=Latex, thick, color=hustteal] (c1.east) -- (coles.195);
+
+				\node[anchor=north west, text width=6.72cm, font=\scriptsize, align=left] at (0.16, 0.72) {\textbf{\color{hustamber}Khai thác:} Diễn biến và xu hướng thay đổi hành vi tín dụng theo thời gian.};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.49\textwidth}
+			% --- 4. BIỂU DIỄN ĐỒ THỊ ---
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\draw[draw=hustteal!70, fill=husttealbg!40, thick, rounded corners=4pt] (0,0) rectangle (7.05, 2.72);
+				\node[anchor=west, font=\footnotesize\bfseries\color{hustteal}] at (0.16, 2.52) {4. Biểu diễn đồ thị (Đồ thị dị thể quanh $H$)};
+
+				% Central case node (Circle, Navy)
+				\node[circle, draw=hustprimary, fill=hustprimary!18, very thick, minimum size=0.78cm, inner sep=0.5pt, align=center, font=\tiny\bfseries\color{hustprimary}] (hc) at (3.52, 1.74) {$H$\\[-2pt]{\tiny Hồ sơ}};
+
+				% Previous application nodes (Rounded Rectangle, Amber)
+				\node[rectangle, draw=hustamber, fill=hustamberbg, thick, rounded corners=2pt, font=\tiny, minimum width=0.72cm, inner sep=2pt] (gp1) at (1.02, 2.22) {$P_1$};
+				\node[rectangle, draw=hustamber, fill=hustamberbg, thick, rounded corners=2pt, font=\tiny, minimum width=0.72cm, inner sep=2pt] (gp2) at (0.82, 1.76) {$P_2$};
+				\node[font=\tiny\color{hustamber}] at (0.90, 1.46) {$\vdots$};
+				\node[rectangle, draw=hustamber, fill=hustamberbg, thick, rounded corners=2pt, font=\tiny, minimum width=0.72cm, inner sep=2pt] (gpk) at (1.02, 1.18) {$P_k$};
+
+				% Credit bureau contract nodes (Diamond, Teal)
+				\node[diamond, aspect=1.75, draw=hustteal, fill=white, thick, font=\tiny, minimum width=0.78cm, inner sep=1pt] (gc1) at (6.02, 2.22) {$C_1$};
+				\node[diamond, aspect=1.75, draw=hustteal, fill=white, thick, font=\tiny, minimum width=0.78cm, inner sep=1pt] (gc2) at (6.22, 1.76) {$C_2$};
+				\node[font=\tiny\color{hustteal}] at (6.12, 1.46) {$\vdots$};
+				\node[diamond, aspect=1.75, draw=hustteal, fill=white, thick, font=\tiny, minimum width=0.78cm, inner sep=1pt] (gcm) at (6.02, 1.18) {$C_m$};
+
+				% Directed child -> case attention edges (matches HeteroEgoGNN GATv2 case <- prev, cba)
+				\draw[->, >=Latex, thick, color=hustamber] (gp1.east) -- (hc.145);
+				\draw[->, >=Latex, very thick, color=hustamber] (gp2.east) -- node[above, font=\tiny\color{hustamber}]{$\alpha_{\text{đơn}}$} (hc.180);
+				\draw[->, >=Latex, thin, color=hustamber] (gpk.east) -- (hc.215);
+
+				\draw[->, >=Latex, very thick, color=hustteal] (gc1.west) -- node[above, font=\tiny\color{hustteal}]{$\alpha_{\text{HĐ}}$} (hc.35);
+				\draw[->, >=Latex, thick, color=hustteal] (gc2.west) -- (hc.0);
+				\draw[->, >=Latex, thin, color=hustteal] (gcm.west) -- (hc.325);
+
+				% Mini shape/color legend
+				\node[font=\tiny\color{hustslate}] at (3.52, 0.92) {
+					{\color{hustprimary}$\bullet$ Hồ sơ} \quad
+					{\color{hustamber}$\blacksquare$ Đơn cũ} \quad
+					{\color{hustteal}$\blacklozenge$ Hợp đồng} \quad
+					{$\rightarrow$ Chú ý về $H$}
+				};
+
+				\node[anchor=north west, text width=6.72cm, font=\scriptsize, align=left] at (0.16, 0.72) {\textbf{\color{hustteal}Khai thác:} Tổng hợp cục bộ theo loại đối tượng ($P_i, C_j$) về từng hồ sơ $H$ (không nối liên khách hàng).};
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- SLIDE 7. CÁC PHƯƠNG PHÁP DỰ BÁO RỦI RO TÍN DỤNG ---
+\begin{frame}{6. Các phương pháp dự báo rủi ro tín dụng}
+	\vspace{0.02cm}
+	% Top banner: Explain symbols BEFORE Log Loss formula
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\draw[draw=hustprimary!55, fill=hustbg!55, thick, rounded corners=4pt] (0,0) rectangle (14.45, 1.62);
+		\node[anchor=west, font=\scriptsize] at (0.20, 1.36) {
+			\textbf{\color{hustprimary}Ký hiệu:} $Y_i \mid X_i \sim \operatorname{Bernoulli}(p(X_i))$;\; $p(X_i)$: xác suất thực;\; $\hat{p}(X_i) \in (0,1)$: xác suất ước lượng;\; $\sigma(z)=\frac{1}{1+e^{-z}}$.
+		};
+		\node[anchor=west, font=\footnotesize\bfseries\color{hustprimary}] at (0.20, 0.62) {Log Loss trung bình (không trọng số):};
+		\node[anchor=west, font=\small] at (5.65, 0.62) {$\displaystyle \mathcal{L} = -\frac{1}{N}\sum_{i=1}^{N}\big[Y_i \ln \hat{p}(X_i) + (1 - Y_i)\ln\big(1 - \hat{p}(X_i)\big)\big]$};
+		\node[anchor=east, font=\tiny\color{hustslate}] at (14.25, 0.14) {(một số biến thể dùng thêm trọng số theo thời gian)};
+	\end{tikzpicture}
+
+	\par\vspace{0.06cm}
+
+	\begin{columns}[T]
+		\begin{column}{0.49\textwidth}
+			% --- HƯỚNG 1: GRADIENT BOOSTING ---
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\draw[draw=hustprimary!65, fill=hustbg!35, thick, rounded corners=4pt] (0,0) rectangle (7.05, 3.92);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustprimary}] at (0.18, 3.72) {1. Mô hình Gradient Boosting (LightGBM, CatBoost)};
+
+				% Sequential trees visual diagram
+				\draw[draw=hustprimary, fill=white, rounded corners=3pt] (0.22, 2.44) rectangle (1.62, 3.50);
+				\node[font=\tiny\bfseries\color{hustprimary}] at (0.92, 3.36) {Cây $f_1(X)$};
+				\node[circle, draw=hustprimary, fill=hustbg, inner sep=1.8pt] (t1r) at (0.92, 3.02) {};
+				\node[rectangle, draw=hustteal, fill=husttealbg, inner sep=2pt] (t1a) at (0.56, 2.62) {};
+				\node[rectangle, draw=hustamber, fill=hustamberbg, inner sep=2pt] (t1b) at (1.28, 2.62) {};
+				\draw[->, >=Latex, thin, color=hustdark] (t1r) -- (t1a);
+				\draw[->, >=Latex, thin, color=hustdark] (t1r) -- (t1b);
+
+				\node[font=\footnotesize\bfseries] at (1.84, 2.97) {$+$};
+
+				\draw[draw=hustprimary, fill=white, rounded corners=3pt] (2.06, 2.44) rectangle (3.36, 3.50);
+				\node[font=\tiny\bfseries\color{hustprimary}] at (2.71, 3.36) {Cây $f_2(X)$};
+				\node[circle, draw=hustprimary, fill=hustbg, inner sep=1.8pt] (t2r) at (2.71, 3.02) {};
+				\node[rectangle, draw=hustprimary!70, fill=white, inner sep=2pt] (t2a) at (2.38, 2.62) {};
+				\node[rectangle, draw=hustprimary!70, fill=white, inner sep=2pt] (t2b) at (3.04, 2.62) {};
+				\draw[->, >=Latex, thin, color=hustdark] (t2r) -- (t2a);
+				\draw[->, >=Latex, thin, color=hustdark] (t2r) -- (t2b);
+
+				\node[font=\tiny\bfseries] at (3.72, 2.97) {$+\,\cdots\,+$};
+
+				\node[draw=hustprimary, fill=white, rounded corners=3pt, font=\tiny\bfseries, align=center, inner sep=3pt] (tm) at (4.48, 2.97) {Cây\\$f_M(X)$};
+				\node[draw=hustprimary, fill=hustprimary!15, circle, font=\tiny\bfseries, inner sep=2pt] (sig1) at (5.52, 2.97) {$\sigma$};
+				\node[font=\tiny\bfseries\color{hustprimary}] (pr1) at (6.46, 2.97) {$\hat{p}(X)$};
+				\draw[->, >=Latex, thick, color=hustprimary] (tm.east) -- (sig1.west);
+				\draw[->, >=Latex, thick, color=hustdark] (sig1.east) -- (pr1.west);
+
+				% Additive formula (extra vertical gap below tree boxes)
+				\node[font=\footnotesize] at (3.52, 1.82) {$\displaystyle F_M(X) = F_0 + \sum_{m=1}^{M} \eta\, f_m(X), \quad \hat{p}(X) = \sigma\big(F_M(X)\big)$};
+				\node[font=\tiny\color{hustslate}] at (3.52, 1.18) {$f_m(X)$: cây thứ $m$ được xây dựng nhằm giảm hàm mất mát;\; $\eta$: tốc độ học};
+
+				% Short description
+				\node[anchor=north west, text width=6.70cm, font=\scriptsize, align=left] at (0.18, 0.92) {
+					Xây dựng tuần tự nhiều cây quyết định bổ sung lẫn nhau rồi chuyển tổng điểm $F_M(X)$ thành xác suất qua hàm sigmoid.
+				};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.49\textwidth}
+			% --- HƯỚNG 2: MẠNG NƠ-RON ---
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\draw[draw=hustteal!65, fill=husttealbg!35, thick, rounded corners=4pt] (0,0) rectangle (7.05, 3.92);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustteal}] at (0.18, 3.72) {2. Mạng nơ-ron (MLP, TabM)};
+
+				% Input -> Hidden Layers -> Sigmoid -> p_hat(X)
+				\node[draw=hustprimary, fill=white, rounded corners=2pt, font=\tiny\bfseries, inner sep=3.5pt] (xin) at (0.62, 2.97) {$X$};
+				\node[draw=hustteal, fill=white, rounded corners=2pt, font=\tiny, align=center, inner sep=2.5pt] (norm) at (1.72, 2.97) {Chuẩn\\hóa};
+				\draw[->, >=Latex, thick, color=hustdark] (xin.east) -- (norm.west);
+
+				\foreach \i/\y in {1/2.55, 2/2.97, 3/3.39} {
+					\node[circle, draw=hustteal, fill=husttealbg, inner sep=2.2pt] (na\i) at (3.00, \y) {};
+					\node[circle, draw=hustteal, fill=husttealbg, inner sep=2.2pt] (nb\i) at (4.14, \y) {};
+				}
+				\draw[->, >=Latex, thin, color=hustteal] (norm.east) -- (na3);
+				\draw[->, >=Latex, thin, color=hustteal] (norm.east) -- (na2);
+				\draw[->, >=Latex, thin, color=hustteal] (norm.east) -- (na1);
+				\foreach \ia in {1, 2, 3} {
+					\foreach \ib in {1, 2, 3} {
+						\draw[thin, color=hustteal!70] (na\ia) -- (nb\ib);
+					}
+				}
+				\node[font=\tiny\color{hustslate}] at (3.57, 2.28) {Minh họa nguyên lý chung ($\mathbf{h}^{(1)} \dots \mathbf{h}^{(L)}$)};
+
+				\node[draw=hustteal, fill=hustteal!15, circle, font=\tiny\bfseries, inner sep=2pt] (sig2) at (5.38, 2.97) {$\sigma$};
+				\node[font=\tiny\bfseries\color{hustteal}] (pr2) at (6.40, 2.97) {$\hat{p}(X)$};
+				\draw[->, >=Latex, thin, color=hustteal] (nb3) -- (sig2);
+				\draw[->, >=Latex, thin, color=hustteal] (nb2) -- (sig2);
+				\draw[->, >=Latex, thin, color=hustteal] (nb1) -- (sig2);
+				\draw[->, >=Latex, thick, color=hustdark] (sig2.east) -- (pr2.west);
+
+				% Layer transformation formula
+				\node[font=\footnotesize] at (3.52, 1.82) {$\displaystyle \mathbf{h}^{(l)} = \phi\!\big(\mathbf{W}^{(l)}\mathbf{h}^{(l-1)} + \mathbf{b}^{(l)}\big),\quad \hat{p}(X) = \sigma\!\big(\mathbf{w}^\top\mathbf{h}^{(L)} + b\big)$};
+				\node[font=\tiny\color{hustslate}] at (3.52, 1.18) {$\mathbf{h}^{(l)}$: đầu ra lớp $l$ ($\mathbf{h}^{(0)}$ từ $X$);\quad $\phi$: hàm kích hoạt phi tuyến};
+
+				% Short description
+				\node[anchor=north west, text width=6.70cm, font=\scriptsize, align=left] at (0.18, 0.92) {
+					Biến đổi phi tuyến qua nhiều tầng (MLP) hoặc đa nhánh dùng chung tham số (TabM) để dự báo PD.
+				};
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- SLIDE 8. CÁC PHƯƠNG PHÁP KẾT HỢP MÔ HÌNH ---
+\begin{frame}{7. Các phương pháp kết hợp mô hình}
+	\vspace{-0.22cm}
+	\begin{center}
+		{\scriptsize\color{hustdark}So sánh hai chiến lược: \textbf{Hybrid} kết hợp tại \textit{đầu vào (đặc trưng)}, còn \textbf{Ensemble} kết hợp tại \textit{đầu ra (xác suất dự báo)}.}
+	\end{center}
+	\par\vspace{-0.12cm}
+	\begin{columns}[T]
+		\begin{column}{0.49\textwidth}
+			% --- HƯỚNG 1: HYBRID (ĐẶC TRƯNG ĐẦU VÀO) ---
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\draw[draw=hustprimary!65, fill=hustbg!35, thick, rounded corners=4pt] (0,0) rectangle (7.05, 5.30);
+				\node[anchor=west, font=\footnotesize\bfseries\color{hustprimary}] at (0.18, 5.04) {1. Hybrid -- Kết hợp ở đầu vào};
+
+				% Clean input-level fusion diagram
+				\node[draw=hustprimary, fill=white, thick, rounded corners=3pt, align=center, font=\tiny, text width=1.90cm, inner sep=3.5pt] (xstat) at (1.26, 4.18) {\textbf{Đặc trưng thống kê}\\$X_{\text{stat}}$};
+				\node[draw=hustamber, fill=hustamberbg, thick, rounded corners=3pt, align=center, font=\tiny, text width=1.90cm, inner sep=3.5pt] (zhist) at (1.26, 3.06) {\textbf{Biểu diễn lịch sử}\\$\mathbf{z}_{\text{hist}}$ (tập/chuỗi/đồ thị)};
+
+				\node[draw=hustprimary, fill=hustprimary!15, thick, rounded corners=4pt, align=center, font=\tiny\bfseries, inner sep=4pt] (cat) at (3.24, 3.62) {Ghép\\đầu vào};
+				\draw[->, >=Latex, thick, color=hustprimary] (xstat.east) -- (cat.north west);
+				\draw[->, >=Latex, thick, color=hustamber] (zhist.east) -- (cat.south west);
+
+				\node[draw=hustprimary, fill=white, thick, rounded corners=3pt, align=center, font=\tiny\bfseries, inner sep=4pt] (lgb) at (4.94, 3.62) {Mô hình dự báo\\(LightGBM)};
+				\draw[->, >=Latex, thick, color=hustdark] (cat.east) -- (lgb.west);
+
+				\node[draw=hustprimary, fill=hustbg, rounded corners=2pt, font=\tiny\bfseries\color{hustprimary}, inner sep=3.5pt] (phyb) at (6.38, 3.62) {$\hat{p}_{\text{hyb}}(X)$};
+				\draw[->, >=Latex, thick, color=hustdark] (lgb.east) -- (phyb.west);
+
+				% One representative formula
+				\node[font=\footnotesize] at (3.52, 2.16) {$\displaystyle X_{\text{hyb}} = \big[X_{\text{stat}} \;\|\; \mathbf{z}_{\text{hist}}\big],\quad \hat{p}_{\text{hyb}}(X) = \sigma\!\big(F(X_{\text{hyb}})\big)$};
+				\node[font=\tiny\color{hustslate}] at (3.52, 1.40) {$[\,\cdot\;\|\;\cdot\,]$: phép nối hai vector đặc trưng thành đầu vào chung};
+
+				% One purpose sentence
+				\node[anchor=north west, text width=6.68cm, font=\scriptsize, align=left] at (0.18, 1.10) {
+					\textbf{\color{hustprimary}Mục đích:} Bổ sung thông tin từ lịch sử tín dụng để mô hình khai thác đồng thời đặc trưng thống kê và đặc trưng học được.
+				};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.49\textwidth}
+			% --- HƯỚNG 2: ENSEMBLE (DỰ BÁO ĐẦU RA) ---
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\draw[draw=hustteal!65, fill=husttealbg!35, thick, rounded corners=4pt] (0,0) rectangle (7.05, 5.30);
+				\node[anchor=west, font=\footnotesize\bfseries\color{hustteal}] at (0.18, 5.04) {2. Ensemble -- Kết hợp ở đầu ra};
+
+				% Clean output-level fusion diagram
+				\node[draw=hustprimary, fill=white, rounded corners=2.5pt, font=\tiny, minimum width=2.06cm, align=center, inner sep=3pt] (m1) at (1.22, 4.30) {Cây quyết định (LGBM/CB)};
+				\node[draw=hustteal, fill=white, rounded corners=2.5pt, font=\tiny, minimum width=2.06cm, align=center, inner sep=3pt] (m2) at (1.22, 3.62) {Mạng nơ-ron (TabM)};
+				\node[draw=hustamber, fill=hustamberbg, rounded corners=2.5pt, font=\tiny, minimum width=2.06cm, align=center, inner sep=3pt] (m3) at (1.22, 2.94) {Mô hình Hybrid};
+
+				\node[font=\tiny\color{hustslate}] at (2.78, 4.30) {$\hat{p}_1$};
+				\node[font=\tiny\color{hustslate}] at (2.78, 3.62) {$\hat{p}_2$};
+				\node[font=\tiny\color{hustslate}] at (2.78, 2.94) {$\hat{p}_R$};
+				\draw[->, >=Latex, thin, color=hustprimary] (m1.east) -- (2.60, 4.30);
+				\draw[->, >=Latex, thin, color=hustteal] (m2.east) -- (2.60, 3.62);
+				\draw[->, >=Latex, thin, color=hustamber] (m3.east) -- (2.60, 2.94);
+
+				\node[draw=hustteal, fill=white, thick, rounded corners=4pt, align=center, font=\tiny, text width=1.68cm, inner sep=4pt] (stk) at (4.26, 3.62) {\textbf{Logit Stacking}\\[2pt]Kết hợp dự báo};
+				\draw[->, >=Latex, thick, color=hustprimary] (2.96, 4.26) -- (stk.150);
+				\draw[->, >=Latex, thick, color=hustteal] (2.96, 3.62) -- (stk.west);
+				\draw[->, >=Latex, thick, color=hustamber] (2.96, 2.98) -- (stk.210);
+
+				\node[draw=hustteal, fill=hustteal!15, thick, rounded corners=3pt, font=\tiny\bfseries\color{hustteal}, inner sep=3.5pt] (pens) at (6.24, 3.62) {$\hat{p}_{\text{ens}}(X)$};
+				\draw[->, >=Latex, thick, color=hustdark] (stk.east) -- (pens.west);
+
+				% One representative formula
+				\node[font=\footnotesize] at (3.52, 2.16) {$\displaystyle \hat{p}_{\text{ens}}(X) = \sigma\!\left(\beta_0 + \sum_{r=1}^{R} \beta_r \ln\frac{\hat{p}_r(X)}{1 - \hat{p}_r(X)}\right)$};
+				\node[font=\tiny\color{hustslate}] at (3.52, 1.40) {$\hat{p}_r(X)$: dự báo mô hình $r$;\; $\beta_0, \beta_r$: hệ số ước lượng trên TRAIN\_STOP ($\beta_r \ge 0$)};
+
+				% One purpose sentence
+				\node[anchor=north west, text width=6.68cm, font=\scriptsize, align=left] at (0.18, 1.10) {
+					\textbf{\color{hustteal}Mục đích:} Kết hợp dự báo từ nhiều mô hình nhằm hướng tới cải thiện khả năng phân biệt và độ ổn định.
+				};
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- SLIDE 8. THIẾT KẾ THỰC NGHIỆM ---
+\begin{frame}{8. Thiết kế thực nghiệm}
+	\vspace{-0.26cm}
+	% Nửa trên: Trục thời gian 4 tập dữ liệu
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		% Timeline arrow along top
+		\draw[->, >=Latex, thick, color=hustdark] (0, 1.88) -- (14.45, 1.88);
+		\node[anchor=east, font=\tiny\bfseries\color{hustdark}] at (14.45, 2.02) {Thời gian thẩm định hồ sơ};
+
+		% 1. Train Fit
+		\draw[draw=hustprimary, fill=hustbg!75, thick, rounded corners=4pt] (0, 0) rectangle (3.42, 1.76);
+		\node[font=\footnotesize\bfseries\color{hustprimary}] at (1.71, 1.52) {Train Fit (54,3\%)};
+		\node[font=\scriptsize] at (1.71, 1.20) {\textbf{828.906} hồ sơ};
+		\node[font=\tiny\color{hustslate}] at (1.71, 0.92) {01/01/2019 -- 31/10/2019};
+		\node[font=\scriptsize\color{hustprimary}] at (1.71, 0.64) {Vỡ nợ: \textbf{2,96\%}};
+		\node[font=\tiny, text width=3.20cm, align=center] at (1.71, 0.28) {Huấn luyện mô hình};
+
+		\draw[->, >=Latex, thick, color=hustdark] (3.44, 0.88) -- (3.65, 0.88);
+
+		% 2. Train Stop
+		\draw[draw=hustamber, fill=hustamberbg!80, thick, rounded corners=4pt] (3.67, 0) rectangle (7.09, 1.76);
+		\node[font=\footnotesize\bfseries\color{hustamber}] at (5.38, 1.52) {Train Stop (15,8\%)};
+		\node[font=\scriptsize] at (5.38, 1.20) {\textbf{241.856} hồ sơ};
+		\node[font=\tiny\color{hustslate}] at (5.38, 0.92) {01/11/2019 -- 31/12/2019};
+		\node[font=\scriptsize\color{hustamber}] at (5.38, 0.64) {Vỡ nợ: \textbf{3,51\%}};
+		\node[font=\tiny, text width=3.20cm, align=center] at (5.38, 0.28) {Dừng sớm, hiệu chuẩn \& kết hợp};
+
+		\draw[->, >=Latex, thick, color=hustdark] (7.11, 0.88) -- (7.32, 0.88);
+
+		% 3. Validation
+		\draw[draw=hustteal, fill=husttealbg!80, thick, rounded corners=4pt] (7.34, 0) rectangle (10.76, 1.76);
+		\node[font=\footnotesize\bfseries\color{hustteal}] at (9.05, 1.52) {Validation (14,9\%)};
+		\node[font=\scriptsize] at (9.05, 1.20) {\textbf{226.794} hồ sơ};
+		\node[font=\tiny\color{hustslate}] at (9.05, 0.92) {01/01/2020 -- 09/04/2020};
+		\node[font=\scriptsize\color{hustteal}] at (9.05, 0.64) {Vỡ nợ: \textbf{4,37\%}};
+		\node[font=\tiny, text width=3.20cm, align=center] at (9.05, 0.28) {Đánh giá \& so sánh mô hình};
+
+		\draw[->, >=Latex, thick, color=hustdark] (10.78, 0.88) -- (10.99, 0.88);
+
+		% 4. Test (Lockbox)
+		\draw[draw=hustred, fill=hustredbg!80, thick, rounded corners=4pt] (11.01, 0) rectangle (14.43, 1.76);
+		\node[font=\footnotesize\bfseries\color{hustred}] at (12.72, 1.52) {Test -- Lockbox (15,0\%)};
+		\node[font=\scriptsize] at (12.72, 1.20) {\textbf{229.103} hồ sơ};
+		\node[font=\tiny\color{hustslate}] at (12.72, 0.92) {10/04/2020 -- 05/10/2020};
+		\node[font=\scriptsize\color{hustred}] at (12.72, 0.64) {Vỡ nợ: \textbf{2,20\%}};
+		\node[font=\tiny, text width=3.24cm, align=center] at (12.72, 0.28) {Kiểm định cuối theo giao thức Lockbox};
+	\end{tikzpicture}
+
+	\par\vspace{-0.04cm}
+	\begin{center}
+		{\scriptsize\color{hustdark}
+		\textbf{Nguyên tắc:} Dự báo tương lai từ quá khứ \textit{(vài mô hình biểu diễn có chia mẫu ngẫu nhiên bên trong tập huấn luyện)}.\\[-1pt]
+		\textbf{Hai giai đoạn:} Khảo sát gốc (Val + 1 lượt Lockbox TEST cho cấu hình được chọn) $\;\longrightarrow\;$ Kiểm soát đặc trưng \& hiệu chuẩn (chỉ Val, giữ nguyên TEST).}
+	\end{center}
+	\par\vspace{-0.18cm}
+
+	% Nửa dưới: Trái = Tiêu chí đánh giá | Phải = Kiểm định thống kê
+	\begin{columns}[T]
+		\begin{column}{0.545\textwidth}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\draw[draw=hustprimary!65, fill=hustbg!35, thick, rounded corners=4pt] (0,0) rectangle (7.88, 2.96);
+				\node[anchor=west, font=\footnotesize\bfseries\color{hustprimary}] at (0.18, 2.74) {1. Ba nhóm tiêu chí đánh giá mô hình};
+
+				% Row 1: Discrimination
+				\draw[draw=hustprimary!40, fill=white, rounded corners=3pt] (0.14, 1.78) rectangle (7.74, 2.52);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustprimary}] at (0.24, 2.30) {Khả năng phân biệt rủi ro};
+				\node[anchor=east, font=\scriptsize\bfseries\color{hustdark}] at (7.64, 2.30) {\texttt{ROC-AUC}, \texttt{AP}};
+				\node[anchor=west, font=\scriptsize\color{hustslate}] at (0.24, 1.96) {Mục đích: Đánh giá khả năng xếp hạng rủi ro.};
+
+				% Row 2: Probability Quality
+				\draw[draw=hustteal!45, fill=white, rounded corners=3pt] (0.14, 0.96) rectangle (7.74, 1.70);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustteal}] at (0.24, 1.48) {Chất lượng xác suất};
+				\node[anchor=east, font=\scriptsize\bfseries\color{hustdark}] at (7.64, 1.48) {\texttt{Log Loss}, \texttt{Brier Score}, \texttt{ECE}};
+				\node[anchor=west, font=\scriptsize\color{hustslate}] at (0.24, 1.14) {Mục đích: Đánh giá chất lượng và độ tin cậy của xác suất dự báo.};
+
+				% Row 3: Stability
+				\draw[draw=hustamber!55, fill=white, rounded corners=3pt] (0.14, 0.14) rectangle (7.74, 0.88);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustamber}] at (0.24, 0.66) {Độ ổn định theo thời gian};
+				\node[anchor=east, font=\scriptsize\bfseries\color{hustdark}] at (7.64, 0.66) {\texttt{Weekly Gini}, \texttt{PSI}, \texttt{CSI}};
+				\node[anchor=west, font=\scriptsize\color{hustslate}] at (0.24, 0.32) {Mục đích: Theo dõi sự thay đổi của hiệu năng và phân phối dữ liệu.};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.435\textwidth}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\draw[draw=hustteal!65, fill=husttealbg!35, thick, rounded corners=4pt] (0,0) rectangle (6.36, 2.96);
+				\node[anchor=west, font=\footnotesize\bfseries\color{hustteal}] at (0.18, 2.74) {2. Phương pháp kiểm định thống kê};
+
+				% DeLong
+				\draw[draw=hustteal!45, fill=white, rounded corners=3pt] (0.14, 1.78) rectangle (6.22, 2.52);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustprimary}] at (0.24, 2.30) {Kiểm định DeLong};
+				\node[anchor=north west, text width=5.86cm, font=\scriptsize\color{hustdark}] at (0.22, 2.16) {Kiểm định chênh lệch ROC-AUC trên cùng tập mẫu.};
+
+				% Bootstrap
+				\draw[draw=hustteal!45, fill=white, rounded corners=3pt] (0.14, 0.96) rectangle (6.22, 1.70);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustteal}] at (0.24, 1.48) {Phương pháp Bootstrap};
+				\node[anchor=north west, text width=5.86cm, font=\scriptsize\color{hustdark}] at (0.22, 1.34) {Ước lượng độ bất định và khoảng tin cậy của chỉ số.};
+
+				% Holm-Bonferroni
+				\draw[draw=hustteal!45, fill=white, rounded corners=3pt] (0.14, 0.14) rectangle (6.22, 0.88);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustamber}] at (0.24, 0.66) {Hiệu chỉnh Holm--Bonferroni};
+				\node[anchor=north west, text width=5.86cm, font=\scriptsize\color{hustdark}] at (0.22, 0.52) {Kiểm soát sai lầm loại I khi có nhiều kiểm định.};
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+	\srcnote{Home Credit 2024 (tổng hợp từ dữ liệu gốc và kết quả Lockbox).}
+\end{frame}
+
+% =====================================================================
+% PHẦN III. KẾT QUẢ THỰC NGHIỆM VÀ ĐÁNH GIÁ
+% =====================================================================
+\section{Kết quả thực nghiệm và Đánh giá}
+
+% --- SLIDE 9. ẢNH HƯỞNG CỦA THUẬT TOÁN DỰ BÁO ---
+\begin{frame}{9. Ảnh hưởng của thuật toán dự báo}
+	\vspace{-0.22cm}
+	\begin{center}
+		{\scriptsize\color{hustdark}\textbf{Câu hỏi nghiên cứu:} Trên cùng tập đặc trưng cơ sở (134 đặc trưng trước khắc phục PIT), thay đổi thuật toán và kết hợp mô hình có cải thiện khả năng dự báo không?}
+	\end{center}
+	\par\vspace{-0.08cm}
+
+	\begin{columns}[T]
+		\begin{column}{0.63\textwidth}
+			\centering
+			\includegraphics[width=\textwidth, height=4.45cm, keepaspectratio]{figures/fig_s9_model_comparison.png}
+		\end{column}
+		\begin{column}{0.35\textwidth}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\draw[draw=hustteal!65, fill=husttealbg!35, thick, rounded corners=4pt] (0,0) rectangle (4.98, 4.42);
+				\node[anchor=west, font=\footnotesize\bfseries\color{hustteal}] at (0.18, 4.18) {Ảnh hưởng kết hợp mô hình};
+
+				% Box 1: LightGBM + TabM
+				\draw[draw=hustteal!55, fill=white, thick, rounded corners=3pt] (0.18, 2.44) rectangle (4.80, 3.98);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustprimary}] at (0.30, 3.76) {Thêm TabM vào LightGBM};
+				\node[anchor=west, font=\normalsize\bfseries\color{hustteal}] at (0.30, 3.38) {$\Delta\text{AUC}$: +0,0057};
+				\node[anchor=north west, text width=4.36cm, font=\scriptsize\color{hustdark}] at (0.28, 3.14) {0,7758 $\to$ 0,7815; có ý nghĩa thống kê ($p_{\text{adj}} < 10^{-22}$).};
+
+				% Box 2: + CatBoost
+				\draw[draw=hustamber!60, fill=white, thick, rounded corners=3pt] (0.18, 0.72) rectangle (4.80, 2.34);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustamber}] at (0.30, 2.14) {Thêm CatBoost vào tổ hợp};
+				\node[anchor=west, font=\normalsize\bfseries\color{hustred}] at (0.30, 1.76) {$\Delta\text{AUC}$: --0,0002};
+				\node[anchor=north west, text width=4.36cm, font=\scriptsize\color{hustdark}] at (0.28, 1.52) {0,7815 $\to$ 0,7813; chưa có bằng chứng thống kê về sự cải thiện ($p = 0,137$).};
+
+				\node[anchor=north west, text width=4.64cm, font=\tiny\color{hustslate}] at (0.16, 0.66) {Khác giao thức: MLP (TB 3 lần), TabM (TB dự báo 3 lần), CatBoost (1 lần); chưa phải xếp hạng cuối.};
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+
+	\par\vspace{0.06cm}
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\draw[draw=hustamber!65, fill=hustamberbg!55, thick, rounded corners=3pt] (0,0) rectangle (14.45, 0.64);
+		\node[anchor=west, text width=14.05cm, font=\scriptsize] at (0.18, 0.32) {\textbf{\color{hustamber}Phát hiện:} Trên cùng tập đặc trưng cơ sở, tăng độ phức tạp hoặc số lượng mô hình không nhất thiết cải thiện khả năng dự báo.};
+	\end{tikzpicture}
+	\srcnote{Thực nghiệm trên tập Validation (226.794 hồ sơ); kiểm định DeLong.}
+\end{frame}
+
+% --- SLIDE 10. ẢNH HƯỞNG CỦA MỞ RỘNG VÀ BIỂU DIỄN DỮ LIỆU ---
+\begin{frame}{10. Ảnh hưởng của mở rộng và biểu diễn dữ liệu}
+	\vspace{-0.14cm}
+
+	% Phần trên: Hai biểu đồ Validation (trước khắc phục PIT) phóng to, cùng chiều cao
+	\begin{columns}[T]
+		\begin{column}{0.40\textwidth}
+			\centering
+			{\footnotesize\bfseries\color{hustprimary}1. Biểu diễn chuỗi (Validation, trước PIT)}\par\vspace{0.08cm}
+			\includegraphics[width=\textwidth, height=3.20cm, keepaspectratio]{figures/fig_s10a_history_repr.png}\par\vspace{0.08cm}
+			{\scriptsize\color{hustdark}GRU cải thiện nhẹ; CoLES chưa vượt đối chứng.}
+		\end{column}
+		\begin{column}{0.58\textwidth}
+			\centering
+			{\footnotesize\bfseries\color{hustteal}2. Mở rộng lịch sử \& đồ thị (Validation, trước PIT)}\par\vspace{0.08cm}
+			\includegraphics[width=\textwidth, height=3.20cm, keepaspectratio]{figures/fig_s10b_data_expansion.png}\par\vspace{0.08cm}
+			{\scriptsize\color{hustdark}Mở rộng lịch sử tín dụng cho thấy tiềm năng cải thiện dự báo.}
+		\end{column}
+	\end{columns}
+
+	\par\vspace{0.22cm}
+
+	% Phần giữa: Một vùng kết quả Lockbox TEST thống nhất
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\draw[draw=hustprimary!45, fill=hustbg!35, rounded corners=4pt] (0, 0) rectangle (14.45, 1.46);
+		\fill[hustprimary] (0, 0) rectangle (0.10, 1.46);
+
+		% Tiêu đề vùng & đối chiếu cấu hình
+		\node[anchor=west, font=\footnotesize\bfseries\color{hustprimary}] at (0.24, 1.20) {3. Kết quả Lockbox TEST (trước khắc phục PIT)};
+		\node[anchor=east, font=\tiny\color{hustslate}] at (14.26, 1.20) {LightGBM cơ sở (134 đặc trưng) $\longrightarrow$ Hybrid + HeteroEgoGNN};
+
+		% Đường phân cách dọc nhẹ giữa 2 chỉ số
+		\draw[hustprimary!25, thin] (6.80, 0.16) -- (6.80, 0.96);
+
+		% Chỉ số 1: ROC-AUC
+		\node[anchor=west, font=\scriptsize\bfseries\color{hustprimary}] at (0.24, 0.74) {ROC-AUC};
+		\node[anchor=west, font=\small\bfseries\color{hustdark}] at (0.24, 0.34) {0,8056 $\longrightarrow$ 0,8546};
+		\node[anchor=east, font=\footnotesize\bfseries\color{hustteal}] at (6.52, 0.34) {$\Delta\text{AUC} = +0{,}0490$};
+
+		% Chỉ số 2: Recall@10%
+		\node[anchor=west, font=\scriptsize\bfseries\color{hustprimary}] at (7.08, 0.74) {Recall@10\% (phát hiện vỡ nợ top 10\% rủi ro)};
+		\node[anchor=west, font=\small\bfseries\color{hustdark}] at (7.08, 0.34) {45,58\% $\longrightarrow$ 54,22\%};
+		\node[anchor=east, font=\footnotesize\bfseries\color{hustteal}] at (14.26, 0.34) {(+8,64 điểm phần trăm)};
+	\end{tikzpicture}
+
+	\par\vspace{0.08cm}
+	{\scriptsize\color{hustslate}Mức cải thiện chưa được kiểm chứng lại sau khi tăng cường kiểm soát tính hợp lệ của đặc trưng.}
+\end{frame}
+
+% --- SLIDE 11. ẢNH HƯỞNG CỦA TẬP ĐẶC TRƯNG ĐẾN HIỆU NĂNG DỰ BÁO ---
+\begin{frame}{11. Ảnh hưởng của tập đặc trưng đến hiệu năng dự báo}
+	\vspace{-0.18cm}
+	\begin{columns}[T]
+		% Vùng trái (~35%): Quá trình kiểm soát đặc trưng (sơ đồ 4 bước có mũi tên)
+		\begin{column}{0.35\textwidth}
+			{\footnotesize\bfseries\color{hustprimary}Quá trình kiểm soát đặc trưng}\par\vspace{0.08cm}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\tikzset{
+					stp/.style={draw=hustprimary!50, fill=hustbg!45, rounded corners=3pt, text width=4.68cm, minimum height=0.96cm, align=left, font=\scriptsize\color{hustdark}, inner sep=4pt},
+					arr/.style={->, >=Latex, thick, color=hustprimary}
+				}
+				\node[stp] (f1) at (2.48, 4.46) {\textbf{\color{hustprimary}134 $\longrightarrow$ 130}\\Loại 4 đặc trưng vi phạm thời điểm thẩm định.};
+				\node[stp, draw=hustamber!60, fill=hustamberbg!40] (f2) at (2.48, 3.16) {\textbf{\color{hustamber}130 $\longrightarrow$ 125}\\Loại 5 đặc trưng thiếu ổn định theo thời gian.};
+				\node[stp, draw=hustteal, fill=husttealbg!70, very thick] (f3) at (2.48, 1.86) {\textbf{\color{hustteal}125 $\longrightarrow$ 126 (Trọng tâm)}\\Tái tạo 1 đặc trưng từ lịch sử tín dụng.};
+				\node[stp, draw=hustslate!50, fill=hustslate!8] (f4) at (2.48, 0.54) {\textbf{\color{hustdark}126 $\longrightarrow$ 108}\\Loại thêm 18 đặc trưng chưa đủ bằng chứng xác minh.};
+
+				\draw[arr] (f1.south) -- (f2.north);
+				\draw[arr] (f2.south) -- (f3.north);
+				\draw[arr, color=hustslate] (f3.south) -- (f4.north);
+			\end{tikzpicture}
+		\end{column}
+
+		% Vùng phải (~62%): So sánh hiệu năng trên tập Validation
+		\begin{column}{0.62\textwidth}
+			{\footnotesize\bfseries\color{hustprimary}So sánh hiệu năng trên tập Validation}\par\vspace{0.06cm}
+			\centering
+			\includegraphics[width=9.25cm, height=3.90cm, keepaspectratio]{figures/fig_s11_feature_sensitivity.png}\par\vspace{0.08cm}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				% KPI 1: 134 -> 126
+				\draw[draw=hustprimary!35, fill=hustbg!35, rounded corners=3pt] (0, 0) rectangle (2.42, 0.92);
+				\node[font=\footnotesize\bfseries\color{hustprimary}] at (1.21, 0.64) {$134 \longrightarrow 126$};
+				\node[font=\tiny\color{hustdark}] at (1.21, 0.26) {Giảm khoảng 6\% số đặc trưng};
+
+				% KPI 2: Delta AUC
+				\draw[draw=hustteal!45, fill=husttealbg!35, rounded corners=3pt] (2.54, 0) rectangle (5.76, 0.92);
+				\node[font=\scriptsize\bfseries\color{hustteal}] at (4.15, 0.64) {$\Delta\mathrm{AUC}_{126-134} = -0{,}00036$};
+				\node[font=\tiny\color{hustdark}] at (4.15, 0.26) {Chênh lệch quan sát được};
+
+				% KPI 3: p_Holm
+				\draw[draw=hustslate!40, fill=white, rounded corners=3pt] (5.88, 0) rectangle (9.10, 0.92);
+				\node[font=\footnotesize\bfseries\color{hustdark}] at (7.49, 0.64) {$p_{\mathrm{Holm}} = 0{,}583$};
+				\node[font=\tiny\color{hustdark}, align=center] at (7.49, 0.26) {Chưa phát hiện khác biệt\\có ý nghĩa thống kê};
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+
+	\par\vspace{0.18cm}
+
+	% Thông điệp chính (bỏ dòng Nguồn ở footer)
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\fill[hustprimary] (0, 0) rectangle (0.09, 0.48);
+		\node[anchor=west, text width=14.15cm, font=\scriptsize\color{hustdark}] at (0.20, 0.24) {\textbf{\color{hustprimary}Thông điệp chính:} Tăng cường kiểm soát tính hợp lệ của đặc trưng với mức suy giảm hiệu năng dự báo quan sát được rất nhỏ.};
+	\end{tikzpicture}
+\end{frame}
+
+% --- SLIDE 12. HIỆU CHUẨN XÁC SUẤT VỠ NỢ ---
+\begin{frame}{12. Hiệu chuẩn xác suất vỡ nợ}
+	\vspace{-0.26cm}
+	\begin{columns}[T]
+		% Vùng trái (~41%): Cơ sở toán học (mở rộng chiều cao, tăng cỡ công thức & khoảng cách)
+		\begin{column}{0.41\textwidth}
+			{\footnotesize\bfseries\color{hustprimary}Cơ sở toán học}\par\vspace{0.06cm}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				% Khối 1: Bản chất hiệu chuẩn
+				\fill[hustbg!55, rounded corners=2pt] (0, 2.96) rectangle (5.85, 5.10);
+				\fill[hustprimary] (0, 2.96) rectangle (0.09, 5.10);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustprimary}] at (0.20, 4.90) {Bản chất của hiệu chuẩn};
+				\node[anchor=north west, text width=5.50cm, font=\scriptsize\color{hustdark}] at (0.18, 4.68) {Khả năng xếp hạng rủi ro không đồng nghĩa với độ tin cậy của xác suất dự báo.};
+				\node[font=\large\color{hustprimary}] at (2.92, 3.74) {$\mathbb{P}(Y = 1 \mid \widehat{p} = p) = p$};
+				\node[anchor=north west, text width=5.50cm, font=\tiny\color{hustslate}] at (0.18, 3.30) {Nhóm có $\widehat{p} \approx 10\%$ kỳ vọng tỷ lệ vỡ nợ thực tế gần $10\%$.};
+
+				% Khối 2: Platt Scaling
+				\fill[husttealbg!40, rounded corners=2pt] (0, 0) rectangle (5.85, 2.76);
+				\fill[hustteal] (0, 0) rectangle (0.09, 2.76);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustteal}] at (0.20, 2.54) {Phương pháp Platt Scaling};
+
+				\node[font=\large\color{hustdark}] at (2.95, 1.94) {$\widehat{p}_{\mathrm{cal}} = \sigma\!\big(a\,\operatorname{logit}(\widehat{p}) + b\big)$};
+				\node[font=\footnotesize\color{hustdark}] at (2.95, 1.22) {$\sigma(z) = \dfrac{1}{1+e^{-z}}, \qquad \operatorname{logit}(p) = \ln\dfrac{p}{1-p}$};
+				\node[anchor=north west, text width=5.50cm, font=\tiny\color{hustdark}] at (0.18, 0.66) {
+					$\bullet$~$a = 0{,}9876,\; b = 0{,}1585$ ước lượng trên TRAIN\_STOP.\\[1pt]
+					$\bullet$~$a > 0$: đơn điệu tăng, bảo toàn thứ tự xếp hạng rủi ro.
+				};
+			\end{tikzpicture}
+		\end{column}
+
+		% Vùng phải (~56%): Reliability Diagram lớn hơn + Bảng chỉ số
+		\begin{column}{0.56\textwidth}
+			{\footnotesize\bfseries\color{hustprimary}Thực nghiệm trên Validation (LightGBM --- 126 đặc trưng)}\par\vspace{0.05cm}
+			\centering
+			\includegraphics[width=8.65cm, height=3.85cm, keepaspectratio]{figures/fig_s12_reliability.png}\par\vspace{0.08cm}
+			{\scriptsize\setlength{\tabcolsep}{4.2pt}
+			\begin{tabular}{lrrr}
+				\hline
+				\textbf{Chỉ số} & \textbf{Trước hiệu chuẩn} & \textbf{Sau hiệu chuẩn} & \textbf{Thay đổi} \\
+				\hline
+				ROC-AUC $\uparrow$ & 0,7754 & \textbf{0,7754} & \textbf{Không đổi} \\
+				ECE (10 phân vị) $\downarrow$ & 0,0118 & \textbf{\color{hustteal}0,0058} & \textbf{\color{hustteal}$-$50,8\%} \\
+				Brier Score $\downarrow$ & 0,0396 & \textbf{\color{hustteal}0,0394} & $-$0,0002 \\
+				LogLoss $\downarrow$ & 0,1596 & \textbf{\color{hustteal}0,1579} & $-$0,0017 \\
+				\hline
+			\end{tabular}
+			}
+		\end{column}
+	\end{columns}
+
+	\par\vspace{0.08cm}
+
+	% Thông điệp nghiên cứu
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\fill[hustprimary] (0, 0) rectangle (0.09, 0.56);
+		\node[anchor=west, text width=14.00cm, font=\scriptsize\color{hustdark}] at (0.20, 0.28) {\textbf{\color{hustprimary}Thông điệp chính:} Hiệu chuẩn giúp xác suất dự báo phù hợp hơn với tỷ lệ vỡ nợ quan sát được, đồng thời bảo toàn khả năng xếp hạng rủi ro.};
+	\end{tikzpicture}
+	\srcnote{Mô hình LightGBM 126 đặc trưng trên Validation (226.794 hồ sơ; vỡ nợ 4,37\%); hiệu chuẩn Platt trên TRAIN\_STOP.}
+\end{frame}
+
+% =====================================================================
+% PHẦN IV. HỆ THỐNG HỖ TRỢ RA QUYẾT ĐỊNH
+% =====================================================================
+\section{Hệ thống Hỗ trợ Ra quyết định}
+
+% --- SLIDE 13. PHÂN TÍCH NGƯỠNG VÀ ĐỘ ỔN ĐỊNH CỦA QUYẾT ĐỊNH TÍN DỤNG ---
+\begin{frame}{13. Phân tích ngưỡng và độ ổn định của quyết định tín dụng}
+	\vspace{-0.14cm}
+	\begin{columns}[T]
+		% Cột trái (~50%): Phân tích ngưỡng quyết định
+		\begin{column}{0.50\textwidth}
+			{\footnotesize\bfseries\color{hustprimary}1. Phân tích ngưỡng quyết định}\par\vspace{0.14cm}
+			{\footnotesize\color{hustdark}
+			$\left\{\begin{aligned}
+				U_A(p) &= (1-p)m - p\,\mathrm{LGD} \\
+				U_R(p) &= (1-p)(1-\varphi)m - p(1-\rho)\mathrm{LGD} - \kappa \\
+				U_D(p) &= 0
+			\end{aligned}\right.$
+			}\par\vspace{0.22cm}
+			{\footnotesize\color{hustdark}
+			$\displaystyle \max_{a_1,\ldots,a_N}\frac{1}{N}\sum_{i=1}^{N}U_{a_i}(p_i)
+			\quad\text{s.t.}\quad
+			\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}(a_i=R)\le K$
+			}\par\vspace{0.18cm}
+			{\scriptsize\color{hustslate}$p$: PD đã hiệu chuẩn;\; $K$: tỷ lệ thẩm định tối đa;\; $A,R,D$: Duyệt, Thẩm định, Từ chối.}\par\vspace{0.22cm}
+			{\footnotesize\bfseries\color{hustprimary}Vượt năng lực thẩm định: 1.080/1.800 kịch bản}\par\vspace{0.06cm}
+			{\scriptsize\color{hustdark}Chính sách hiện tại (ngưỡng PD 3\%; 8\%; 15\%) vượt năng lực thẩm định khi $K \le 20\%$ trong các mức khảo sát.}
+		\end{column}
+
+		% Cột phải (~47%): Độ ổn định của đề xuất
+		\begin{column}{0.47\textwidth}
+			{\footnotesize\bfseries\color{hustprimary}2. Độ ổn định của đề xuất}\par\vspace{0.12cm}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\fill[husttealbg!40, rounded corners=3pt] (0, 0) rectangle (6.75, 1.92);
+				\fill[hustteal] (0, 0) rectangle (0.09, 1.92);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustteal}] at (0.22, 1.68) {LightGBM 126 đặc trưng (5 seed)};
+				\node[anchor=north west, text width=6.35cm, font=\footnotesize\color{hustdark}] at (0.20, 1.40) {
+					$\bullet$~$\Delta\mathrm{AUC} = \mathbf{0{,}000913}$ {\scriptsize($\max - \min$ qua 5 seed)}\\[4pt]
+					$\bullet$~\textbf{17,05\%} đổi tầng rủi ro\\[4pt]
+					$\bullet$~\textbf{11,86\%} đổi hành động đề xuất
+				};
+			\end{tikzpicture}\par\vspace{0.34cm}
+			{\scriptsize\bfseries\color{hustprimary}Ảnh hưởng của việc thay đổi ngưỡng duyệt}\par\vspace{0.12cm}
+			{\scriptsize\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{4pt}
+			\begin{tabular}{@{}lrr@{}}
+				\hline
+				\textbf{Chỉ tiêu} & \textbf{\shortstack[r]{Hiện tại\\(3\%; 15\%)}} & \textbf{\shortstack[r]{Khảo sát\\(5\%; 15\%)}} \\
+				\hline
+				Tỷ lệ cần thẩm định & 35,83\% & \textbf{\color{hustteal}18,88\%} $\downarrow$ \\
+				Tỷ lệ đổi hành động & 11,86\% & \textbf{\color{hustteal}9,90\%} $\downarrow$ \\
+				\shortstack[l]{Tỷ lệ vỡ nợ quan sát\\trong nhóm đề xuất duyệt} & 1,59\% & \textbf{\color{hustred}2,30\%} $\uparrow$ \\
+				\hline
+			\end{tabular}
+			}
+		\end{column}
+	\end{columns}
+
+	\par\vspace{0.26cm}
+
+	% Phần dưới: Thông điệp kết luận
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\fill[hustprimary] (0, 0) rectangle (0.09, 0.48);
+		\node[anchor=west, text width=14.00cm, font=\footnotesize\bfseries\color{hustprimary}] at (0.22, 0.24) {Hiệu năng dự báo ổn định chưa đảm bảo đề xuất tín dụng nhất quán.};
+	\end{tikzpicture}
+	\srcnote{LightGBM 126 đặc trưng; Validation (226.794 hồ sơ); khảo sát thăm dò sau Lockbox với chính sách mô phỏng dựa trên PD và chi phí giả định.}
+\end{frame}
+
+% --- SLIDE 14. LỰA CHỌN MÔ HÌNH TRIỂN KHAI ---
+\begin{frame}{14. Lựa chọn mô hình triển khai}
+	\vspace{-0.12cm}
+	\begin{columns}[T]
+		% Cột trái (~47%): Điều kiện lựa chọn
+		\begin{column}{0.47\textwidth}
+			{\footnotesize\bfseries\color{hustprimary}1. Điều kiện lựa chọn}\par\vspace{0.12cm}
+			{\scriptsize\color{hustdark}
+			\textbf{\color{hustprimary}Điều kiện bắt buộc ($J$):}\\[3pt]
+			$\bullet$~Tính hợp lệ của dữ liệu (không rò rỉ xác nhận sau $T_0$).\\[3pt]
+			$\bullet$~Khả năng phân biệt rủi ro và chất lượng xác suất tối thiểu.\\[3pt]
+			$\bullet$~Độ ổn định theo thời gian (PSI và sai lệch theo tháng).\\[3pt]
+			$\bullet$~Khả năng giải thích và tích hợp hệ thống.\\[10pt]
+			\textbf{\color{hustteal}Tiêu chí đánh giá mô hình:}\\[3pt]
+			$\bullet$~Phân biệt rủi ro (\texttt{ROC-AUC}), xác suất (\texttt{ECE}) và chỉ tiêu nghiệp vụ (kiểm định mức suy giảm chỉ tiêu nghiệp vụ); ưu tiên mô hình đơn giản hơn khi đáp ứng quy tắc.
+			}\par\vspace{0.22cm}
+			{\small\color{hustprimary}
+			$\mathcal{M}_{\mathrm{eligible}} = \{M \in \mathcal{M} : g_j(M) = 1,\ \forall j \in J\}$
+			}\par\vspace{0.06cm}
+			{\scriptsize\color{hustslate}$g_j$: điều kiện bắt buộc tương ứng thuộc tập $J$.}
+		\end{column}
+
+		% Cột phải (~50%): Quy trình lựa chọn
+		\begin{column}{0.50\textwidth}
+			{\footnotesize\bfseries\color{hustprimary}2. Quy trình lựa chọn}\par\vspace{0.12cm}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\tikzset{
+					stp/.style={draw=hustprimary!55, fill=hustbg!40, rounded corners=2pt, text width=4.05cm, minimum height=0.50cm, align=center, font=\scriptsize\bfseries\color{hustdark}, inner sep=2.5pt},
+					arr/.style={->, >=Latex, thick, color=hustprimary}
+				}
+				\node[stp] (p1) at (2.10, 3.50) {Tập mô hình ứng viên $\mathcal{M}$};
+				\node[stp, draw=hustteal!65, fill=husttealbg!40] (p2) at (2.10, 2.70) {Kiểm tra điều kiện bắt buộc ($J$)};
+				\node[stp] (p3) at (2.10, 1.90) {Kiểm định không thua kém};
+				\node[stp] (p4) at (2.10, 1.10) {So sánh các tiêu chí còn lại};
+				\node[stp, draw=hustprimary, fill=hustprimary!12, text=hustprimary] (p5) at (2.10, 0.30) {Lựa chọn mô hình phù hợp};
+
+				\draw[arr] (p1) -- (p2);
+				\draw[arr] (p2) -- (p3);
+				\draw[arr] (p3) -- (p4);
+				\draw[arr] (p4) -- (p5);
+
+				% Công thức kiểm định không thua kém & hiệu chỉnh mức ý nghĩa (phóng to)
+				\node[anchor=north west, text width=2.95cm, font=\scriptsize\color{hustdark}] at (4.34, 3.72) {
+					\textbf{\color{hustteal}Không thua kém}\\
+					{\tiny (chiều càng lớn càng tốt):}\\[5pt]
+					$H_0:\ \mu_M - \mu_{\mathrm{ref}} \le -\delta$\\[4pt]
+					$H_1:\ \mu_M - \mu_{\mathrm{ref}} > -\delta$\\[8pt]
+					{\tiny\color{hustslate}$\delta$: biên không thua kém; chỉ tiêu càng nhỏ càng tốt đảo chiều.}\\[10pt]
+					\textbf{\color{hustprimary}Hiệu chỉnh mức ý nghĩa:}\\[4pt]
+					{\footnotesize $\displaystyle \alpha' = \frac{\alpha}{N_H}$}\\[4pt]
+					{\tiny\color{hustslate}$N_H$: số giả thuyết trong họ kiểm định.}
+				};
+			\end{tikzpicture}\par\vspace{0.14cm}
+			{\scriptsize\color{hustdark}\textbf{\color{hustprimary}Ứng viên triển khai:} LightGBM --- 126 đặc trưng.}
+		\end{column}
+	\end{columns}
+
+	\par\vspace{0.26cm}
+
+	% Thông điệp cuối slide
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\fill[hustprimary] (0, 0) rectangle (0.09, 0.48);
+		\node[anchor=west, text width=14.00cm, font=\footnotesize\bfseries\color{hustprimary}] at (0.22, 0.24) {Mô hình có hiệu năng dự báo cao nhất chưa chắc là mô hình phù hợp nhất để triển khai.};
+	\end{tikzpicture}
+\end{frame}
+
+% --- SLIDE 15. HỆ THỐNG HỖ TRỢ THẨM ĐỊNH TÍN DỤNG ---
+\begin{frame}{15. Hệ thống hỗ trợ thẩm định tín dụng}
+	\vspace{-0.18cm}
+	\begin{columns}[T]
+		% Vùng trái (~25%): Sơ đồ kiến trúc 4 tầng + nhánh giám sát (giãn khoảng cách giữa các ô)
+		\begin{column}{0.25\textwidth}
+			{\footnotesize\bfseries\color{hustprimary}Kiến trúc hệ thống}\par\vspace{0.10cm}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\tikzset{
+					lyr/.style={draw=hustprimary!55, fill=hustbg!45, rounded corners=2pt, text width=3.35cm, minimum height=0.76cm, align=center, font=\tiny, inner sep=2.5pt},
+					arr/.style={->, >=Latex, thick, color=hustprimary}
+				}
+				\node[lyr] (l1) at (1.76, 4.72) {\textbf{\color{hustprimary}1. Tầng dữ liệu}\\Home Credit $\to$ Bronze $\to$ Silver $\to$ Gold};
+				\node[lyr, draw=hustteal!65, fill=husttealbg!40] (l2) at (1.76, 3.56) {\textbf{\color{hustteal}2. Tầng mô hình}\\126 đặc trưng $\to$ \mbox{LightGBM} + Platt $\to$ SHAP};
+				\node[lyr] (l3) at (1.76, 2.40) {\textbf{\color{hustprimary}3. Tầng dịch vụ}\\API $\to$ Chính sách $\to$ Maker--Checker};
+				\node[lyr, draw=hustamber!65, fill=hustamberbg!40] (l4) at (1.76, 1.24) {\textbf{\color{hustamber}4. Tầng ứng dụng}\\Chuyên viên $\mid$ Kỹ sư dữ liệu};
+
+				\draw[arr] (l1) -- (l2);
+				\draw[arr] (l2) -- (l3);
+				\draw[arr] (l3) -- (l4);
+
+				% Thành phần giám sát dữ liệu & mô hình
+				\draw[draw=hustslate!50, fill=hustslate!10, rounded corners=2pt] (0.04, 0) rectangle (3.48, 0.56);
+				\node[align=center, font=\tiny\color{hustdark}] at (1.76, 0.28) {\textbf{Giám sát dữ liệu \& mô hình}\\CSI/PSI, độ trễ nhãn, AUC};
+				\draw[->, >=Latex, thick, dashed, color=hustslate] (l4.south) -- (1.76, 0.56);
+			\end{tikzpicture}
+		\end{column}
+
+		% Vùng phải (~72%): Hai screenshot giao diện Web thực tế
+		\begin{column}{0.72\textwidth}
+			{\footnotesize\bfseries\color{hustprimary}Hệ thống hỗ trợ thẩm định tín dụng}\par\vspace{0.10cm}
+			\begin{columns}[T]
+				\begin{column}{0.49\textwidth}
+					\centering
+					\includegraphics[width=5.12cm, height=4.30cm, keepaspectratio]{figures/ui_06_case_detail_crop.png}\par\vspace{0.06cm}
+					{\scriptsize\bfseries\color{hustprimary}Đánh giá hồ sơ tín dụng}\par
+					{\tiny\color{hustslate}PD $\cdot$ SHAP $\cdot$ Chính sách tín dụng.}
+				\end{column}
+				\begin{column}{0.49\textwidth}
+					\centering
+					\includegraphics[width=5.12cm, height=4.30cm, keepaspectratio]{figures/ui_03_monitoring_crop.png}\par\vspace{0.06cm}
+					{\scriptsize\bfseries\color{hustteal}Giám sát dữ liệu và mô hình}\par
+					{\tiny\color{hustslate}Data Quality $\cdot$ CSI/PSI $\cdot$ Model Performance.}
+				\end{column}
+			\end{columns}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% =====================================================================
+% PHẦN V. KẾT LUẬN
+% =====================================================================
+\section{Kết luận và Hướng phát triển}
+
+% --- SLIDE 16. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN ---
+\begin{frame}{16. Kết luận và hướng phát triển}
+	\vspace{-0.26cm}
+
+	% Phần trên: Ba nhóm kết quả đạt được (cùng bounding box -> thẳng hàng tuyệt đối)
+	{\footnotesize\bfseries\color{hustprimary}Kết quả đạt được}\par\vspace{0.04cm}
+	\begin{columns}[T]
+		\begin{column}{0.32\textwidth}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\path (0, 0) rectangle (4.48, 1.18);
+				\fill[hustprimary] (0, 1.12) rectangle (4.48, 1.16);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustprimary}] at (0, 0.94) {Dữ liệu và biểu diễn};
+				\node[anchor=north west, text width=4.44cm, font=\scriptsize\color{hustdark}] at (0, 0.78) {
+					Quy trình xử lý và thử nghiệm biểu diễn lịch sử đa cấp.
+				};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.32\textwidth}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\path (0, 0) rectangle (4.48, 1.18);
+				\fill[hustteal] (0, 1.12) rectangle (4.48, 1.16);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustteal}] at (0, 0.94) {Phương pháp đánh giá};
+				\node[anchor=north west, text width=4.44cm, font=\scriptsize\color{hustdark}] at (0, 0.78) {
+					Độ nhạy đặc trưng, hiệu chuẩn xác suất và độ ổn định đề xuất.
+				};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.32\textwidth}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\path (0, 0) rectangle (4.48, 1.18);
+				\fill[hustamber] (0, 1.12) rectangle (4.48, 1.16);
+				\node[anchor=west, font=\scriptsize\bfseries\color{hustamber}] at (0, 0.94) {Hỗ trợ thẩm định};
+				\node[anchor=north west, text width=4.44cm, font=\scriptsize\color{hustdark}] at (0, 0.78) {
+					Kết hợp mô hình dự báo, giải thích SHAP và chính sách tín dụng.
+				};
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+
+	\par\vspace{0.02cm}
+
+	% Phần giữa (trọng tâm nổi bật nhất): Kết luận từ thực nghiệm
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\fill[hustbg!55, rounded corners=2pt] (0, 0) rectangle (14.28, 2.16);
+		\fill[hustprimary] (0, 0) rectangle (0.10, 2.16);
+		\node[anchor=west, font=\footnotesize\bfseries\color{hustprimary}] at (0.24, 1.90) {Kết luận từ thực nghiệm};
+		\node[anchor=north west, text width=13.80cm, font=\footnotesize\color{hustdark}] at (0.24, 1.66) {
+			1.~Kiểm soát tập đặc trưng giúp hạn chế thông tin không hợp lệ với mức suy giảm AUC quan sát được rất nhỏ.\\[3pt]
+			2.~Hiệu chuẩn xác suất cải thiện độ tin cậy của PD mà vẫn duy trì khả năng xếp hạng.\\[3pt]
+			3.~Cân bằng đánh đổi giữa rủi ro tín dụng, tính nhất quán của đề xuất và năng lực thẩm định.
+		};
+	\end{tikzpicture}
+
+	\par\vspace{0.05cm}
+
+	% Phần dưới: Hai cột Hướng phát triển & Giới hạn nghiên cứu
+	\begin{columns}[T]
+		\begin{column}{0.56\textwidth}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\fill[hustteal] (0, 0) rectangle (0.08, 1.72);
+				\node[anchor=west, font=\footnotesize\bfseries\color{hustteal}] at (0.20, 1.58) {Hướng phát triển};
+				\node[anchor=north west, text width=7.75cm, font=\scriptsize\color{hustdark}] at (0.18, 1.38) {
+					$\bullet$~\textbf{Biểu diễn dữ liệu:} Khai thác sâu hơn các quan hệ tín dụng bằng mô hình đồ thị.\\[2pt]
+					$\bullet$~\textbf{Mô hình dự báo:} Nâng cao khả năng thích nghi với biến động dữ liệu theo thời gian.\\[2pt]
+					$\bullet$~\textbf{Quyết định tín dụng:} Tối ưu chính sách dựa trên chi phí, lợi nhuận và mức độ chấp nhận rủi ro.
+				};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.41\textwidth}
+			\begin{tikzpicture}[x=1cm, y=1cm]
+				\fill[hustslate] (0, 0) rectangle (0.08, 1.72);
+				\node[anchor=west, font=\footnotesize\bfseries\color{hustdark}] at (0.20, 1.58) {Giới hạn nghiên cứu};
+				\node[anchor=north west, text width=5.65cm, font=\scriptsize\color{hustslate}] at (0.18, 1.38) {
+					Dữ liệu chưa có đầy đủ thông tin về thời điểm khả dụng; hệ thống chưa được kiểm chứng trong môi trường vận hành tín dụng thực tế.
+				};
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- SLIDE CẢM ƠN / CHUYỂN Q&A ---
+\hustcontactpage{TRÂN TRỌNG CẢM ƠN HỘI ĐỒNG!}{
+	\textbf{Đề tài:} Xây dựng hệ thống hỗ trợ đánh giá rủi ro tín dụng khách hàng \\
+	\textbf{Sinh viên:} Hồ Quỳnh Anh -- MSSV: 20237289 \\
+	\textbf{GVHD:} ThS. Nguyễn Danh Tú \\[6pt]
+	\begin{itemize}\setlength\itemsep{3pt}
+		\item \textbf{Phụ lục phản biện:} \hyperlink{qa_index}{\textbf{\color{hustprimary}Mở Mục lục 15 Slide Dự phòng (B1--B15) $\rightarrow$}}
+	\end{itemize}
+}
+
+% =====================================================================
+% PHỤ LỤC: 15 SLIDE DỰ PHÒNG PHẢN BIỆN (GIỮ NGUYÊN BẢN HIỆN CÓ)
+% =====================================================================
+\appendix
+\useStyleHustOnly
+\input{backup_slides}
+
+\end{document}

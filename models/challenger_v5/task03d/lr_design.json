@@ -1,0 +1,1724 @@
+{
+  "parts": [
+    {
+      "kind": "value",
+      "feature": "has_d01_applprev_records",
+      "name": "has_d01_applprev_records",
+      "low": 0.0,
+      "high": 1.0,
+      "median": 1.0,
+      "mean": 0.7702381210897254,
+      "sd": 0.4206796380975609
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_record_count",
+      "name": "d01_applprev_record_count",
+      "low": 0.0,
+      "high": 20.0,
+      "median": 2.0,
+      "mean": 3.765247205352597,
+      "sd": 4.303326717391435
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_annuity_853A_nonnull_count",
+      "name": "d01_applprev_annuity_853A_nonnull_count",
+      "low": 0.0,
+      "high": 19.0,
+      "median": 2.0,
+      "mean": 3.6092838029885175,
+      "sd": 4.060080819091179
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_annuity_853A_sum",
+      "name": "d01_applprev_annuity_853A_sum",
+      "low": 0.0,
+      "high": 89297.07960937498,
+      "median": 10356.0,
+      "mean": 14567.92133757703,
+      "sd": 14331.386757490309
+    },
+    {
+      "kind": "missing",
+      "feature": "d01_applprev_annuity_853A_sum",
+      "name": "d01_applprev_annuity_853A_sum__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_annuity_853A_avg",
+      "name": "d01_applprev_annuity_853A_avg",
+      "low": 0.0,
+      "high": 12711.264677734327,
+      "median": 2953.35009765625,
+      "mean": 3220.1189013051317,
+      "sd": 1686.6510023876951
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_annuity_853A_min",
+      "name": "d01_applprev_annuity_853A_min",
+      "low": 0.0,
+      "high": 10944.214208984342,
+      "median": 1476.2000732421875,
+      "mean": 1721.9668374328764,
+      "sd": 1537.0670134414875
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_annuity_853A_max",
+      "name": "d01_applprev_annuity_853A_max",
+      "low": 0.0,
+      "high": 23735.676660156227,
+      "median": 4563.39990234375,
+      "mean": 5137.925184803965,
+      "sd": 3190.564334003579
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_credamount_590A_nonnull_count",
+      "name": "d01_applprev_credamount_590A_nonnull_count",
+      "low": 0.0,
+      "high": 20.0,
+      "median": 2.0,
+      "mean": 3.646589601233433,
+      "sd": 4.106090298770326
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_credamount_590A_sum",
+      "name": "d01_applprev_credamount_590A_sum",
+      "low": 3900.0,
+      "high": 1122016.3743750013,
+      "median": 105996.0,
+      "mean": 161294.7211768952,
+      "sd": 176276.23636151088
+    },
+    {
+      "kind": "missing",
+      "feature": "d01_applprev_credamount_590A_sum",
+      "name": "d01_applprev_credamount_590A_sum__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_credamount_590A_avg",
+      "name": "d01_applprev_credamount_590A_avg",
+      "low": 3600.0,
+      "high": 138579.290703125,
+      "median": 30460.0,
+      "mean": 34503.7932088576,
+      "sd": 20288.225257926475
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_credamount_590A_min",
+      "name": "d01_applprev_credamount_590A_min",
+      "low": 0.0,
+      "high": 114000.0,
+      "median": 11998.0,
+      "mean": 16434.775363577217,
+      "sd": 16146.506035925291
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_credamount_590A_max",
+      "name": "d01_applprev_credamount_590A_max",
+      "low": 3780.0,
+      "high": 250000.0,
+      "median": 50000.0,
+      "mean": 60535.24965108584,
+      "sd": 43034.168930091306
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_currdebt_94A_nonnull_count",
+      "name": "d01_applprev_currdebt_94A_nonnull_count",
+      "low": 0.0,
+      "high": 16.0,
+      "median": 2.0,
+      "mean": 2.5874863977338807,
+      "sd": 3.1076243744287817
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_currdebt_94A_sum",
+      "name": "d01_applprev_currdebt_94A_sum",
+      "low": 0.0,
+      "high": 187376.94875,
+      "median": 0.0,
+      "mean": 13012.149057672556,
+      "sd": 29637.168092887656
+    },
+    {
+      "kind": "missing",
+      "feature": "d01_applprev_currdebt_94A_sum",
+      "name": "d01_applprev_currdebt_94A_sum__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_currdebt_94A_avg",
+      "name": "d01_applprev_currdebt_94A_avg",
+      "low": 0.0,
+      "high": 78474.22160156332,
+      "median": 0.0,
+      "mean": 4198.467721365678,
+      "sd": 10365.07601083789
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_currdebt_94A_min",
+      "name": "d01_applprev_currdebt_94A_min",
+      "low": 0.0,
+      "high": 70440.1059765628,
+      "median": 0.0,
+      "mean": 1414.5271360522531,
+      "sd": 7274.604840522368
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_currdebt_94A_max",
+      "name": "d01_applprev_currdebt_94A_max",
+      "low": 0.0,
+      "high": 174947.57820312527,
+      "median": 0.0,
+      "mean": 12034.354658641674,
+      "sd": 27254.10641737162
+    },
+    {
+      "kind": "value",
+      "feature": "d01_applprev_actualdpd_943P_nonnull_count",
+      "name": "d01_applprev_actualdpd_943P_nonnull_count",
+      "low": 0.0,
+      "high": 20.0,
+      "median": 2.0,
+      "mean": 3.765184472063177,
+      "sd": 4.3033003064980155
+    },
+    {
+      "kind": "missing",
+      "feature": "d01_applprev_actualdpd_943P_sum",
+      "name": "d01_applprev_actualdpd_943P_sum__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "has_d02_bureau_records",
+      "name": "has_d02_bureau_records",
+      "low": 0.0,
+      "high": 1.0,
+      "median": 1.0,
+      "mean": 0.9687817436476512,
+      "sd": 0.17390709250248476
+    },
+    {
+      "kind": "value",
+      "feature": "bureau_total_debt",
+      "name": "bureau_total_debt",
+      "low": 0.0,
+      "high": 292546.1679687499,
+      "median": 0.0,
+      "mean": 17765.903383123343,
+      "sd": 44073.27829187428
+    },
+    {
+      "kind": "value",
+      "feature": "bureau_current_debt",
+      "name": "bureau_current_debt",
+      "low": 0.0,
+      "high": 292546.1679687499,
+      "median": 0.0,
+      "mean": 17765.345072297994,
+      "sd": 44072.98084398046
+    },
+    {
+      "kind": "value",
+      "feature": "bureau_active_credits_count",
+      "name": "bureau_active_credits_count",
+      "low": 0.0,
+      "high": 3.0,
+      "median": 0.0,
+      "mean": 0.42946606732247083,
+      "sd": 0.6527114367676157
+    },
+    {
+      "kind": "value",
+      "feature": "bureau_total_queries",
+      "name": "bureau_total_queries",
+      "low": 0.0,
+      "high": 29.0,
+      "median": 3.0,
+      "mean": 4.702074782906626,
+      "sd": 4.822109880839584
+    },
+    {
+      "kind": "missing",
+      "feature": "bureau_total_queries",
+      "name": "bureau_total_queries__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "bureau_queries_past_30d",
+      "name": "bureau_queries_past_30d",
+      "low": 0.0,
+      "high": 4.0,
+      "median": 0.0,
+      "mean": 0.46703003718153807,
+      "sd": 0.8430502611900437
+    },
+    {
+      "kind": "value",
+      "feature": "bureau_risk_score",
+      "name": "bureau_risk_score",
+      "low": -2.6011805534362793,
+      "high": 1.8322620391845703,
+      "median": 0.3979129195213318,
+      "mean": 0.3917632480284329,
+      "sd": 0.18606480951804405
+    },
+    {
+      "kind": "missing",
+      "feature": "bureau_risk_score",
+      "name": "bureau_risk_score__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "applicant_age",
+      "name": "applicant_age",
+      "low": 21.0,
+      "high": 73.0,
+      "median": 42.0,
+      "mean": 43.95361476452095,
+      "sd": 13.921011630078905
+    },
+    {
+      "kind": "level",
+      "feature": "gender",
+      "level": "F",
+      "name": "gender=F"
+    },
+    {
+      "kind": "level",
+      "feature": "gender",
+      "level": "M",
+      "name": "gender=M"
+    },
+    {
+      "kind": "level",
+      "feature": "education_level",
+      "level": "P106_81_188",
+      "name": "education_level=P106_81_188"
+    },
+    {
+      "kind": "level",
+      "feature": "education_level",
+      "level": "P17_36_170",
+      "name": "education_level=P17_36_170"
+    },
+    {
+      "kind": "level",
+      "feature": "education_level",
+      "level": "P33_146_175",
+      "name": "education_level=P33_146_175"
+    },
+    {
+      "kind": "level",
+      "feature": "education_level",
+      "level": "P97_36_170",
+      "name": "education_level=P97_36_170"
+    },
+    {
+      "kind": "level",
+      "feature": "marital_status",
+      "level": "DIVORCED",
+      "name": "marital_status=DIVORCED"
+    },
+    {
+      "kind": "level",
+      "feature": "marital_status",
+      "level": "LIVING_WITH_PARTNER",
+      "name": "marital_status=LIVING_WITH_PARTNER"
+    },
+    {
+      "kind": "level",
+      "feature": "marital_status",
+      "level": "MARRIED",
+      "name": "marital_status=MARRIED"
+    },
+    {
+      "kind": "level",
+      "feature": "marital_status",
+      "level": "SINGLE",
+      "name": "marital_status=SINGLE"
+    },
+    {
+      "kind": "level",
+      "feature": "marital_status",
+      "level": "WIDOWED",
+      "name": "marital_status=WIDOWED"
+    },
+    {
+      "kind": "value",
+      "feature": "num_dependents",
+      "name": "num_dependents",
+      "low": 0.0,
+      "high": 5.0,
+      "median": 0.0,
+      "mean": 0.015814820980907366,
+      "sd": 0.1950882423750287
+    },
+    {
+      "kind": "missing",
+      "feature": "num_dependents",
+      "name": "num_dependents__missing"
+    },
+    {
+      "kind": "level",
+      "feature": "income_source_type",
+      "level": "EMPLOYED",
+      "name": "income_source_type=EMPLOYED"
+    },
+    {
+      "kind": "level",
+      "feature": "income_source_type",
+      "level": "HANDICAPPED_2",
+      "name": "income_source_type=HANDICAPPED_2"
+    },
+    {
+      "kind": "level",
+      "feature": "income_source_type",
+      "level": "HANDICAPPED_3",
+      "name": "income_source_type=HANDICAPPED_3"
+    },
+    {
+      "kind": "level",
+      "feature": "income_source_type",
+      "level": "OTHER",
+      "name": "income_source_type=OTHER"
+    },
+    {
+      "kind": "level",
+      "feature": "income_source_type",
+      "level": "RETIRED_PENSIONER",
+      "name": "income_source_type=RETIRED_PENSIONER"
+    },
+    {
+      "kind": "level",
+      "feature": "income_source_type",
+      "level": "SALARIED_GOVT",
+      "name": "income_source_type=SALARIED_GOVT"
+    },
+    {
+      "kind": "level",
+      "feature": "income_source_type",
+      "level": "SELFEMPLOYED",
+      "name": "income_source_type=SELFEMPLOYED"
+    },
+    {
+      "kind": "value",
+      "feature": "main_monthly_income",
+      "name": "main_monthly_income",
+      "low": 12000.0,
+      "high": 200000.0,
+      "median": 50000.0,
+      "mean": 56915.695219341396,
+      "sd": 32687.350807250008
+    },
+    {
+      "kind": "level",
+      "feature": "employment_length",
+      "level": "LESS_ONE",
+      "name": "employment_length=LESS_ONE"
+    },
+    {
+      "kind": "level",
+      "feature": "employment_length",
+      "level": "MORE_FIVE",
+      "name": "employment_length=MORE_FIVE"
+    },
+    {
+      "kind": "level",
+      "feature": "employment_length",
+      "level": "MORE_ONE",
+      "name": "employment_length=MORE_ONE"
+    },
+    {
+      "kind": "value",
+      "feature": "requested_credit_amount",
+      "name": "requested_credit_amount",
+      "low": 5241.80029296875,
+      "high": 207597.99999999814,
+      "median": 32986.0,
+      "mean": 47066.21695149392,
+      "sd": 40102.014095021565
+    },
+    {
+      "kind": "value",
+      "feature": "requested_annuity",
+      "name": "requested_annuity",
+      "low": 600.0,
+      "high": 16666.201171875,
+      "median": 3011.400146484375,
+      "mean": 3864.5338411662506,
+      "sd": 2774.7998195009673
+    },
+    {
+      "kind": "value",
+      "feature": "debt_service_ratio",
+      "name": "debt_service_ratio",
+      "low": 0.008700000122189522,
+      "high": 0.36660000681877136,
+      "median": 0.06350000202655792,
+      "mean": 0.08066536551647562,
+      "sd": 0.06073403908897197
+    },
+    {
+      "kind": "value",
+      "feature": "credit_to_income_ratio",
+      "name": "credit_to_income_ratio",
+      "low": 0.0835999995470047,
+      "high": 5.043652911186221,
+      "median": 0.6991999745368958,
+      "mean": 0.9564198789145338,
+      "sd": 0.8334085165674093
+    },
+    {
+      "kind": "value",
+      "feature": "has_credit_bureau_b",
+      "name": "has_credit_bureau_b",
+      "low": 0.0,
+      "high": 1.0,
+      "median": 0.0,
+      "mean": 0.017419345498765844,
+      "sd": 0.13082779483412715
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_record_count",
+      "name": "cbb_record_count",
+      "low": 0.0,
+      "high": 3.0,
+      "median": 0.0,
+      "mean": 0.03493158452224981,
+      "sd": 0.28067848463261147
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_active_credit_amount_max",
+      "name": "cbb_active_credit_amount_max",
+      "low": 3668.977139892578,
+      "high": 4006291.0000000102,
+      "median": 97425.90234375,
+      "mean": 99462.06888318137,
+      "sd": 60605.08435320425
+    },
+    {
+      "kind": "missing",
+      "feature": "cbb_active_credit_amount_max",
+      "name": "cbb_active_credit_amount_max__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_active_limit_observed_count",
+      "name": "cbb_active_limit_observed_count",
+      "low": 0.0,
+      "high": 1.0,
+      "median": 0.0,
+      "mean": 0.012861530740518226,
+      "sd": 0.11267702413326743
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_active_credit_limit_max",
+      "name": "cbb_active_credit_limit_max",
+      "low": 0.0,
+      "high": 3000000.0,
+      "median": 30838.0,
+      "mean": 31806.32183651672,
+      "sd": 33307.01324017326
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_closed_credit_limit_max",
+      "name": "cbb_closed_credit_limit_max",
+      "low": 0.0,
+      "high": 558339.7431249985,
+      "median": 20000.0,
+      "mean": 20169.14726640228,
+      "sd": 6212.020850902974
+    },
+    {
+      "kind": "missing",
+      "feature": "cbb_closed_credit_limit_max",
+      "name": "cbb_closed_credit_limit_max__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_outstanding_debt_max",
+      "name": "cbb_outstanding_debt_max",
+      "low": 0.0,
+      "high": 3425746.712500002,
+      "median": 59104.2734375,
+      "mean": 60884.2109700756,
+      "sd": 52675.85720769476
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_unpaid_debt_max",
+      "name": "cbb_unpaid_debt_max",
+      "low": 0.0,
+      "high": 246749.34687499996,
+      "median": 0.0,
+      "mean": 88.69922919585413,
+      "sd": 3558.2345665095168
+    },
+    {
+      "kind": "missing",
+      "feature": "cbb_unpaid_debt_max",
+      "name": "cbb_unpaid_debt_max__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_active_residual_amount_max",
+      "name": "cbb_active_residual_amount_max",
+      "low": 0.0,
+      "high": 416063.5643750014,
+      "median": 11331.7998046875,
+      "mean": 11758.671482361053,
+      "sd": 8923.646899110036
+    },
+    {
+      "kind": "missing",
+      "feature": "cbb_active_residual_amount_max",
+      "name": "cbb_active_residual_amount_max__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_active_guaranteed_residual_max",
+      "name": "cbb_active_guaranteed_residual_max",
+      "low": 0.0,
+      "high": 409879.5375000103,
+      "median": 11080.0888671875,
+      "mean": 11520.737351067886,
+      "sd": 9099.300751066958
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_active_instalment_mean",
+      "name": "cbb_active_instalment_mean",
+      "low": 0.0,
+      "high": 105586.7933593765,
+      "median": 4585.400146484375,
+      "mean": 4620.123746516164,
+      "sd": 1281.8257769032964
+    },
+    {
+      "kind": "missing",
+      "feature": "cbb_active_instalment_mean",
+      "name": "cbb_active_instalment_mean__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_active_instalment_max",
+      "name": "cbb_active_instalment_max",
+      "low": 0.0,
+      "high": 156233.43523437576,
+      "median": 5433.60009765625,
+      "mean": 5481.313153198232,
+      "sd": 1828.4803147042535
+    },
+    {
+      "kind": "missing",
+      "feature": "cbb_closed_secured_instalment_mean",
+      "name": "cbb_closed_secured_instalment_mean__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_active_secured_total_amount_max",
+      "name": "cbb_active_secured_total_amount_max",
+      "low": 0.0,
+      "high": 4800000.0,
+      "median": 96862.0,
+      "mean": 99689.64243158484,
+      "sd": 76897.63903061324
+    },
+    {
+      "kind": "missing",
+      "feature": "cbb_active_secured_total_amount_max",
+      "name": "cbb_active_secured_total_amount_max__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_closed_secured_total_amount_max",
+      "name": "cbb_closed_secured_total_amount_max",
+      "low": 0.0,
+      "high": 5797866.210000001,
+      "median": 147711.203125,
+      "mean": 150696.33397065656,
+      "sd": 82323.98755484026
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_active_overdue_amount_max",
+      "name": "cbb_active_overdue_amount_max",
+      "low": 0.0,
+      "high": 743.6340103149432,
+      "median": 0.0,
+      "mean": 0.3974176249884902,
+      "sd": 12.65335010824331
+    },
+    {
+      "kind": "missing",
+      "feature": "cbb_active_overdue_amount_max",
+      "name": "cbb_active_overdue_amount_max__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_reported_credit_quantity_max",
+      "name": "cbb_reported_credit_quantity_max",
+      "low": 1.0,
+      "high": 5.0,
+      "median": 1.0,
+      "mean": 1.0105983066837494,
+      "sd": 0.13613498211965022
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_reported_closed_credit_quantity_max",
+      "name": "cbb_reported_closed_credit_quantity_max",
+      "low": 1.0,
+      "high": 29.0,
+      "median": 4.0,
+      "mean": 4.018938214948378,
+      "sd": 0.5969971197135576
+    },
+    {
+      "kind": "value",
+      "feature": "cbb_active_credit_purpose_distinct_count",
+      "name": "cbb_active_credit_purpose_distinct_count",
+      "low": 0.0,
+      "high": 2.0,
+      "median": 0.0,
+      "mean": 0.02434775475144347,
+      "sd": 0.19393751595646028
+    },
+    {
+      "kind": "value",
+      "feature": "has_credit_bureau_a",
+      "name": "has_credit_bureau_a",
+      "low": 0.0,
+      "high": 1.0,
+      "median": 1.0,
+      "mean": 0.866940280321291,
+      "sd": 0.3396392655122968
+    },
+    {
+      "kind": "value",
+      "feature": "cba_record_count",
+      "name": "cba_record_count",
+      "low": 0.0,
+      "high": 33.0,
+      "median": 11.0,
+      "mean": 9.952112784803102,
+      "sd": 5.19125812302614
+    },
+    {
+      "kind": "value",
+      "feature": "cba_active_limit_observed_count",
+      "name": "cba_active_limit_observed_count",
+      "low": 0.0,
+      "high": 3.0,
+      "median": 1.0,
+      "mean": 0.7590486737941334,
+      "sd": 0.7655590347635107
+    },
+    {
+      "kind": "value",
+      "feature": "cba_closed_limit_observed_count",
+      "name": "cba_closed_limit_observed_count",
+      "low": 0.0,
+      "high": 5.0,
+      "median": 0.0,
+      "mean": 0.40456215783213056,
+      "sd": 0.8981863116272406
+    },
+    {
+      "kind": "value",
+      "feature": "cba_active_credit_limit_max",
+      "name": "cba_active_credit_limit_max",
+      "low": 0.0,
+      "high": 1000000.0,
+      "median": 21690.6005859375,
+      "mean": 46340.2620642528,
+      "sd": 89715.74706649255
+    },
+    {
+      "kind": "missing",
+      "feature": "cba_active_credit_limit_max",
+      "name": "cba_active_credit_limit_max__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cba_closed_credit_limit_max",
+      "name": "cba_closed_credit_limit_max",
+      "low": 0.0,
+      "high": 537957.0512499985,
+      "median": 22000.0,
+      "mean": 25795.80593748855,
+      "sd": 29460.66758039706
+    },
+    {
+      "kind": "missing",
+      "feature": "cba_closed_credit_limit_max",
+      "name": "cba_closed_credit_limit_max__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cba_active_total_amount_max",
+      "name": "cba_active_total_amount_max",
+      "low": 4471.899045410158,
+      "high": 3707474.5,
+      "median": 99942.0703125,
+      "mean": 185855.14910379233,
+      "sd": 371909.98254150356
+    },
+    {
+      "kind": "missing",
+      "feature": "cba_active_total_amount_max",
+      "name": "cba_active_total_amount_max__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cba_closed_total_amount_max",
+      "name": "cba_closed_total_amount_max",
+      "low": 3398.0,
+      "high": 2611340.75,
+      "median": 70000.0,
+      "mean": 115724.82128157545,
+      "sd": 218784.15284910944
+    },
+    {
+      "kind": "missing",
+      "feature": "cba_closed_total_amount_max",
+      "name": "cba_closed_total_amount_max__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cba_active_outstanding_max",
+      "name": "cba_active_outstanding_max",
+      "low": 0.0,
+      "high": 3123720.37000001,
+      "median": 59150.951171875,
+      "mean": 157386.58892371444,
+      "sd": 355960.21838070534
+    },
+    {
+      "kind": "missing",
+      "feature": "cba_active_outstanding_max",
+      "name": "cba_active_outstanding_max__missing"
+    },
+    {
+      "kind": "missing",
+      "feature": "cba_closed_outstanding_max",
+      "name": "cba_closed_outstanding_max__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cba_active_overdue_max",
+      "name": "cba_active_overdue_max",
+      "low": 0.0,
+      "high": 53861.474531250155,
+      "median": 0.0,
+      "mean": 455.1920247141237,
+      "sd": 4024.4936609458778
+    },
+    {
+      "kind": "value",
+      "feature": "cba_active_monthly_instalment_mean",
+      "name": "cba_active_monthly_instalment_mean",
+      "low": 0.0,
+      "high": 33277.13703124999,
+      "median": 3585.60009765625,
+      "mean": 4482.977435215311,
+      "sd": 4248.921398845379
+    },
+    {
+      "kind": "missing",
+      "feature": "cba_active_monthly_instalment_mean",
+      "name": "cba_active_monthly_instalment_mean__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cba_active_monthly_instalment_max",
+      "name": "cba_active_monthly_instalment_max",
+      "low": 0.0,
+      "high": 56219.04154296872,
+      "median": 5045.301025390625,
+      "mean": 6579.819328777171,
+      "sd": 6794.514790923762
+    },
+    {
+      "kind": "value",
+      "feature": "cba_closed_monthly_instalment_mean",
+      "name": "cba_closed_monthly_instalment_mean",
+      "low": 0.0,
+      "high": 86824.14453124997,
+      "median": 2204.533447265625,
+      "mean": 3456.8913727464706,
+      "sd": 6761.34839954975
+    },
+    {
+      "kind": "missing",
+      "feature": "cba_closed_monthly_instalment_mean",
+      "name": "cba_closed_monthly_instalment_mean__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "cba_contract_status_distinct_count",
+      "name": "cba_contract_status_distinct_count",
+      "low": 0.0,
+      "high": 3.0,
+      "median": 2.0,
+      "mean": 1.7049593078105358,
+      "sd": 0.7379451323348929
+    },
+    {
+      "kind": "value",
+      "feature": "cba_closed_status_distinct_count",
+      "name": "cba_closed_status_distinct_count",
+      "low": 0.0,
+      "high": 5.0,
+      "median": 1.0,
+      "mean": 1.5237457564548935,
+      "sd": 0.9772779760851106
+    },
+    {
+      "kind": "value",
+      "feature": "cba_active_credit_purpose_distinct_count",
+      "name": "cba_active_credit_purpose_distinct_count",
+      "low": 0.0,
+      "high": 3.0,
+      "median": 2.0,
+      "mean": 1.898706246546653,
+      "sd": 0.9025621262195221
+    },
+    {
+      "kind": "value",
+      "feature": "cba_closed_credit_purpose_distinct_count",
+      "name": "cba_closed_credit_purpose_distinct_count",
+      "low": 0.0,
+      "high": 6.0,
+      "median": 1.0,
+      "mean": 1.8931483183859208,
+      "sd": 1.4089780866627417
+    },
+    {
+      "kind": "value",
+      "feature": "person_record_count",
+      "name": "person_record_count",
+      "low": 1.0,
+      "high": 5.0,
+      "median": 2.0,
+      "mean": 2.0387281549415737,
+      "sd": 1.1709788059579698
+    },
+    {
+      "kind": "value",
+      "feature": "person_applicant_children_max",
+      "name": "person_applicant_children_max",
+      "low": 0.0,
+      "high": 5.0,
+      "median": 0.0,
+      "mean": 0.004041471529944288,
+      "sd": 0.09057670915152814
+    },
+    {
+      "kind": "missing",
+      "feature": "person_applicant_children_max",
+      "name": "person_applicant_children_max__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "person_contact_role_nunique",
+      "name": "person_contact_role_nunique",
+      "low": 1.0,
+      "high": 3.0,
+      "median": 1.0,
+      "mean": 1.7893030090263553,
+      "sd": 0.8990453122225583
+    },
+    {
+      "kind": "value",
+      "feature": "person_relationship_415_nunique",
+      "name": "person_relationship_415_nunique",
+      "low": 0.0,
+      "high": 2.0,
+      "median": 0.0,
+      "mean": 0.5081685981281352,
+      "sd": 0.6927021746869938
+    },
+    {
+      "kind": "value",
+      "feature": "person_education_nunique",
+      "name": "person_education_nunique",
+      "low": 1.0,
+      "high": 2.0,
+      "median": 1.0,
+      "mean": 1.472422687252837,
+      "sd": 0.49923891256756536
+    },
+    {
+      "kind": "value",
+      "feature": "person_remitter_observed_count",
+      "name": "person_remitter_observed_count",
+      "low": 0.0,
+      "high": 2.0,
+      "median": 0.0,
+      "mean": 0.5549362653907681,
+      "sd": 0.755261789104712
+    },
+    {
+      "kind": "value",
+      "feature": "person_main_income_missing_ratio",
+      "name": "person_main_income_missing_ratio",
+      "low": 0.0,
+      "high": 0.800000011920929,
+      "median": 0.5,
+      "mean": 0.32947789474425837,
+      "sd": 0.32986741089609195
+    },
+    {
+      "kind": "level",
+      "feature": "static_card_type",
+      "level": "INSTANT",
+      "name": "static_card_type=INSTANT"
+    },
+    {
+      "kind": "level",
+      "feature": "static_card_type",
+      "level": "PERSONALIZED",
+      "name": "static_card_type=PERSONALIZED"
+    },
+    {
+      "kind": "level",
+      "feature": "static_credit_type",
+      "level": "CAL",
+      "name": "static_credit_type=CAL"
+    },
+    {
+      "kind": "level",
+      "feature": "static_credit_type",
+      "level": "REL",
+      "name": "static_credit_type=REL"
+    },
+    {
+      "kind": "level",
+      "feature": "static_application_process_type",
+      "level": "BO",
+      "name": "static_application_process_type=BO"
+    },
+    {
+      "kind": "value",
+      "feature": "static_demographic_change_flag",
+      "name": "static_demographic_change_flag",
+      "low": 0.0,
+      "high": 1.0,
+      "median": 1.0,
+      "mean": 0.996965880329012,
+      "sd": 0.054999216256326325
+    },
+    {
+      "kind": "missing",
+      "feature": "static_demographic_change_flag",
+      "name": "static_demographic_change_flag__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "static_employment_length_change_flag",
+      "name": "static_employment_length_change_flag",
+      "low": 0.0,
+      "high": 1.0,
+      "median": 1.0,
+      "mean": 0.999226691566957,
+      "sd": 0.027797669454658534
+    },
+    {
+      "kind": "missing",
+      "feature": "static_employment_length_change_flag",
+      "name": "static_employment_length_change_flag__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "static_same_phone_application_count",
+      "name": "static_same_phone_application_count",
+      "low": 0.0,
+      "high": 18.0,
+      "median": 0.0,
+      "mean": 0.39119634795742825,
+      "sd": 2.037699578351917
+    },
+    {
+      "kind": "value",
+      "feature": "static_same_employer_applications_30d",
+      "name": "static_same_employer_applications_30d",
+      "low": 0.0,
+      "high": 62.0,
+      "median": 0.0,
+      "mean": 0.8532692488653719,
+      "sd": 5.516977066783851
+    },
+    {
+      "kind": "value",
+      "feature": "static_same_employer_applications_7d",
+      "name": "static_same_employer_applications_7d",
+      "low": 0.0,
+      "high": 16.0,
+      "median": 0.0,
+      "mean": 0.218674976414696,
+      "sd": 1.421561397869679
+    },
+    {
+      "kind": "value",
+      "feature": "static_same_mobile_application_count",
+      "name": "static_same_mobile_application_count",
+      "low": 0.0,
+      "high": 21.0,
+      "median": 1.0,
+      "mean": 2.483314151423684,
+      "sd": 3.454730437008409
+    },
+    {
+      "kind": "value",
+      "feature": "static_home_phone_count",
+      "name": "static_home_phone_count",
+      "low": 0.0,
+      "high": 4.0,
+      "median": 0.0,
+      "mean": 0.6228559088726586,
+      "sd": 0.8261071061515232
+    },
+    {
+      "kind": "value",
+      "feature": "static_same_mobile_person_count",
+      "name": "static_same_mobile_person_count",
+      "low": 1.0,
+      "high": 6.0,
+      "median": 1.0,
+      "mean": 1.719514637365395,
+      "sd": 1.038719458063191
+    },
+    {
+      "kind": "value",
+      "feature": "static_previous_annuity_max",
+      "name": "static_previous_annuity_max",
+      "low": 0.0,
+      "high": 374800.0,
+      "median": 9340.0,
+      "mean": 22668.446658783247,
+      "sd": 45103.57611828313
+    },
+    {
+      "kind": "missing",
+      "feature": "static_previous_annuity_max",
+      "name": "static_previous_annuity_max__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "static_historical_principal_debt_max",
+      "name": "static_historical_principal_debt_max",
+      "low": 0.0,
+      "high": 238210.67531250056,
+      "median": 29954.7216796875,
+      "mean": 40738.28563955094,
+      "sd": 42673.38285646693
+    },
+    {
+      "kind": "value",
+      "feature": "has_debitcard",
+      "name": "has_debitcard",
+      "low": 0.0,
+      "high": 1.0,
+      "median": 0.0,
+      "mean": 0.07283817465430338,
+      "sd": 0.25987068893457876
+    },
+    {
+      "kind": "value",
+      "feature": "debitcard_record_count",
+      "name": "debitcard_record_count",
+      "low": 0.0,
+      "high": 3.0,
+      "median": 0.0,
+      "mean": 0.09811848388116384,
+      "sd": 0.38884806936982697
+    },
+    {
+      "kind": "value",
+      "feature": "debitcard_avg_balance_180d_mean",
+      "name": "debitcard_avg_balance_180d_mean",
+      "low": 0.0,
+      "high": 4680.401826171869,
+      "median": 0.0,
+      "mean": 0.6996774623481808,
+      "sd": 41.5465737791915
+    },
+    {
+      "kind": "missing",
+      "feature": "debitcard_avg_balance_180d_mean",
+      "name": "debitcard_avg_balance_180d_mean__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "debitcard_avg_balance_180d_max",
+      "name": "debitcard_avg_balance_180d_max",
+      "low": 0.0,
+      "high": 4699.037880859373,
+      "median": 0.0,
+      "mean": 0.7182257735531722,
+      "sd": 42.183958626266765
+    },
+    {
+      "kind": "value",
+      "feature": "debitcard_turnover_30d_mean",
+      "name": "debitcard_turnover_30d_mean",
+      "low": 0.0,
+      "high": 110000.0,
+      "median": 0.0,
+      "mean": 32.38511178592436,
+      "sd": 1474.6978813402036
+    },
+    {
+      "kind": "missing",
+      "feature": "debitcard_turnover_30d_mean",
+      "name": "debitcard_turnover_30d_mean__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "debitcard_turnover_30d_max",
+      "name": "debitcard_turnover_30d_max",
+      "low": 0.0,
+      "high": 114000.0,
+      "median": 0.0,
+      "mean": 34.49308355730032,
+      "sd": 1558.2763181462644
+    },
+    {
+      "kind": "value",
+      "feature": "debitcard_turnover_180d_mean",
+      "name": "debitcard_turnover_180d_mean",
+      "low": 0.12000000476837158,
+      "high": 200000.0,
+      "median": 30000.0,
+      "mean": 30057.48634820797,
+      "sd": 3101.708380486463
+    },
+    {
+      "kind": "value",
+      "feature": "debitcard_turnover_180d_max",
+      "name": "debitcard_turnover_180d_max",
+      "low": 0.12000000476837158,
+      "high": 200000.0,
+      "median": 30000.0,
+      "mean": 30063.897880320717,
+      "sd": 3172.6205839442537
+    },
+    {
+      "kind": "value",
+      "feature": "has_deposit",
+      "name": "has_deposit",
+      "low": 0.0,
+      "high": 1.0,
+      "median": 0.0,
+      "mean": 0.06848303667725894,
+      "sd": 0.25257298027445485
+    },
+    {
+      "kind": "value",
+      "feature": "deposit_record_count",
+      "name": "deposit_record_count",
+      "low": 0.0,
+      "high": 3.0,
+      "median": 0.0,
+      "mean": 0.09080281720725872,
+      "sd": 0.37104079717573474
+    },
+    {
+      "kind": "value",
+      "feature": "deposit_amount_sum",
+      "name": "deposit_amount_sum",
+      "low": 0.0,
+      "high": 426454.2023437622,
+      "median": 275.72601318359375,
+      "mean": 839.8420189503805,
+      "sd": 11252.913391544815
+    },
+    {
+      "kind": "value",
+      "feature": "deposit_amount_max",
+      "name": "deposit_amount_max",
+      "low": 0.0,
+      "high": 401203.6484375002,
+      "median": 273.8999938964844,
+      "mean": 812.2607870429206,
+      "sd": 10666.970719334658
+    },
+    {
+      "kind": "value",
+      "feature": "has_tax_records",
+      "name": "has_tax_records",
+      "low": 0.0,
+      "high": 1.0,
+      "median": 0.0,
+      "mean": 0.4858946611557885,
+      "sd": 0.4998009998150164
+    },
+    {
+      "kind": "value",
+      "feature": "tax_record_count",
+      "name": "tax_record_count",
+      "low": 0.0,
+      "high": 18.0,
+      "median": 0.0,
+      "mean": 3.1214974918748326,
+      "sd": 3.886973418379988
+    },
+    {
+      "kind": "value",
+      "feature": "tax_employer_pmt_mean",
+      "name": "tax_employer_pmt_mean",
+      "low": 20.0,
+      "high": 19099.662500000053,
+      "median": 1551.86669921875,
+      "mean": 1929.3984328316415,
+      "sd": 1836.9105589341902
+    },
+    {
+      "kind": "value",
+      "feature": "tax_employer_pmt_max",
+      "name": "tax_employer_pmt_max",
+      "low": 20.0,
+      "high": 35837.765625000044,
+      "median": 2326.199951171875,
+      "mean": 3020.27932676151,
+      "sd": 3365.562059914461
+    },
+    {
+      "kind": "value",
+      "feature": "tax_employer_distinct_count",
+      "name": "tax_employer_distinct_count",
+      "low": 0.0,
+      "high": 4.0,
+      "median": 0.0,
+      "mean": 0.665048871645277,
+      "sd": 0.8165203423445195
+    },
+    {
+      "kind": "value",
+      "feature": "ratio_overdue_to_credit_limit",
+      "name": "ratio_overdue_to_credit_limit",
+      "low": 0.0,
+      "high": 0.8055483654141429,
+      "median": 0.0,
+      "mean": 0.004225878820472534,
+      "sd": 0.04707078068814456
+    },
+    {
+      "kind": "missing",
+      "feature": "ratio_overdue_to_credit_limit",
+      "name": "ratio_overdue_to_credit_limit__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "ratio_total_debt_to_annual_income",
+      "name": "ratio_total_debt_to_annual_income",
+      "low": 0.008012820966541767,
+      "high": 0.7063345837593085,
+      "median": 0.07371153682470322,
+      "mean": 0.1096883579298989,
+      "sd": 0.11037478499759582
+    },
+    {
+      "kind": "value",
+      "feature": "ratio_annuity_to_monthly_income",
+      "name": "ratio_annuity_to_monthly_income",
+      "low": 0.008672606153413653,
+      "high": 0.3665876087546351,
+      "median": 0.06349778175354004,
+      "mean": 0.08066387954555473,
+      "sd": 0.060733861903574785
+    },
+    {
+      "kind": "value",
+      "feature": "ratio_query_intensity_30d",
+      "name": "ratio_query_intensity_30d",
+      "low": 0.0,
+      "high": 1.0,
+      "median": 0.0,
+      "mean": 0.09613926196023456,
+      "sd": 0.20494842627333268
+    },
+    {
+      "kind": "missing",
+      "feature": "ratio_query_intensity_30d",
+      "name": "ratio_query_intensity_30d__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "ratio_current_debt_to_total_debt",
+      "name": "ratio_current_debt_to_total_debt",
+      "low": 0.9992578700184822,
+      "high": 1.0,
+      "median": 1.0,
+      "mean": 0.9999986944987003,
+      "sd": 3.064632256638996e-05
+    },
+    {
+      "kind": "missing",
+      "feature": "ratio_current_debt_to_total_debt",
+      "name": "ratio_current_debt_to_total_debt__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "ratio_avg_balance_to_annuity",
+      "name": "ratio_avg_balance_to_annuity",
+      "low": 0.0,
+      "high": 1.7615443921088962,
+      "median": 0.0,
+      "mean": 0.0002504542546691781,
+      "sd": 0.01526868984659857
+    },
+    {
+      "kind": "value",
+      "feature": "ratio_balance_to_current_debt",
+      "name": "ratio_balance_to_current_debt",
+      "low": 0.0,
+      "high": 0.20578461579978585,
+      "median": 0.0,
+      "mean": 1.3762453841828066e-05,
+      "sd": 0.0012513725341047742
+    },
+    {
+      "kind": "missing",
+      "feature": "ratio_balance_to_current_debt",
+      "name": "ratio_balance_to_current_debt__missing"
+    },
+    {
+      "kind": "value",
+      "feature": "pit_applprev_applications_30d",
+      "name": "pit_applprev_applications_30d",
+      "low": 0.0,
+      "high": 2.0,
+      "median": 0.0,
+      "mean": 0.06507010445092688,
+      "sd": 0.2832962489529636
+    }
+  ],
+  "columns": [
+    "intercept",
+    "has_d01_applprev_records",
+    "d01_applprev_record_count",
+    "d01_applprev_annuity_853A_nonnull_count",
+    "d01_applprev_annuity_853A_sum",
+    "d01_applprev_annuity_853A_sum__missing",
+    "d01_applprev_annuity_853A_avg",
+    "d01_applprev_annuity_853A_min",
+    "d01_applprev_annuity_853A_max",
+    "d01_applprev_credamount_590A_nonnull_count",
+    "d01_applprev_credamount_590A_sum",
+    "d01_applprev_credamount_590A_sum__missing",
+    "d01_applprev_credamount_590A_avg",
+    "d01_applprev_credamount_590A_min",
+    "d01_applprev_credamount_590A_max",
+    "d01_applprev_currdebt_94A_nonnull_count",
+    "d01_applprev_currdebt_94A_sum",
+    "d01_applprev_currdebt_94A_sum__missing",
+    "d01_applprev_currdebt_94A_avg",
+    "d01_applprev_currdebt_94A_min",
+    "d01_applprev_currdebt_94A_max",
+    "d01_applprev_actualdpd_943P_nonnull_count",
+    "d01_applprev_actualdpd_943P_sum__missing",
+    "has_d02_bureau_records",
+    "bureau_total_debt",
+    "bureau_current_debt",
+    "bureau_active_credits_count",
+    "bureau_total_queries",
+    "bureau_total_queries__missing",
+    "bureau_queries_past_30d",
+    "bureau_risk_score",
+    "bureau_risk_score__missing",
+    "applicant_age",
+    "gender=F",
+    "gender=M",
+    "education_level=P106_81_188",
+    "education_level=P17_36_170",
+    "education_level=P33_146_175",
+    "education_level=P97_36_170",
+    "marital_status=DIVORCED",
+    "marital_status=LIVING_WITH_PARTNER",
+    "marital_status=MARRIED",
+    "marital_status=SINGLE",
+    "marital_status=WIDOWED",
+    "num_dependents",
+    "num_dependents__missing",
+    "income_source_type=EMPLOYED",
+    "income_source_type=HANDICAPPED_2",
+    "income_source_type=HANDICAPPED_3",
+    "income_source_type=OTHER",
+    "income_source_type=RETIRED_PENSIONER",
+    "income_source_type=SALARIED_GOVT",
+    "income_source_type=SELFEMPLOYED",
+    "main_monthly_income",
+    "employment_length=LESS_ONE",
+    "employment_length=MORE_FIVE",
+    "employment_length=MORE_ONE",
+    "requested_credit_amount",
+    "requested_annuity",
+    "debt_service_ratio",
+    "credit_to_income_ratio",
+    "has_credit_bureau_b",
+    "cbb_record_count",
+    "cbb_active_credit_amount_max",
+    "cbb_active_credit_amount_max__missing",
+    "cbb_active_limit_observed_count",
+    "cbb_active_credit_limit_max",
+    "cbb_closed_credit_limit_max",
+    "cbb_closed_credit_limit_max__missing",
+    "cbb_outstanding_debt_max",
+    "cbb_unpaid_debt_max",
+    "cbb_unpaid_debt_max__missing",
+    "cbb_active_residual_amount_max",
+    "cbb_active_residual_amount_max__missing",
+    "cbb_active_guaranteed_residual_max",
+    "cbb_active_instalment_mean",
+    "cbb_active_instalment_mean__missing",
+    "cbb_active_instalment_max",
+    "cbb_closed_secured_instalment_mean__missing",
+    "cbb_active_secured_total_amount_max",
+    "cbb_active_secured_total_amount_max__missing",
+    "cbb_closed_secured_total_amount_max",
+    "cbb_active_overdue_amount_max",
+    "cbb_active_overdue_amount_max__missing",
+    "cbb_reported_credit_quantity_max",
+    "cbb_reported_closed_credit_quantity_max",
+    "cbb_active_credit_purpose_distinct_count",
+    "has_credit_bureau_a",
+    "cba_record_count",
+    "cba_active_limit_observed_count",
+    "cba_closed_limit_observed_count",
+    "cba_active_credit_limit_max",
+    "cba_active_credit_limit_max__missing",
+    "cba_closed_credit_limit_max",
+    "cba_closed_credit_limit_max__missing",
+    "cba_active_total_amount_max",
+    "cba_active_total_amount_max__missing",
+    "cba_closed_total_amount_max",
+    "cba_closed_total_amount_max__missing",
+    "cba_active_outstanding_max",
+    "cba_active_outstanding_max__missing",
+    "cba_closed_outstanding_max__missing",
+    "cba_active_overdue_max",
+    "cba_active_monthly_instalment_mean",
+    "cba_active_monthly_instalment_mean__missing",
+    "cba_active_monthly_instalment_max",
+    "cba_closed_monthly_instalment_mean",
+    "cba_closed_monthly_instalment_mean__missing",
+    "cba_contract_status_distinct_count",
+    "cba_closed_status_distinct_count",
+    "cba_active_credit_purpose_distinct_count",
+    "cba_closed_credit_purpose_distinct_count",
+    "person_record_count",
+    "person_applicant_children_max",
+    "person_applicant_children_max__missing",
+    "person_contact_role_nunique",
+    "person_relationship_415_nunique",
+    "person_education_nunique",
+    "person_remitter_observed_count",
+    "person_main_income_missing_ratio",
+    "static_card_type=INSTANT",
+    "static_card_type=PERSONALIZED",
+    "static_credit_type=CAL",
+    "static_credit_type=REL",
+    "static_application_process_type=BO",
+    "static_demographic_change_flag",
+    "static_demographic_change_flag__missing",
+    "static_employment_length_change_flag",
+    "static_employment_length_change_flag__missing",
+    "static_same_phone_application_count",
+    "static_same_employer_applications_30d",
+    "static_same_employer_applications_7d",
+    "static_same_mobile_application_count",
+    "static_home_phone_count",
+    "static_same_mobile_person_count",
+    "static_previous_annuity_max",
+    "static_previous_annuity_max__missing",
+    "static_historical_principal_debt_max",
+    "has_debitcard",
+    "debitcard_record_count",
+    "debitcard_avg_balance_180d_mean",
+    "debitcard_avg_balance_180d_mean__missing",
+    "debitcard_avg_balance_180d_max",
+    "debitcard_turnover_30d_mean",
+    "debitcard_turnover_30d_mean__missing",
+    "debitcard_turnover_30d_max",
+    "debitcard_turnover_180d_mean",
+    "debitcard_turnover_180d_max",
+    "has_deposit",
+    "deposit_record_count",
+    "deposit_amount_sum",
+    "deposit_amount_max",
+    "has_tax_records",
+    "tax_record_count",
+    "tax_employer_pmt_mean",
+    "tax_employer_pmt_max",
+    "tax_employer_distinct_count",
+    "ratio_overdue_to_credit_limit",
+    "ratio_overdue_to_credit_limit__missing",
+    "ratio_total_debt_to_annual_income",
+    "ratio_annuity_to_monthly_income",
+    "ratio_query_intensity_30d",
+    "ratio_query_intensity_30d__missing",
+    "ratio_current_debt_to_total_debt",
+    "ratio_current_debt_to_total_debt__missing",
+    "ratio_avg_balance_to_annuity",
+    "ratio_balance_to_current_debt",
+    "ratio_balance_to_current_debt__missing",
+    "pit_applprev_applications_30d"
+  ],
+  "dropped": {
+    "d01_applprev_actualdpd_943P_sum": "zero variance after winsorising",
+    "d01_applprev_actualdpd_943P_avg": "zero variance after winsorising",
+    "d01_applprev_actualdpd_943P_min": "zero variance after winsorising",
+    "d01_applprev_actualdpd_943P_max": "zero variance after winsorising",
+    "has_d03_person_records": "zero variance after winsorising",
+    "education_level=P157_18_172": "rare binary column: 349 ones, 828557 zeros (< 1000)",
+    "housing_type": "categorical with an empty vocabulary",
+    "income_source_type=HANDICAPPED": "rare binary column: 1 ones, 828905 zeros (< 1000)",
+    "debt_service_ratio__missing": "rare binary column: 7 ones, 828899 zeros (< 1000)",
+    "credit_to_income_ratio__missing": "rare binary column: 7 ones, 828899 zeros (< 1000)",
+    "cbb_closed_secured_instalment_mean": "zero variance after winsorising",
+    "cba_closed_outstanding_max": "zero variance after winsorising",
+    "cba_closed_overdue_max": "zero variance after winsorising",
+    "static_application_process_type=<NA>": "rare binary column: 39 ones, 828867 zeros (< 1000)",
+    "static_cross_sell_flag": "zero variance after winsorising",
+    "static_same_email_application_count": "zero variance after winsorising",
+    "ratio_total_debt_to_annual_income__missing": "rare binary column: 7 ones, 828899 zeros (< 1000)",
+    "ratio_annuity_to_monthly_income__missing": "rare binary column: 7 ones, 828899 zeros (< 1000)",
+    "d01_applprev_annuity_853A_avg__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "d01_applprev_annuity_853A_min__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "d01_applprev_annuity_853A_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "d01_applprev_credamount_590A_avg__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "d01_applprev_credamount_590A_min__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "d01_applprev_credamount_590A_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "d01_applprev_currdebt_94A_avg__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "d01_applprev_currdebt_94A_min__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "d01_applprev_currdebt_94A_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "d01_applprev_actualdpd_943P_avg__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "d01_applprev_actualdpd_943P_min__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "d01_applprev_actualdpd_943P_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "bureau_queries_past_30d__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "cbb_active_credit_limit_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "cbb_outstanding_debt_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "cbb_active_guaranteed_residual_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "cbb_active_instalment_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "cbb_closed_secured_total_amount_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "cbb_reported_credit_quantity_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "cbb_reported_closed_credit_quantity_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "cbb_contract_status_distinct_count": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "cba_active_overdue_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "cba_closed_overdue_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "cba_active_monthly_instalment_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "person_main_income_mean": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "person_reference_contact_observed_count": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "static_cross_sell_flag__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "static_historical_principal_debt_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "debitcard_avg_balance_180d_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "debitcard_turnover_30d_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "debitcard_turnover_180d_mean__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "debitcard_turnover_180d_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "deposit_amount_sum__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "deposit_amount_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "tax_employer_pmt_mean__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "tax_employer_pmt_max__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)",
+    "ratio_avg_balance_to_annuity__missing": "linearly dependent on earlier columns (residual variance ratio < 1e-10)"
+  },
+  "categorical": {
+    "gender": {
+      "reference": null,
+      "counts": {
+        "F": 5867,
+        "M": 1070,
+        "None": 821969
+      }
+    },
+    "education_level": {
+      "reference": "a55475b1",
+      "counts": {
+        "P106_81_188": 3725,
+        "P157_18_172": 349,
+        "P17_36_170": 2954,
+        "P33_146_175": 147712,
+        "P97_36_170": 241105,
+        "a55475b1": 433061
+      }
+    },
+    "marital_status": {
+      "reference": null,
+      "counts": {
+        "DIVORCED": 11284,
+        "LIVING_WITH_PARTNER": 4751,
+        "MARRIED": 283381,
+        "SINGLE": 77158,
+        "WIDOWED": 19271,
+        "None": 433061
+      }
+    },
+    "income_source_type": {
+      "reference": "PRIVATE_SECTOR_EMPLOYEE",
+      "counts": {
+        "EMPLOYED": 163734,
+        "HANDICAPPED": 1,
+        "HANDICAPPED_2": 4607,
+        "HANDICAPPED_3": 3139,
+        "OTHER": 6157,
+        "PRIVATE_SECTOR_EMPLOYEE": 287127,
+        "RETIRED_PENSIONER": 157599,
+        "SALARIED_GOVT": 192255,
+        "SELFEMPLOYED": 14287
+      }
+    },
+    "employment_length": {
+      "reference": null,
+      "counts": {
+        "LESS_ONE": 18147,
+        "MORE_FIVE": 232373,
+        "MORE_ONE": 79541,
+        "None": 498845
+      }
+    },
+    "static_card_type": {
+      "reference": null,
+      "counts": {
+        "INSTANT": 91304,
+        "PERSONALIZED": 1813,
+        "None": 735789
+      }
+    },
+    "static_credit_type": {
+      "reference": "COL",
+      "counts": {
+        "CAL": 187870,
+        "COL": 547889,
+        "REL": 93147
+      }
+    },
+    "static_application_process_type": {
+      "reference": "FO",
+      "counts": {
+        "BO": 22006,
+        "FO": 806861,
+        "None": 39
+      }
+    }
+  },
+  "status": "NOT_IDENTIFIABLE",
+  "theta": null
+}

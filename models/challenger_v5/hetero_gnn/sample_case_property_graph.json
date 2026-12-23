@@ -1,0 +1,355 @@
+{
+  "schema": "neo4j-property-graph/v1",
+  "spec_id": "SPEC-E08-HETERO-GNN-V2.1",
+  "case_id": 42347,
+  "nodes": [
+    {
+      "id": "case:42347",
+      "labels": [
+        "Case"
+      ],
+      "properties": {
+        "case_id": 42347,
+        "gnn_logit": -2.462924,
+        "k_prev": 3,
+        "k_cba": 6,
+        "requested_credit_amount": 1.333728,
+        "requested_annuity": 2.09197,
+        "main_monthly_income": -0.129598,
+        "applicant_age": -0.4277,
+        "employment_length": 0.60388,
+        "debt_service_ratio": 2.575216,
+        "credit_to_income_ratio": 1.33768,
+        "bureau_total_queries": 1.813425,
+        "obs_main_monthly_income": 1.0,
+        "obs_applicant_age": 1.0,
+        "obs_employment_length": 1.0,
+        "obs_debt_service_ratio": 1.0,
+        "obs_credit_to_income_ratio": 1.0,
+        "obs_bureau_total_queries": 1.0,
+        "log1p_k_prev": 0.455341,
+        "log1p_k_cba": 0.639151
+      }
+    },
+    {
+      "id": "prev:42347:0",
+      "labels": [
+        "PrevApplication"
+      ],
+      "properties": {
+        "rank": 0,
+        "log_days_before_t0": 1.580234,
+        "log_inter_event_days": 0.0,
+        "log_credamount": -0.291233,
+        "log_annuity": -0.228246,
+        "log_income": -1.644239,
+        "tenor_z": 0.804222,
+        "log_currdebt_pit": 0.0,
+        "log_actualdpd_pit": 0.0,
+        "has_valid_debt_obs": 0.0,
+        "is_approved_pit": 0.0,
+        "is_activated_pit": 0.0,
+        "status_declined": 1.0,
+        "status_closed_pit": 0.0,
+        "status_closure_unverified": 0.0,
+        "status_active_pit": 0.0,
+        "status_tender": 0.0
+      }
+    },
+    {
+      "id": "prev:42347:1",
+      "labels": [
+        "PrevApplication"
+      ],
+      "properties": {
+        "rank": 1,
+        "log_days_before_t0": 1.580234,
+        "log_inter_event_days": -2.009041,
+        "log_credamount": -0.291233,
+        "log_annuity": -0.18568,
+        "log_income": -1.644239,
+        "tenor_z": 0.225339,
+        "log_currdebt_pit": 0.0,
+        "log_actualdpd_pit": 0.0,
+        "has_valid_debt_obs": 0.0,
+        "is_approved_pit": 0.0,
+        "is_activated_pit": 0.0,
+        "status_declined": 1.0,
+        "status_closed_pit": 0.0,
+        "status_closure_unverified": 0.0,
+        "status_active_pit": 0.0,
+        "status_tender": 0.0
+      }
+    },
+    {
+      "id": "prev:42347:2",
+      "labels": [
+        "PrevApplication"
+      ],
+      "properties": {
+        "rank": 2,
+        "log_days_before_t0": -0.922664,
+        "log_inter_event_days": 1.810592,
+        "log_credamount": -0.644097,
+        "log_annuity": 0.003122,
+        "log_income": -0.024995,
+        "tenor_z": -0.932426,
+        "log_currdebt_pit": 0.0,
+        "log_actualdpd_pit": 0.0,
+        "has_valid_debt_obs": 0.0,
+        "is_approved_pit": 0.0,
+        "is_activated_pit": 0.0,
+        "status_declined": 1.0,
+        "status_closed_pit": 0.0,
+        "status_closure_unverified": 0.0,
+        "status_active_pit": 0.0,
+        "status_tender": 0.0
+      }
+    },
+    {
+      "id": "cba:42347:0",
+      "labels": [
+        "BureauContract"
+      ],
+      "properties": {
+        "rank": 0,
+        "log_days_since_start": -0.570802,
+        "log_days_repmt_or_rem": 0.628039,
+        "log_credit_exposure": 0.229397,
+        "log_outstanding_debt": 0.0,
+        "log_d1_overdue_debt": 0.0,
+        "log_instalment": 0.418605,
+        "log_d2_pit_months": 0.440236,
+        "log_d2_min_m_ago": -0.970643,
+        "log_d2_max_dpd": 1.328187,
+        "log_d2_max_dpd_6m": 2.176973,
+        "is_active_slot": 1.0,
+        "has_d1_obs": 1.0,
+        "has_d2_obs": 1.0,
+        "has_recent_6m_dpd_gt0": 1.0,
+        "has_any_overdue": 1.0,
+        "is_high_utilization": 0.0
+      }
+    },
+    {
+      "id": "cba:42347:1",
+      "labels": [
+        "BureauContract"
+      ],
+      "properties": {
+        "rank": 1,
+        "log_days_since_start": -0.401551,
+        "log_days_repmt_or_rem": 0.576289,
+        "log_credit_exposure": 0.873479,
+        "log_outstanding_debt": 0.0,
+        "log_d1_overdue_debt": 0.0,
+        "log_instalment": 0.913722,
+        "log_d2_pit_months": 0.440236,
+        "log_d2_min_m_ago": -0.970643,
+        "log_d2_max_dpd": 1.504898,
+        "log_d2_max_dpd_6m": 2.422485,
+        "is_active_slot": 1.0,
+        "has_d1_obs": 1.0,
+        "has_d2_obs": 1.0,
+        "has_recent_6m_dpd_gt0": 1.0,
+        "has_any_overdue": 1.0,
+        "is_high_utilization": 0.0
+      }
+    },
+    {
+      "id": "cba:42347:2",
+      "labels": [
+        "BureauContract"
+      ],
+      "properties": {
+        "rank": 2,
+        "log_days_since_start": 0.033403,
+        "log_days_repmt_or_rem": -0.018027,
+        "log_credit_exposure": 0.094212,
+        "log_outstanding_debt": 0.0,
+        "log_d1_overdue_debt": 0.0,
+        "log_instalment": -1.238958,
+        "log_d2_pit_months": 0.440236,
+        "log_d2_min_m_ago": -0.970643,
+        "log_d2_max_dpd": -0.473522,
+        "log_d2_max_dpd_6m": -0.326229,
+        "is_active_slot": 1.0,
+        "has_d1_obs": 1.0,
+        "has_d2_obs": 1.0,
+        "has_recent_6m_dpd_gt0": 0.0,
+        "has_any_overdue": 0.0,
+        "is_high_utilization": 0.0
+      }
+    },
+    {
+      "id": "cba:42347:3",
+      "labels": [
+        "BureauContract"
+      ],
+      "properties": {
+        "rank": 3,
+        "log_days_since_start": 0.849625,
+        "log_days_repmt_or_rem": -0.3196,
+        "log_credit_exposure": 0.692856,
+        "log_outstanding_debt": 1.354453,
+        "log_d1_overdue_debt": -0.157303,
+        "log_instalment": 1.056064,
+        "log_d2_pit_months": 0.440236,
+        "log_d2_min_m_ago": -0.970643,
+        "log_d2_max_dpd": 1.141243,
+        "log_d2_max_dpd_6m": 1.917242,
+        "is_active_slot": 1.0,
+        "has_d1_obs": 1.0,
+        "has_d2_obs": 1.0,
+        "has_recent_6m_dpd_gt0": 1.0,
+        "has_any_overdue": 1.0,
+        "is_high_utilization": 1.0
+      }
+    },
+    {
+      "id": "cba:42347:4",
+      "labels": [
+        "BureauContract"
+      ],
+      "properties": {
+        "rank": 4,
+        "log_days_since_start": 0.915873,
+        "log_days_repmt_or_rem": 1.076799,
+        "log_credit_exposure": 0.354322,
+        "log_outstanding_debt": 0.0,
+        "log_d1_overdue_debt": 0.0,
+        "log_instalment": 0.0,
+        "log_d2_pit_months": -0.229185,
+        "log_d2_min_m_ago": 1.34305,
+        "log_d2_max_dpd": -0.473522,
+        "log_d2_max_dpd_6m": 0.0,
+        "is_active_slot": 0.0,
+        "has_d1_obs": 1.0,
+        "has_d2_obs": 1.0,
+        "has_recent_6m_dpd_gt0": 0.0,
+        "has_any_overdue": 0.0,
+        "is_high_utilization": 0.0
+      }
+    },
+    {
+      "id": "cba:42347:5",
+      "labels": [
+        "BureauContract"
+      ],
+      "properties": {
+        "rank": 5,
+        "log_days_since_start": 1.336496,
+        "log_days_repmt_or_rem": 1.496889,
+        "log_credit_exposure": 0.304493,
+        "log_outstanding_debt": -0.880115,
+        "log_d1_overdue_debt": -0.157303,
+        "log_instalment": -1.238958,
+        "log_d2_pit_months": 0.484807,
+        "log_d2_min_m_ago": 1.672614,
+        "log_d2_max_dpd": -0.023095,
+        "log_d2_max_dpd_6m": 0.0,
+        "is_active_slot": 0.0,
+        "has_d1_obs": 1.0,
+        "has_d2_obs": 1.0,
+        "has_recent_6m_dpd_gt0": 0.0,
+        "has_any_overdue": 1.0,
+        "is_high_utilization": 0.0
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "case:42347->prev:42347:0",
+      "type": "HAS_PREV_APPLICATION",
+      "start": "case:42347",
+      "end": "prev:42347:0",
+      "properties": {
+        "gat_attention_weight": 0.59502423
+      }
+    },
+    {
+      "id": "case:42347->prev:42347:1",
+      "type": "HAS_PREV_APPLICATION",
+      "start": "case:42347",
+      "end": "prev:42347:1",
+      "properties": {
+        "gat_attention_weight": 0.38709459
+      }
+    },
+    {
+      "id": "case:42347->prev:42347:2",
+      "type": "HAS_PREV_APPLICATION",
+      "start": "case:42347",
+      "end": "prev:42347:2",
+      "properties": {
+        "gat_attention_weight": 0.01788121
+      }
+    },
+    {
+      "id": "case:42347->cba:42347:0",
+      "type": "HAS_BUREAU_CONTRACT",
+      "start": "case:42347",
+      "end": "cba:42347:0",
+      "properties": {
+        "gat_attention_weight": 0.24501728
+      }
+    },
+    {
+      "id": "case:42347->cba:42347:1",
+      "type": "HAS_BUREAU_CONTRACT",
+      "start": "case:42347",
+      "end": "cba:42347:1",
+      "properties": {
+        "gat_attention_weight": 0.27999189
+      }
+    },
+    {
+      "id": "case:42347->cba:42347:2",
+      "type": "HAS_BUREAU_CONTRACT",
+      "start": "case:42347",
+      "end": "cba:42347:2",
+      "properties": {
+        "gat_attention_weight": 0.12329248
+      }
+    },
+    {
+      "id": "case:42347->cba:42347:3",
+      "type": "HAS_BUREAU_CONTRACT",
+      "start": "case:42347",
+      "end": "cba:42347:3",
+      "properties": {
+        "gat_attention_weight": 0.25277755
+      }
+    },
+    {
+      "id": "case:42347->cba:42347:4",
+      "type": "HAS_BUREAU_CONTRACT",
+      "start": "case:42347",
+      "end": "cba:42347:4",
+      "properties": {
+        "gat_attention_weight": 0.04399414
+      }
+    },
+    {
+      "id": "case:42347->cba:42347:5",
+      "type": "HAS_BUREAU_CONTRACT",
+      "start": "case:42347",
+      "end": "cba:42347:5",
+      "properties": {
+        "gat_attention_weight": 0.05492661
+      }
+    }
+  ],
+  "cypher_preview": [
+    "CREATE (c:Case {case_id: 42347, gnn_logit: -2.462924})",
+    "CREATE (c)-[:HAS_PREV_APPLICATION {gat_attention_weight: 0.59502423}]->(:PrevApplication {rank: 0})",
+    "CREATE (c)-[:HAS_PREV_APPLICATION {gat_attention_weight: 0.38709459}]->(:PrevApplication {rank: 1})",
+    "CREATE (c)-[:HAS_PREV_APPLICATION {gat_attention_weight: 0.01788121}]->(:PrevApplication {rank: 2})",
+    "CREATE (c)-[:HAS_BUREAU_CONTRACT {gat_attention_weight: 0.24501728}]->(:BureauContract {rank: 0})",
+    "CREATE (c)-[:HAS_BUREAU_CONTRACT {gat_attention_weight: 0.27999189}]->(:BureauContract {rank: 1})",
+    "CREATE (c)-[:HAS_BUREAU_CONTRACT {gat_attention_weight: 0.12329248}]->(:BureauContract {rank: 2})",
+    "CREATE (c)-[:HAS_BUREAU_CONTRACT {gat_attention_weight: 0.25277755}]->(:BureauContract {rank: 3})",
+    "CREATE (c)-[:HAS_BUREAU_CONTRACT {gat_attention_weight: 0.04399414}]->(:BureauContract {rank: 4})",
+    "CREATE (c)-[:HAS_BUREAU_CONTRACT {gat_attention_weight: 0.05492661}]->(:BureauContract {rank: 5})"
+  ]
+}

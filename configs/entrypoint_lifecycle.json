@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "active": [
+    "credit_risk.replay.pipeline",
+    "credit_risk.monitoring.data_quality",
+    "credit_risk.monitoring.drift",
+    "credit_risk.monitoring.performance",
+    "credit_risk.orchestration.tasks",
+    "scripts/verify_phase_b_runtime.py",
+    "scripts/verify_phase_b_champion.py",
+    "scripts/verify_champion_replay.py",
+    "scripts/verify_champion_storage.py",
+    "scripts/verify_historical_replay.py",
+    "scripts/backtest_performance.py"
+  ],
+  "baseline": {
+    "status": "ACTIVE_READ_ONLY",
+    "module": "credit_risk.baseline",
+    "supported": [
+      "discover_v2",
+      "load_matrix"
+    ],
+    "training": "NOT_VERIFIED; not executed or authorized by cutover verification"
+  },
+  "maintenance": {
+    "files": [
+      "scripts/build_data_quality_reference.py",
+      "scripts/build_drift_reference.py",
+      "scripts/calibrate_drift_thresholds.py"
+    ],
+    "status": "PATHS_UPDATED_RUNTIME_NOT_VERIFIED",
+    "restriction": "Do not regenerate or overwrite locked references during cutover"
+  },
+  "blocked_legacy_consumers": [
+    "src/credit_risk/evaluation/history_feasibility.py",
+    "src/credit_risk/evaluation/segment_analysis.py",
+    "src/credit_risk/experiments/previous_set_data.py",
+    "src/credit_risk/experiments/previous_set_experiment.py",
+    "src/credit_risk/experiments/previous_set_publish.py",
+    "src/audit/collect_candidate_eligibility_evidence.py",
+    "scripts/audit_nb16_previous_pit.py",
+    "scripts/catboost_baseline.py",
+    "scripts/finalize_nb18_diagnostic.py",
+    "scripts/nb17_hybrid_experiment.py",
+    "scripts/nb18_crossfit_hybrid.py",
+    "scripts/reproduce_business_feature_feasibility.py",
+    "scripts/reproduce_champion_a.py",
+    "scripts/run_business_feature_experiments.py",
+    "scripts/verify_nb18_crossfit.py",
+    "scripts/verify_round1_baseline_parity.py"
+  ],
+  "blocker": "16 historical research/experiment scripts retain legacy path conventions; retaining original code until explicitly retired by owner. These consumers prevent removal of data/.",
+  "notebooks": [
+    {
+      "path": "notebooks/01_data_understanding_2024.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/02_feature_engineering.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/03_credit_bureau_a_feature_engineering.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/04_credit_bureau_b_feature_engineering.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/05_static_feature_engineering.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/06_previous_application_feature_engineering.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/07_person_feature_engineering.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/08_master_feature_table.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/09_feature_selection_and_data_preparation.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/10_temporal_train_validation_test_split.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/11_temporal_feasibility_audit.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/12_temporal_semantics_pit_validation.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/13_baseline_ml_evaluation_v2.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/14_history_feasibility_audit.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    },
+    {
+      "path": "notebooks/15_previous_application_set_based_experiment.ipynb",
+      "status": "ARCHIVED",
+      "direct_execution_supported": false,
+      "reason": "Historical research/training entrypoint; retained immutable for lineage. Use active Python entrypoints. No notebook execution authorized."
+    }
+  ],
+  "notebook_formula_resources": [
+    "notebooks/03_credit_bureau_a_feature_engineering.ipynb"
+  ],
+  "rollback": "Retain legacy data and immutable external copies until all blocked consumers are migrated or explicitly retired by owner.",
+  "active_verification": {
+    "replay_monitoring_orchestration": "PASS real TRAIN week 10, external inputs, isolated outputs",
+    "baseline_readers": "PASS pinned run lookup and full VALIDATION/TEST parity under legacy deny guard",
+    "scripts/verify_phase_b_champion.py": "PASS legacy data/models/artifacts denied",
+    "scripts/verify_phase_b_runtime.py": "PASS",
+    "scripts/verify_champion_replay.py": "PASS under legacy data/models/artifacts deny guard; frozen external inputs",
+    "scripts/verify_champion_storage.py": "PASS under legacy data/models/artifacts deny guard; frozen external inputs",
+    "scripts/verify_historical_replay.py": "PASS under legacy data/models/artifacts deny guard; frozen external inputs",
+    "scripts/backtest_performance.py": "PATHS_UPDATED; main NOT_VERIFIED (reference/output publication not executed)",
+    "airflow": "NOT_VERIFIED: Docker daemon unavailable"
+  },
+  "active_writers": {
+    "status": "VERIFIED_EXTERNAL_PUBLISH",
+    "modules": [
+      "credit_risk.v2",
+      "credit_risk.master_table.build"
+    ],
+    "verification": "PASS synthetic integration tests without legacy data/ directory"
+  }
+}

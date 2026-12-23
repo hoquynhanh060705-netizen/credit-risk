@@ -1,0 +1,110 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+*.egg
+.ipynb_checkpoints/
+
+# Virtual environment
+.venv/
+venv/
+.venv-tooling/
+
+# Dataset / large files
+data/raw/
+data/processed/
+*.parquet
+*.zip
+
+# Binary caches, models, weights & snapshots
+/models/*
+!/models/*/
+!/models/**/*.json
+!/models/**/model.txt
+*.exe
+*.dll
+*.so
+*.dylib
+*.bin
+*.pkl
+*.joblib
+*.npy
+*.npz
+*.cbm
+*.cbsnapshot
+*.pt
+*.db
+05_artifacts/
+
+# Pytest & local runtime caches
+.pytest_cache/
+.pytest_temp/
+.pytest_*/
+.tmp_pytest*
+tests/.tmp_pytest*
+qa_cr_p0a_*/
+scratch/
+.worktrees/
+.tmp/
+
+# Airflow runtime logs/state are local artifacts
+/airflow/logs/
+/airflow/config/simple_auth_manager_passwords.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+kaggle.json
+
+# Machine-local agent settings; keep shared agent definitions eligible for Git
+/.claude/settings.local.json
+/CLAUDE.local.md
+/.codex/config.local.toml
+/.impeccable/config.local.json
+
+# Codex sandbox local reports
+reports/history_feasibility_audit/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+
+# CSV Governance: ignore data & cache CSVs, allowlist governance/research registers
+data/**/*.csv
+scratch/**/*.csv
+*.csv
+!reports/**/*.csv
+!docs/**/*.csv
+!configs/**/*.csv
+!V2_FEATURE_CANDIDATE_MASTER.csv
+!research/business_features/V2_FEATURE_CANDIDATE_MASTER.csv
+
+.pytest_temp/
+
+kaggle_staging/
+
+# Playwright MCP screenshots / logs (local UI verification)
+.playwright-mcp/
+
+# Local run logs and MLflow runtime state
+.local-run-logs/
+mlruns/
+
+# Regenerable model dumps of past experiments (kept on disk, pinned by their manifests)
+reports/business_feature_experiments/**/models/
+
+# Raw review transcripts; the .md review reports beside them stay eligible
+docs/handoffs/p1_slice_01_evidence/*.log
+
+# Temporary review directories, QA/tester logs, draft candidate JSONs, and local tool configs
+.tmp_review*/
+docs/handoffs/*.log
+docs/handoffs/*_tester_*
+docs/handoffs/*_candidate*.json
+docs/handoffs/*.mjs
+reports/experiments/task05_model_selection_pre_r2/
+reports/post_di02_ui_review/
+.mcp.json

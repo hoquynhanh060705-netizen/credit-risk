@@ -1,0 +1,86 @@
+{
+  "ensembles": {
+    "e03_gbdt__logit_stack": {
+      "method": "logit_stack",
+      "model_names": [
+        "v5_clean",
+        "catboost_decay_3m"
+      ],
+      "params": {
+        "betas": {
+          "catboost_decay_3m": 0.3705227208153206,
+          "v5_clean": 0.6459373509636844
+        },
+        "intercept": 0.13214323373520584
+      },
+      "spec_id": "SPEC-E03-GRAND-ENSEMBLE-V1"
+    },
+    "e03_gbdt__prob_blend": {
+      "method": "prob_blend",
+      "model_names": [
+        "v5_clean",
+        "catboost_decay_3m"
+      ],
+      "params": {
+        "weights": {
+          "catboost_decay_3m": 0.373469680458242,
+          "v5_clean": 0.6265303195417579
+        }
+      },
+      "platt": {
+        "A": 1.0187984197837956,
+        "B": 0.12712984845760736,
+        "method": "platt"
+      },
+      "spec_id": "SPEC-E03-GRAND-ENSEMBLE-V1"
+    },
+    "e03_grand__logit_stack": {
+      "method": "logit_stack",
+      "model_names": [
+        "v5_clean",
+        "catboost_decay_3m",
+        "tabm_3seed_avg"
+      ],
+      "params": {
+        "betas": {
+          "catboost_decay_3m": 0.16953407308905855,
+          "tabm_3seed_avg": 0.6289091668763721,
+          "v5_clean": 0.19298453558430728
+        },
+        "intercept": 0.11519707961039272
+      },
+      "spec_id": "SPEC-E03-GRAND-ENSEMBLE-V1"
+    },
+    "e03_grand__prob_blend": {
+      "method": "prob_blend",
+      "model_names": [
+        "v5_clean",
+        "catboost_decay_3m",
+        "tabm_3seed_avg"
+      ],
+      "params": {
+        "weights": {
+          "catboost_decay_3m": 0.1728281912291205,
+          "tabm_3seed_avg": 0.5905429619043953,
+          "v5_clean": 0.2366288468664843
+        }
+      },
+      "platt": {
+        "A": 1.003231331482947,
+        "B": 0.1272600698204762,
+        "method": "platt"
+      },
+      "spec_id": "SPEC-E03-GRAND-ENSEMBLE-V1"
+    }
+  },
+  "fit_split": "train_stop",
+  "spec_id": "SPEC-E03-GRAND-ENSEMBLE-V1",
+  "unconstrained_diagnostic_grand": {
+    "betas": {
+      "catboost_decay_3m": 0.16950086372032727,
+      "tabm_3seed_avg": 0.6291494679561375,
+      "v5_clean": 0.19286111109962326
+    },
+    "intercept": 0.11542190302676664
+  }
+}

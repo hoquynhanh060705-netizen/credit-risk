@@ -1,0 +1,66 @@
+{
+  "spec_id": "SPEC-P2-E09-BUREAU-DEPTH2-V3",
+  "mode": "full",
+  "m_star_p2": "lgbm_p2_seq",
+  "selection_rule": "lowest TRAIN_STOP Log-Loss among lgbm_p2_cba2/full/seq (tie 1e-6 -> highest TRAIN_STOP ROC-AUC); VALIDATION never used",
+  "ens_p2_tabm": {
+    "spec_id": "SPEC-E03-GRAND-ENSEMBLE-V1",
+    "method": "logit_stack",
+    "model_names": [
+      "gbdt",
+      "tabm"
+    ],
+    "params": {
+      "intercept": 0.13688193239479313,
+      "betas": {
+        "gbdt": 0.8366375464553325,
+        "tabm": 0.17360056761927392
+      }
+    }
+  },
+  "decisions": {
+    "H1_bureau_a_depth2_lift (pair1)": "SUPPORTED",
+    "H2_bureau_b_incremental (pair2)": "NOT SUPPORTED",
+    "H_seq_synergy_with_e06_gru (pair3)": "SUPPORTED",
+    "best_gbdt_lgbm_p2_seq_vs_lgbm_e06 (pair4)": "SUPPORTED",
+    "H3a_ensemble_vs_v5_clean (pair5)": "SUPPORTED",
+    "H3a_record_breakthrough_vs_ens_seq_tabm_0.785230 (pair6)": "SUPPORTED",
+    "no_history_guardrail_M*_p2 (dAUC >= -0.015)": "SATISFIED",
+    "no_history_guardrail_ens_p2_tabm (dAUC >= -0.005)": "SATISFIED"
+  },
+  "prediction_files": {
+    "predictions_train_stop_lgbm_p2_cba2.parquet": "e526b1a8935313d83610cde15d8a557720abc5c0ce379a64f76a6e89a721a746",
+    "predictions_validation_lgbm_p2_cba2.parquet": "f3598fa353e2fcbc53b1655adea7b38262759156318406ed2984c136710c9c53",
+    "predictions_train_stop_lgbm_p2_full.parquet": "0f7d8b3f5654efef4e826b9bdd6ed9fd6f25df52f43356888a54fe268bce34e4",
+    "predictions_validation_lgbm_p2_full.parquet": "3d0175581fabf4ee039b48bbdcd39e9d5bd34fb3b44e137199d622bbf451d357",
+    "predictions_train_stop_lgbm_p2_seq.parquet": "1a21ec4ffc3932c39c9d6207afa1e813267ebdab5ef367b2deb11b5945b0ef27",
+    "predictions_validation_lgbm_p2_seq.parquet": "b676d11b4d2fc5ad4c9c129793d9e6c037cc23f3e113db5af554f2e613005e39",
+    "predictions_train_stop_ens_p2_tabm.parquet": "a4a86d2a91536da1de1e24cfc91f4c85179f3ff862100a2dff92fea67b47890b",
+    "predictions_validation_ens_p2_tabm.parquet": "af02f1addde8e913302ae5e8c33282b1513af6b35bbe5eb8ba194ca2e39a7256"
+  },
+  "inputs": {
+    "docs/plans/plan_e03_grand_ensemble.md": "1ae688030266735bb7986a32abfe7f5a1ca43c03556ede00d04b7d2e62b4a0b1",
+    "models/challenger_v5/categorical_vocabulary_v2.json": "03c1387519bcbc9cb7f3ad87412fe5bc4f79ef32bcfdc5480b0f0bed94309fc1",
+    "models/challenger_v5/predictions_train_stop_clean_3way.parquet": "f63a0e414a6600421f5846185893d34dc1519153f8c40a6ee7e0bc3ca0054578",
+    "models/challenger_v5/predictions_validation_clean_3way.parquet": "7ac51fde80316003e0e172e7b311c2955e8c4f0ac8d10995ce0f5e6eedfe9150",
+    "models/challenger_v5/catboost/selected_catboost.json": "c22594631fd2cfc3af46327ab88ce6227c014d6eba754ab040d61485319a0972",
+    "models/challenger_v5/catboost/predictions_train_stop_cb_decay_3m_seed42.parquet": "6c19a10e2d1c1708af45c116890973da7697b4773036dd7ba9903e22d19ed0f3",
+    "models/challenger_v5/catboost/predictions_validation_cb_decay_3m_seed42.parquet": "ca3a1dd6daaa0c5e0b87fbfc319556f84536c08c914165f2fa7d835151486f51",
+    "models/challenger_v5/tabm/selected_variant.json": "7c98cc9d47e6f300ec66f5f0d6de33e21ffc29e73c71cc80185ea6befe27e70a",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed42.parquet": "53cc05d24b842820f5f54552aa9fb5e222e5ac42827f250570cceeacc5aa0442",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed43.parquet": "a5596ac83bfff8e14680eeccbbb150800672794c696563c5c3b51729484d7ee0",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed44.parquet": "474481f053c018f80ea90809ff1886715702b61655e1d2da84d80a707e2307b4",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed42.parquet": "b5e4ed8aade01bb3709f68fa265c66d260193bb6115680f54bb83b9e46b91f6f",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed43.parquet": "041c2f0b10a69cd45aeff4a7394577cbbf0afd4c5e96e7a39d1f4360e9257719",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed44.parquet": "a3918b8228810b75ff1eadd713d1da1f138afa3dcb0eebd6c73fda980e5bf487",
+    "models/challenger_v5/ensemble/selected_ensemble.json": "2636c739e5e7c1a410a231e79fba45031400dd634d8c6484dd465bbcf5b37039",
+    "models/challenger_v5/ensemble/predictions_validation_ensemble_track1_logit_stack.parquet": "54b4d18ab3347389070e48bd15b8f348cb5b16d1405b82115b686b38ac2cffbd",
+    "models/challenger_v5/sequence/features_train_fit_e06_e07.parquet": "8af1f8d91f01e14277d8692b822501ea96a3bb226780226214e2340ee8a03b7a",
+    "models/challenger_v5/sequence/features_train_stop_e06_e07.parquet": "9006ba2888e989cce449b1a000ff6b9d38c30df242218748bda37da97b36512f",
+    "models/challenger_v5/sequence/features_validation_e06_e07.parquet": "14a4c1691aa5dca018e3f5fe8c4aace60464256495e894da69c154becd4b4a8e",
+    "models/challenger_v5/sequence/predictions_validation_lgbm_e06.parquet": "27422c4b26b3d090ca3ecee99b989d46c0b75b4e533716ad4b2a29567fee2248",
+    "models/challenger_v5/sequence/predictions_validation_ens_seq_tabm.parquet": "5146767729650eb0a32327126b4a6d438c766997874ce1cdb7c9cb4a2eaa4b96"
+  },
+  "promotion": "NONE: serving pointer unchanged pending independent acceptance",
+  "timestamp_utc": "2026-11-23T08:39:42.980543+00:00"
+}

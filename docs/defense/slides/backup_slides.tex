@@ -1,0 +1,559 @@
+% =====================================================================
+% PHỤ LỤC: 15 SLIDE DỰ PHÒNG PHẢN BIỆN (B1 - B15)
+% Đính kèm cho defense_slides.tex (HUST Beamer Theme)
+% =====================================================================
+
+\begin{frame}[label=qa_index]{Phụ lục: Mục lục Slide Dự phòng Phản biện (B1--B15)}
+	\vspace{-0.1cm}
+	\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\begin{block}{\small Nhóm Toán học \& Mô hình hóa}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2.2pt}
+					\item \hyperlink{B1}{\textbf{B1.}} Cơ sở xác suất, 6 tầng $\pi_i \to \bar{y}_S$ \& Brier/Murphy
+					\item \hyperlink{B2}{\textbf{B2.}} Cơ sở toán học LightGBM \& chạm trần 400 cây
+					\item \hyperlink{B3}{\textbf{B3.}} Học biểu diễn (PLE/TabM, GRU vs CoLES, kết quả âm tính)
+					\item \hyperlink{B4}{\textbf{B4.}} Đồ thị tín dụng dị thể (E08) \& embedding skew (E10)
+					\item \hyperlink{B5}{\textbf{B5.}} Phương pháp kết hợp mô hình (Logit Stacking \& Gated LR)
+					\item \hyperlink{B6}{\textbf{B6.}} Tổng hợp thiết kế \& kết quả thực nghiệm (VAL vs Lockbox)
+					\item \hyperlink{B7}{\textbf{B7.}} Kiểm định giả thuyết (DeLong, Holm, Bootstrap)
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\begin{block}{\small Nhóm Dữ liệu, Quyết định \& Hệ thống}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2.2pt}
+					\item \hyperlink{B8}{\textbf{B8.}} Kiểm soát Point-in-Time (R-P0-01/02, X0/X0.1)
+					\item \hyperlink{B9}{\textbf{B9.}} Hiệu chuẩn Platt, Fisher SE, Cox \& Đảo chiều Prior Shift
+					\item \hyperlink{B10}{\textbf{B10.}} Ổn định theo thời gian (CSI, Composite Stability, Tuần 0)
+					\item \hyperlink{B11}{\textbf{B11.}} Phân tích ngưỡng \& Lý thuyết quyết định Bayes 3 hành động
+					\item \hyperlink{B12}{\textbf{B12.}} Lựa chọn mô hình kiểm soát FWER (TASK 05 $\to$ R05 V2.1)
+					\item \hyperlink{B13}{\textbf{B13.}} Cơ sở toán học SHAP, Mã lý do 2 lớp \& What-If
+					\item \hyperlink{B14}{\textbf{B14.}} Kiến trúc dữ liệu 243,4M dòng \& Tối ưu tài nguyên RAM
+					\item \hyperlink{B15}{\textbf{B15.}} Kiến trúc, Guardrails, Giám sát \& Kiểm thử hệ thống
+				\end{itemize}
+			\end{block}
+		\end{column}
+	\end{columns}
+	\vspace{0.10cm}
+	\centering\scriptsize\color{hustslate} Nhấp trực tiếp vào từng mục \textbf{B1--B15} để nhảy tới slide tương ứng khi Hội đồng chất vấn.
+\end{frame}
+
+% --- B1 ---
+\begin{frame}[label=B1]{B1. Cơ sở xác suất, thống kê \& 6 tầng đại lượng PD}
+	\begin{columns}[T]
+		\begin{column}{0.52\textwidth}
+			\begin{block}{\small Phân biệt 6 đại lượng PD (không đồng nhất)}
+				\scriptsize
+				\begin{enumerate}\setlength\itemsep{2pt}
+					\item $\pi_i = P(Y_i=1\mid \mathcal{I}_i)$: PD lý tưởng tại $T_{0,i}$ (ẩn).
+					\item $\pi_\varphi(x) = P(Y=1\mid \varphi(\tilde{\mathcal{I}})=x)$: Giới hạn tốt nhất trên $\varphi$.
+					\item $s(x) = \sigma(F_\theta(x))$: Xác suất thô của mô hình.
+					\item $\hat{p}(x) = \text{clip}(\sigma(A\,\text{logit}(s(x))+B))$: PD hiệu chuẩn.
+					\item $y_i \in \{0,1\}$: Kết cục đơn lẻ (1 ca $y_i=1$ không bác bỏ $\hat{p}=0,03$).
+					\item $\bar{y}_S$: Tỷ lệ vỡ nợ thực nghiệm trên tập $S$.
+				\end{enumerate}
+			\end{block}
+			\vspace{0.05cm}
+			\begin{alertblock}{\small Nghịch lý Accuracy \& Mốc tham chiếu (VAL)}
+				\scriptsize
+				Dự đoán toàn 0 đạt \textbf{Accuracy 95,63\%} (Recall 0\%) vì prior là 4,37\%.\\
+				Mốc hằng oracle: LogLoss 0,179558, Brier 0,041799.\\
+				V5 Platt: LogLoss 0,157771 (-12,13\%), Brier 0,039393 (BSS 5,75\%).
+			\end{alertblock}
+		\end{column}
+		\begin{column}{0.45\textwidth}
+			\begin{block}{\small Phân rã Murphy (Brier) trên V5 Platt (VAL)}
+				\scriptsize
+				$\text{Brier} = \text{UNC} - \text{RES} + \text{REL}$
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item $\text{UNC} = \bar{y}(1-\bar{y}) = 0,041799$
+					\item $\text{RES} = 2,1\times 10^{-3}$ (phân tách nhóm)
+					\item $\text{REL} = 6,4\times 10^{-5}$ (sai số hiệu chuẩn bin)
+					\item Phần dư nhóm: $-3,66\times 10^{-4}$
+				\end{itemize}
+			\end{block}
+			\vspace{0.05cm}
+			\begin{block}{\small Bất đẳng thức $\sigma$-đại số biểu diễn}
+				\scriptsize
+				$\sigma(\varphi(\tilde{\mathcal{I}})) \subset \sigma(\tilde{\mathcal{I}})$: mọi phép tổng hợp phẳng đều làm mất thông tin có điều kiện nếu thiếu thống kê đủ $\implies$ động lực cho P2 \& E08.
+			\end{block}
+			\vspace{0.06cm}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+	\srcnote{TASK03A §2; TASK 03B §2; KB V1.6 KF-01-01, KF-02-01, KF-06-04.}
+\end{frame}
+
+% --- B2 ---
+\begin{frame}[label=B2]{B2. Cơ sở toán học LightGBM \& Phát hiện chạm trần 400 cây}
+	\begin{columns}[T]
+		\begin{column}{0.53\textwidth}
+			\begin{block}{\small Tối ưu bậc hai (Second-Order Gradient Boosting)}
+				\scriptsize
+				Tại bước $t$, tối thiểu hóa khai triển Taylor bậc 2 của Log-Loss:
+				\[
+					\tilde{\mathcal{L}}^{(t)} \approx \sum_{i=1}^n \left[ g_i f_t(x_i) + \frac{1}{2} h_i f_t^2(x_i) \right] + \gamma T + \frac{\lambda_2}{2}\sum_{j=1}^T w_j^2 + \lambda_1 \sum_{j=1}^T |w_j|
+				\]
+				với $g_i = p_i - y_i$, $h_i = p_i(1-p_i)$. Trọng số lá tối ưu ($\lambda_1=0$): $w_j^* = -\frac{G_j}{H_j + \lambda_2}$.
+			\end{block}
+			\vspace{0.05cm}
+			\begin{block}{\small Đặc thù xử lý dữ liệu tín dụng trong cấu hình V5 / B}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \textbf{Leaf-wise growth} (\texttt{num\_leaves=45}) bắt tương tác phi tuyến sâu.
+					\item \textbf{Nhánh NaN riêng}: tách \texttt{ALL\_NULL}/\texttt{NO\_RECORD} khỏi giá trị 0 thật.
+					\item \textbf{Histogram binning} + \texttt{categorical\_vocabulary} khóa cố định.
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.44\textwidth}
+			\begin{alertblock}{\small Kiểm chứng TASK 03D: Đính chính Early Stopping}
+				\scriptsize
+				Log V5 cũ ghi \texttt{early\_stopping\_triggered = true} là \textbf{SAI logic} (best 393/400 với \texttt{patience=30}).\\
+				\vspace{0.05cm}
+				Khi mở trần lên \textbf{2.000 cây} qua 5 seed (42--46):
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \textbf{5/5 seed đều vượt 400}: dừng ở \textbf{633--724 cây}.
+					\item $\Delta\text{AUC}$ (VAL): $+0,00070$ đến $+0,00141$.
+					\item Áp dụng tương tự cho B, B\_R, C, P2, SR11-7.
+				\end{itemize}
+			\end{alertblock}
+			\vspace{0.08cm}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+	\srcnote{KB V1.6 §4; R03 Erratum E2; TASK 03D §F1 (Q-CAP, 5 seeds).}
+\end{frame}
+
+% --- B3 ---
+\begin{frame}[label=B3]{B3. Các phương pháp học biểu diễn \& Các kết quả âm tính}
+	\scriptsize
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{p{2.4cm} p{4.2cm} p{2.1cm} p{5.1cm}}
+		\toprule
+		\textbf{Thí nghiệm / Họ} & \textbf{Cơ chế toán học} & \textbf{VAL AUC} & \textbf{Phát hiện \& Chi phí} \\
+		\midrule
+		\textbf{E04: TabM+PLE} & Bin phân vị (16 bin \texttt{TRAIN\_FIT}, SiLU) + $k=16$ adapter Rademacher $\pm 1$ & 0,7799 (3-seed) & Hơn V5 ($+0,0024$ seed 42, $p_{\text{adj}}=0,0074$); raw ECE 0,0098 $>$ V5. GPU 1.759s. \\
+		\textbf{E06: GRU} & GRU(64) 5-fold OOF trên chuỗi \texttt{applprev\_1} ($< T_0$) & 0,7818 & Hơn \texttt{static16} (0,7798, $+0,0019$, $p_{\text{adj}}=0,0111$) \& \texttt{permuted} ($+0,0058$). \\
+		\textbf{E07: CoLES} & Học tương phản tự giám sát InfoNCE ($\tau=0,10$) & 0,7788 (\textbf{Thua}) & \textbf{Âm tính:} Kém \texttt{static16} (0,7798). Giả thuyết: chuỗi quá ngắn (1--3 đơn). \\
+		\textbf{E01: CatBoost} & \texttt{Plain} symmetric trees (\texttt{depth=6}) + decay $T_{1/2}=3\text{m}$ & 0,7672 (\textbf{Thua}) & \textbf{Âm tính:} Kém V5 $-0,0086$ ($p_{\text{adj}}=3,52\times 10^{-19}$); $N_{\text{eff}}$ Kish còn 73,2\%. \\
+		\textbf{E03: Grand} & Logit stacker \texttt{V5 + TabM + CatBoost} & 0,7813 (\textbf{Hòa}) & \textbf{Âm tính:} Không hơn E05 (0,7815, $\Delta=-0,0002$, $p_{\text{adj}}=0,137$). \\
+		\textbf{P2/E09: Bureau D2} & Tổng hợp 2 tầng 188,3M dòng \texttt{cba2} ($< T_0$) & 0,8119 (+TabM 0,8149) & Bước nhảy $+0,0361$ ($p=8,77\times 10^{-140}$); Bureau B ($+0,000026, p=0,939$) âm tính. \\
+		\bottomrule
+	\end{tabular}
+	\vspace{0.10cm}
+	\begin{columns}[T]
+		\begin{column}{0.78\textwidth}
+			\scriptsize\color{hustslate}\textit{Lưu ý: E06/E08 OOF dùng \texttt{StratifiedKFold(shuffle=True)} trên \texttt{TRAIN\_FIT} (O13). Các kết quả E01/E03/E07 chứng minh không phải cứ thêm độ phức tạp thuật toán đều cải thiện mô hình.}
+		\end{column}
+		\begin{column}{0.20\textwidth}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- B4 ---
+\begin{frame}[label=B4]{B4. Kiến trúc đồ thị tín dụng dị thể (E08) \& Embedding Skew (E10)}
+	\begin{columns}[T]
+		\begin{column}{0.53\textwidth}
+			\begin{block}{\small Cấu trúc HeteroEgoGNN (E08)}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \textbf{Đồ thị sao 1 tầng (Star Ego-Graph)}: nút trung tâm \texttt{case} nối với hàng xóm \texttt{applprev\_1} và \texttt{cba\_1/2} đã lọc $< T_0$.
+					\item \textbf{Cơ chế Attention (Additive):}
+					\[
+						e_{ij} = \mathbf{a}^\top \tanh(W_q h_i + W_k h_j), \quad \alpha_{ij} = \text{softmax}_j(e_{ij})
+					\]
+					\item \textbf{Đính chính R03:} Đây là additive attention 1 head kiểu GATv2, \textbf{không phải} GATv2 multi-head nguyên bản (\texttt{SUPERSEDED}).
+				\end{itemize}
+			\end{block}
+			\vspace{0.05cm}
+			\begin{block}{\small Kiểm chứng De-confounding (VAL, $n=226.794$)}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \texttt{graph\_static}: 0,816089 · \texttt{ssl}: 0,8147 · \texttt{permuted}: thấp hơn.
+					\item \texttt{lgbm\_p2\_e08\_full}: \textbf{0,821916} ($\Delta=+0,005827$, $p_{\text{adj}}=1,92\times 10^{-18}$).
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.44\textwidth}
+			\begin{alertblock}{\small Train--Serve Skew \& E10 (Exploratory)}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \textbf{Lỗi ở E08:} Trung bình 5-fold OOF embedding lên VAL gây \textit{embedding skew} (PSI 3,8--8,3 trên 5 cột GNN).
+					\item \textbf{Xử lý E10:} Bỏ 5 cột embedding lệch, giữ vector xác suất + \texttt{gated\_lr} (20 tham số, $C=0,3$) $\to$ VAL 0,824173.
+					\item \textbf{Hạn chế:} Trên TEST, \texttt{E10 gated\_lr} tụt xuống 0,7310 ở nhóm không lịch sử (\texttt{NO\_HISTORY}, vs E08 0,7607).
+				\end{itemize}
+			\end{alertblock}
+			\vspace{0.08cm}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+	\srcnote{DEC-EXP-007/008; e08\_hetero\_gnn\_audit.md; e10\_skew\_fix\_and\_routing\_audit.md; R03 E2.}
+\end{frame}
+
+% --- B5 ---
+\begin{frame}[label=B5]{B5. Phương pháp kết hợp mô hình (Logit Stacking)}
+	\begin{columns}[T]
+		\begin{column}{0.52\textwidth}
+			\begin{block}{\small Công thức \& Tính chất toán học}
+				\scriptsize
+				Kết hợp đa họ mô hình trên không gian log-odds:
+				\[
+					\hat{p}_{\text{ens}}(x) = \sigma\!\left(\beta_0 + \sum_{k=1}^K \beta_k \,\text{logit}(p_k(x))\right), \quad \beta_k \ge 0
+				\]
+				fit bằng Logistic Regression trên \texttt{TRAIN\_STOP} (241.856 ca).
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \textbf{E05 (V5 + TabM):} Đạt 0,781471 ($+0,0057$ vs V5, $p=5,52\times 10^{-23}$), ECE 0,005156, thắng 13/13 tuần VAL.
+					\item \textbf{E08 Stacker:} Trọng số $\beta_{\text{gbdt}}=0,855$, $\beta_{\text{tabm}}=0,125$, $\beta_{\text{gnn}}=0,0092 \implies$ GNN đóng góp phần bù trực giao nhưng trọng số thô nhỏ.
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.45\textwidth}
+			\begin{alertblock}{\small Rủi ro \& Giới hạn đã ghi nhận (O14)}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \texttt{TRAIN\_STOP} bị dùng chung cho cả early stopping của các base model, Platt scaling, và fit stacker $\implies$ chỉ số trên \texttt{TRAIN\_STOP} có nguy cơ lạc quan (KF-05-02).
+					\item Chồng thêm họ cây cùng không gian (E03) không sinh lợi ích do phần dư tương quan cao.
+					\item Gated LR (E10) tăng bậc tự do theo cụm lịch sử $\to$ thiếu ổn định khi ngoại suy trên \texttt{NEITHER}.
+				\end{itemize}
+			\end{alertblock}
+			\vspace{0.08cm}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+	\srcnote{DEC-EXP-002/004/007/008; TASK 03B-EXT; Pit Registry O14.}
+\end{frame}
+
+% --- B6 ---
+\begin{frame}[label=B6]{B6. Chi tiết thiết kế \& Kết quả thực nghiệm (VAL và Lockbox TEST)}
+	\scriptsize
+	\setlength{\tabcolsep}{3.5pt}
+	\begin{tabular}{p{2.3cm} p{3.1cm} c c c c p{3.5cm}}
+		\toprule
+		\textbf{Luồng mô hình} & \textbf{Tập biến / Đặc thù} & \textbf{VAL} & \textbf{TEST} & \textbf{AP} & \textbf{Top10\%} & \textbf{Trạng thái / Giao thức} \\
+		\midrule
+		Champion A & 108 non-PIT, ES VAL & 0,7592 & 0,7713 & 0,0958 & --- & Legacy ref (khác giao thức) \\
+		\midrule
+		V5 Clean+Platt & 134 biến Gold \texttt{w4\_rev1} & 0,7758 & 0,8056 & 0,1198 & 45,58\% & Mốc Lockbox Q1/Q2 (4 R-P0-02) \\
+		SR11-7-Clean & 129 biến + 9 đơn điệu & 0,7784* & 0,8054 & 0,1172 & 45,28\% & \textbf{Q2 CONFIRMED} ($\Delta=-0,0002$) \\
+		Model B (02C) & 130 biến (-4 R-P0-02) & 0,7729 & --- & --- & --- & \textbf{WEB\_PROTOTYPE} (11/12) \\
+		Model B\_R & 131 biến (+1 tái tạo PIT) & 0,7735 & --- & --- & --- & Hòa B về RANK/PROB/BUS \\
+		Model C (02C) & 113 biến (-18 UNRES.) & 0,7612 & --- & --- & --- & \textbf{INFERIOR} (-0,0123 vs B\_R) \\
+		\midrule
+		P2/E09 TabM & +Bureau D2 (188,3M) & 0,8149 & 0,8455 & 0,1414 & 51,82\% & Lockbox phụ (+0,040 vs V5) \\
+		E08 Stacker & +HeteroEgoGNN + GRU & 0,8227 & \textbf{0,8546} & \textbf{0,1604} & \textbf{54,22\%} & \textbf{Q1 CONFIRMED} ($p=4,57\times 10^{-131}$) \\
+		E10 gated\_lr & Bỏ 5 emb, 20 tham số & 0,8242 & 0,8536 & 0,1602 & 53,94\% & EXPLORATORY (tụt ở NEITHER) \\
+		\bottomrule
+	\end{tabular}
+	\vspace{0.08cm}
+	\begin{columns}[T]
+		\begin{column}{0.80\textwidth}
+			\scriptsize\textit{\textbf{Sensitivity Lockbox} (bỏ 30 ngày cuối $\le$ 2020-09-05, $n=172.876$, prior 2,18\%): Q1 $\Delta=+0,047068$ ($p=8,55\times 10^{-93}$); Q2 $\Delta=+0,000116$ ($p=4,06\times 10^{-11}$). *VAL của SR11-7 là sanity gate. F2 LR của 03D bị loại (\texttt{UNVERIFIED}).}
+		\end{column}
+		\begin{column}{0.18\textwidth}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- B7 ---
+\begin{frame}[label=B7]{B7. Kiểm định giả thuyết thống kê \& Khoảng tin cậy}
+	\begin{columns}[T]
+		\begin{column}{0.53\textwidth}
+			\begin{block}{\small DeLong ghép cặp \& Holm--Bonferroni}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item Hai mô hình chấm trên cùng mẫu $\implies$ hai ROC-AUC \textbf{tương quan chặt}. Kiểm định DeLong tính hiệp phương sai thành phần $V_{10}, V_{01}$:
+					\[
+						Z = \frac{\widehat{\text{AUC}}_A - \widehat{\text{AUC}}_B - (-\delta)}{\sqrt{\widehat{\text{Var}}(\Delta)}}
+					\]
+					\item \textbf{Lockbox ($m=2$):} Q1 superior ($\delta=0$); Q2 non-inferior ($\delta=0,005$).
+					\item \textbf{R05 V2.1:} Khóa $N_H = K_0(K_0-1)|F| = 12 \implies \alpha' = 0,05/12 = 0,004167$ ($z=2,6383$), chứng minh $\text{FWER} \le 5\%$ (mô phỏng: 2,48\%).
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.44\textwidth}
+			\begin{block}{\small Bootstrap phân tầng theo tháng}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item Rút mẫu có hoàn lại giữ nguyên cỡ từng tháng 2020-01..04.
+					\item $B=2.000$ (03B-EXT), $B=12.000$ (R05 V2.1, kèm khoảng thống kê thứ tự kiểm soát sai số Monte Carlo).
+					\item \textbf{Phân biệt quan trọng:} \textit{"CI chứa 0"} $\neq$ \textit{"tương đương"}. Phải dùng kiểm định Non-Inferiority $\text{CI}_{\text{low}} \ge -\delta$.
+				\end{itemize}
+			\end{block}
+			\begin{alertblock}{\small Giả định i.i.d. trong tháng}
+				\scriptsize
+				Không có \texttt{client\_id} nên không thực hiện được block bootstrap theo khách hàng (KF-08-07).
+			\end{alertblock}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- B8 ---
+\begin{frame}[label=B8]{B8. Kiểm soát Point-in-Time (PIT) \& Data Leakage}
+	\begin{columns}[T]
+		\begin{column}{0.53\textwidth}
+			\begin{block}{\small 4 biến \texttt{static\_0} xác nhận hậu $T_0$ (R-P0-02)}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{1.8pt}
+					\item \texttt{applications\_past\_30d}
+					\item \texttt{static\_client\_applications\_30d}
+					\item \texttt{static\_rejected\_applications\_9m}
+					\item \texttt{static\_previous\_rejected\_credit\_amount}
+				\end{itemize}
+				Chiếm 9,38\% tổng gain của V5. Chứa sự kiện tới \textbf{$T_0 + 14$ ngày} (do \texttt{static\_0} không có cột ngày lọc, gate \texttt{FUTURE\_RISK=0} gán theo nhóm). Còn 18 biến \texttt{UNRESOLVED} (16,93\% gain).
+			\end{block}
+			\vspace{0.05cm}
+			\begin{block}{\small 5 biến thuế \texttt{TIME\_EXTINCT} (R-P0-01)}
+				\scriptsize
+				\texttt{has\_tax\_records}, \texttt{tax\_record\_count}, \texttt{tax\_employer\_pmt\_mean/max}, \texttt{tax\_employer\_distinct\_count}: phủ 47--67\% (01--08/2019), 0\% từ 10/2019 (5,72\% gain V5).
+			\end{block}
+		\end{column}
+		\begin{column}{0.44\textwidth}
+			\begin{alertblock}{\small Kết quả X0/X0.1 (PENDING\_REVIEW, TRAIN\_FIT)}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item O4: mặt nạ E06 đổi cờ ở 20,0\% (165.541 ca) do đọc ngày thanh toán sau $T_0$.
+					\item O5/O8: \texttt{applprev\_1} \& \texttt{cba\_1} có bản ghi dừng tại $T_0 + 14\text{d}$.
+					\item O9/H2: bảng \texttt{credit\_bureau\_a\_2} (D2) dừng ở một mốc trích chung \textbf{01/2020} (3--12 tháng sau $T_0$).
+					\item \texttt{x01\_slots}: \textbf{\texttt{INVALID\_DEGENERATE} (đã loại bỏ)}.
+				\end{itemize}
+			\end{alertblock}
+			\vspace{0.06cm}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+	\srcnote{R\_P0\_02\_AUDIT\_REPORT.md (LGTM); PIT\_LIMITATIONS\_FOR\_REPORT.md; p0\_feature\_temporal\_coverage.md.}
+\end{frame}
+
+% --- B9 ---
+\begin{frame}[label=B9]{B9. Hiệu chuẩn xác suất \& Phân tích sai số (Platt, Cox, Fisher)}
+	\begin{columns}[T]
+		\begin{column}{0.52\textwidth}
+			\begin{block}{\small Lựa chọn Platt vs Shift vs Isotonic (E02)}
+				\scriptsize
+				\[
+					\hat{p}(x) = \sigma\!\left(A\cdot\text{logit}(s(x)) + B\right), \quad A > 0
+				\]
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \textbf{Platt ($C=10^9$):} Giữ $\Delta\text{AUC}=0$, ECE VAL 0,008047 $\to$ 0,005903.
+					\item \textbf{Isotonic:} Làm giảm AUC $-0,00032$ và sinh \textbf{67 ca $\hat{p}=0$}.
+					\item \textbf{Fisher \& Gradient (03B/03D):} V5 $\lVert\nabla\rVert_2/n = 3,67\times 10^{-5} > 10^{-6}$ (\texttt{STATIONARITY\_REFERENCE\_NOT\_MET}, lặp lại ở B $4,33\times 10^{-5}$, B\_R, C, SR11-7).
+				\end{itemize}
+			\end{block}
+			\vspace{0.05cm}
+			\begin{block}{\small Cox Calibration trên VAL (03D)}
+				\scriptsize
+				\texttt{v5\_platt}: $\beta = 0,9971 \pm 0,010$ (độ dốc chuẩn $\approx 1$); $\alpha = +0,1443 \pm 0,031$ (dịch chặn dương $\implies$ dự báo thiếu 10--16\%).
+			\end{block}
+		\end{column}
+		\begin{column}{0.45\textwidth}
+			\begin{alertblock}{\small Công thức Bayes giải thích đảo chiều VAL $\to$ TEST}
+				\scriptsize
+				Khi tỷ lệ nền đổi từ $\pi_{\text{old}}$ sang $\pi_{\text{new}}$, log-odds hậu nghiệm lý tưởng phải dịch chuyển một lượng:
+				\[
+					\Delta b = \ln\!\left(\frac{\pi_{\text{new}}(1-\pi_{\text{old}})}{\pi_{\text{old}}(1-\pi_{\text{new}})}\right)
+				\]
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \texttt{TRAIN\_STOP} $\to$ \texttt{VAL} ($3,51\% \to 4,37\%$): $\Delta b > 0$.
+					\item \texttt{VAL} $\to$ \texttt{TEST} ($4,37\% \to 2,20\%$): $\Delta b \approx -0,71 < 0$.
+					\item Biến thể \texttt{shift} cộng tiếp $+0,152$ học từ VAL khiến PD TEST vọt lên 3,53\% (ECE 0,0134 tệ hơn \texttt{frozen} 0,0088).
+				\end{itemize}
+			\end{alertblock}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- B10 ---
+\begin{frame}[label=B10]{B10. Đánh giá độ ổn định theo thời gian (CSI, PSI, Weekly Gini)}
+	\begin{columns}[T]
+		\begin{column}{0.52\textwidth}
+			\begin{block}{\small Phân kỳ Jeffreys (PSI / CSI) \& Bất ổn nội suy}
+				\scriptsize
+				\[
+					\text{PSI} = \sum_{b=1}^{10} (q_b - p_b)\ln\!\left(\frac{q_b+\varepsilon}{p_b+\varepsilon}\right), \quad \varepsilon=10^{-4}
+				\]
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \textbf{CSI thật (TRAIN\_FIT $\to$ VAL):} Model B (130 biến) mean=0,1902, max=4,446, 114 ổn định / 6 cảnh báo / 10 nghiêm trọng (5 thuế + 5 bureau tăng phủ 2020).
+					\item \textbf{Score PSI nhỏ nhưng không đủ:} Score PSI của V5 là 0,0052, Model B là 0,004662 $\implies$ điểm số không dịch chuyển lớn nhưng calibration vẫn lệch 10--16\%.
+					\item \textbf{Phát hiện R05 T-F2a:} Do \texttt{DomainStabilityMonitor} nội suy \texttt{linear} tại biên bin, PSI thô (10,64) khác Platt (4,60) dù biến đổi đơn điệu.
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.45\textwidth}
+			\begin{alertblock}{\small Giới hạn thước đo Composite Stability}
+				\scriptsize
+				\[
+					S_{\text{comp}} = \overline{\text{Gini}} + 88\min(0, \text{slope}) - 0,5\,\text{std}(\text{resid})
+				\]
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \textbf{Điểm đòn bẩy Tuần 0 (2020-01-01..07):} Gini 0,6943 cao bất thường kéo slope OLS thành âm cho mọi mô hình (KF-09-07).
+					\item \textbf{Nhiễu cực đại:} Trong bootstrap 13 tuần VAL, thành phần $\text{sd}(88 \cdot \Delta\text{slope})$ chiếm tới \textbf{99,7\% phương sai}.
+					\item Mọi tuyên bố \textit{"kỷ lục stability"} của E01/E05 đều có CI chứa 0 $\implies$ \textbf{đã bị bác bỏ (\texttt{SUPERSEDED})}.
+				\end{itemize}
+			\end{alertblock}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- B11 ---
+\begin{frame}[label=B11]{B11. Phân tích ngưỡng \& Lý thuyết quyết định Bayes (TASK 04)}
+	\begin{columns}[T]
+		\begin{column}{0.51\textwidth}
+			\begin{block}{\small Mô hình tiện ích 3 hành động dưới ràng buộc năng lực}
+				\scriptsize
+				Kỳ vọng tiện ích cho $(A, R, D)$ với $m$ (biên lãi), LGD (0,45), $\rho,\varphi$ (tỷ lệ giữ/lọc sau thẩm định), $\kappa$ (chi phí thẩm định):
+				\begin{align*}
+					U_A(p) &= m(1-p) - \text{LGD}\cdot p \\
+					U_R(p) &= \rho m(1-p) - (1-\varphi)\text{LGD}\cdot p - \kappa
+				\end{align*}
+				Khi chưa ràng buộc $K$: giải $U_A(t_{AR}) = U_R(t_{AR})$ và $U_R(t_{RD}) = 0$. Khi ràng buộc $\mathbb{P}(R) \le K$: thêm nhân tử Lagrange $\lambda > 0$ vào $\kappa + \lambda$.
+			\end{block}
+			\vspace{0.04cm}
+			\begin{block}{\small Khớp argmax \& Độ nhạy 1.800 kịch bản (TASK 04)}
+				\scriptsize
+				Công thức khớp 360/360 tổ hợp giả định; ở ngưỡng hiện tại 0,03/0,15, chính sách bị \textbf{quá tải ở 1.080/1.800 kịch bản} (mọi $K \le 20\%$).
+			\end{block}
+		\end{column}
+		\begin{column}{0.46\textwidth}
+			\centering
+			\includegraphics[width=\textwidth, height=3.85cm, keepaspectratio]{figures/fig06_r05_and_whatif.png}
+			\vspace{0.03cm}
+			\begin{minipage}{\textwidth}\scriptsize
+				\textbf{Trái:} So sánh cùng khối lượng $K=20\%$ trên VAL (B 2,25\% vs V5 2,24\% tương đương; E08 1,76\% nhờ depth-2+đồ thị).\\
+				\textbf{Phải:} Kiểm soát FWER R05 \& Cảnh báo What-If Model B.
+			\end{minipage}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- B12 ---
+\begin{frame}[label=B12]{B12. Phương pháp lựa chọn mô hình (TASK 05 $\to$ R05 V2.1)}
+	\begin{columns}[T]
+		\begin{column}{0.53\textwidth}
+			\begin{block}{\small Vì sao TASK 05 trả NONE \& R05 V2.1 khắc phục?}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item TASK 05 dùng MCDA chuẩn hóa min--max (khuếch đại nhiễu 0,005 PSI) + khuyết 6 ô STAB $\implies$ \texttt{SELECTED = NONE}.
+					\item \textbf{R05 V2.1 (giải quyết 5 lỗi Codex Round 2):}
+					  (1) Lọc cổng cứng fail-closed (\texttt{H-DATA}, \texttt{H-RANK}, \texttt{H-PROB}, \texttt{H-STAB-1/2}, \texttt{H-WEB-S});
+					  (2) Non-inferiority trên $M_0=\{B, B_R, C\}$ khóa họ $N_H = K_0(K_0-1)|F| = 12 \implies \alpha' = 0,05/12$ (\textbf{FWER giảm 9,76\% $\to$ 2,48\%});
+					  (3) Bootstrap phân tầng $B=12.000$ kiểm soát sai số MC.
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.44\textwidth}
+			\begin{block}{\small Kết quả chạy B vs B\_R vs C (11/12/2026)}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item C (0,7612): \textbf{\texttt{INFERIOR}} ($-0,0123$ vs B\_R).
+					\item B (0,7729) vs B\_R (0,7735): hòa ở RANK, PROB, NH-BUS (\texttt{bad\_rate} 2,25\% vs 2,27\%).
+					\item Phá hòa T2 (ít biến hơn: 130 vs 131) $\implies$ \textbf{\texttt{SELECTED(B)}} (PSI=0,00466, $\max|r_t|=0,1618$).
+				\end{itemize}
+			\end{block}
+			\begin{alertblock}{\small Công bố bắt buộc (DEC-EXP-018 DRAFT)}
+				\scriptsize
+				Mang cờ \textbf{\texttt{SENSITIVE\_TO\_stab\_gate}} (nếu gộp \texttt{2020-04 LOW\_N}, cả 3 đều FAIL thành \texttt{NONE\_NO\_ELIGIBLE}). Biên $\delta_{\text{PROB}}, \delta_{\text{BUS}}$ đặt hậu kiểm trên VAL.
+			\end{alertblock}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- B13 ---
+\begin{frame}[label=B13]{B13. Cơ sở toán học SHAP, Mã lý do 2 lớp \& Cảnh báo What-If}
+	\begin{columns}[T]
+		\begin{column}{0.53\textwidth}
+			\begin{block}{\small Exact TreeSHAP \& Tuyến tính hóa Platt}
+				\scriptsize
+				Giá trị Shapley cho đặc trưng $j$:
+				\[
+					\phi_j(F, x) = \sum_{S \subseteq N \setminus \{j\}} \frac{|S|!(M-|S|-1)!}{M!} \left[ f_{S \cup \{j\}}(x) - f_S(x) \right]
+				\]
+				TreeSHAP tính chính xác trong thời gian đa thức trên log-odds thô $F(x) = \phi_0 + \sum_{j=1}^M \phi_j$. Qua Platt ($A>0$):
+				\[
+					\text{logit}(\hat{p}(x)) = (A\phi_0 + B) + \sum_{j=1}^M (A \phi_j)
+				\]
+				\textbf{Kiểm thử A-WEB-2 (Model B, 1.000 ca):} Sai số cộng tính tối đa \textbf{$1,6\times 10^{-14}$} (0 ca bị clip).
+			\end{block}
+		\end{column}
+		\begin{column}{0.44\textwidth}
+			\begin{block}{\small Mã lý do 2 lớp \& Công bằng}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \textbf{Lớp 1 (Nghiệp vụ):} Loại \textbf{8 biến nhân khẩu nhạy cảm} (tuổi, giới tính, hôn nhân...) và \textbf{5 biến thuế} \texttt{TIME\_EXTINCT}, hiển thị kèm tỷ trọng bị loại trừ trên 130/130 nhãn tiếng Việt.
+					\item \textbf{Lớp 2 (Kỹ thuật):} Đầy đủ toàn bộ đóng góp SHAP để kiểm toán.
+				\end{itemize}
+			\end{block}
+			\begin{alertblock}{\small Hạn chế What-If (A-WEB-4)}
+				\scriptsize
+				Cây GBDT không có ràng buộc đơn điệu trên Model B: giảm vay 30\% làm PD \textbf{tăng ở 23,2\% ca}; tăng thu nhập 50\% làm PD \textbf{tăng ở 45,9\% ca}.
+			\end{alertblock}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- B14 ---
+\begin{frame}[label=B14]{B14. Kiến trúc dữ liệu 243,4M dòng \& Tối ưu tài nguyên (16 GB RAM)}
+	\begin{columns}[T]
+		\begin{column}{0.52\textwidth}
+			\begin{block}{\small Tối ưu tiền xử lý ngoại tuyến (Silver $\to$ Gold $\to$ P2)}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \textbf{Silver (17 bảng, 243,4M dòng):} DuckDB + Polars + Arrow streaming; kiểm toán toàn phần 17 bảng chỉ tiêu tốn \textbf{0,519 GB RAM} (314/314 unit tests, 17/17 gates PASS).
+					\item \textbf{Băm 8 lượt (\texttt{case\_id \% 8}):} Chia nhóm theo khóa \texttt{case\_id} để tổng hợp 188,3M dòng \texttt{credit\_bureau\_a\_2} (depth-2) mà đỉnh USS giữ ở \textbf{3,215 GB RAM} trong 464,2s.
+					\item Ép kiểu \texttt{float32} cho ma trận đặc trưng, \texttt{int64} cho khóa, \texttt{pandas.Categorical} khóa từ điển.
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.45\textwidth}
+			\begin{block}{\small Tối ưu phục vụ trực tuyến (API Model B)}
+				\scriptsize
+				\begin{itemize}\setlength\itemsep{2pt}
+					\item \textbf{DuckDB In-Memory:} Nạp bảng \texttt{tbl\_gold\_validation} (226.794 ca) \& 2.941.501 bản ghi lịch sử PIT $\implies$ truy vấn lịch sử p95 = 0,46 ms; chi tiết hồ sơ p95 = 304 ms; What-If p95 = 334 ms ($< 5.000$ ms).
+					\item \textbf{RAM server (A-WEB-6):} Peak RSS 1.246,9 MB (giảm $-4,7$ MB so với V5).
+					\item \textbf{Load test V5 trước đó:} 800/800 requests 0 lỗi (40,7 RPS warm).
+				\end{itemize}
+			\end{block}
+			\begin{alertblock}{\small Điểm nghẽn test runner (R34)}
+				\scriptsize
+				\texttt{fast\_verify --scope api} 1 tiến trình bị dừng ở 3,507 GB RAM; chạy chia 4 cụm (G1..G4) đạt 279/279 PASS.
+			\end{alertblock}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- B15 ---
+\begin{frame}[label=B15]{B15. Kiến trúc, Guardrails, Giám sát \& Phân định trạng thái}
+	\scriptsize
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{p{3.0cm} p{2.7cm} p{8.1cm}}
+		\toprule
+		\textbf{Thành phần} & \textbf{Trạng thái thực tế} & \textbf{Bằng chứng kiểm chứng \& Giới hạn trung thực} \\
+		\midrule
+		\textbf{API Parity \& Guardrails} & \textbf{ĐÃ TRIỂN KHAI \& KIỂM THỬ} & A-WEB-1: $\max|\Delta\text{PD}|=0$ trên 226.794 ca. Chặn cứng \texttt{ACTIVE\_OVERDUE}, \texttt{DSR > 60\%}, \texttt{BUREAU\_DATA\_UNAVAILABLE}; 51/51 policy tests PASS. \textit{(Mặc định tắt nếu không dùng profile demo).} \\
+		\textbf{4 mắt Maker--Checker (DI-02)} & \textbf{ĐÃ TRIỂN KHAI \& KIỂM THỬ} & Chống tự duyệt (403), duyệt trùng (409), Tờ trình A4 + SQLite WAL append-only SHA-256. 46/46 DI-02 + Playwright E2E PASS. \textit{(Token lưu RAM; \texttt{evidence\_ref} không xác thực file thật).} \\
+		\textbf{What-If, Cutoff \& Kinh tế} & \textbf{MÔ PHỎNG (SIMULATION)} & A-WEB-4 khớp công thức Gold 226.793/226.793 ca. \textit{LGD 45\%, EAD proxy là giả định; What-If không đơn điệu.} \\
+		\textbf{Airflow \& Data Quality} & \textbf{TRIỂN KHAI ĐỘC LẬP} & 308 + 10 tests PASS trên dữ liệu lịch sử (week 10/73). \textit{Lịch chạy \& cảnh báo production: \texttt{IMPLEMENTED\_UNVERIFIED}.} \\
+		\textbf{AI Copilot \& Extractor} & \textbf{CHƯA TRIỂN KHAI} & \texttt{CommandPaletteModal.tsx} chỉ tìm kiếm điều hướng. Thiếu bộ trích xuất hồ sơ mới $\implies$ \textbf{\texttt{PRODUCTION\_ELIGIBLE = NONE} (PE-G1..G6 FAIL)}. \\
+		\bottomrule
+	\end{tabular}
+	\vspace{0.08cm}
+	\begin{columns}[T]
+		\begin{column}{0.80\textwidth}
+			\scriptsize\color{hustslate}\textit{Tình trạng kho mã ngày 11--12/12/2026: Tích hợp Model B đạt A-WEB-1..9 PASS trong working tree, cần hoàn tất commit + duyệt chính thức DEC-EXP-018 + review độc lập trước nghiệm thu cuối.}
+		\end{column}
+		\begin{column}{0.18\textwidth}
+			\hfill\hyperlink{qa_index}{\scriptsize\color{hustprimary}\textbf{$\hookleftarrow$ Mục lục Q\&A}}
+		\end{column}
+	\end{columns}
+\end{frame}

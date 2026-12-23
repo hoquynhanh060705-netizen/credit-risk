@@ -1,0 +1,110 @@
+{
+  "catalog_kind": "LOGICAL_SOURCE_DESIGN",
+  "source_ref": "credit_risk_data_foundation_erd_updated/credit_risk_data_foundation/configs/source_registry.json",
+  "source_sha256": "923884372f343d9a501f819c25abb9b3fb04238ed0fc530079f45817873e7b05",
+  "source_status": "OFFICIAL_LOGICAL_DESIGN__NOT_AUDITED_AGAINST_LOCAL_RAW",
+  "tables": [
+    {
+      "logical_table": "base",
+      "source_class": "base",
+      "grain_hint": "1 hồ sơ quyết định tín dụng",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "static_0",
+      "source_class": "internal",
+      "grain_hint": "Thông tin tĩnh của hồ sơ từ nguồn nội bộ",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "static_cb_0",
+      "source_class": "external",
+      "grain_hint": "Thông tin tĩnh từ credit bureau",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "applprev_1",
+      "source_class": "internal",
+      "grain_hint": "Các hồ sơ đăng ký tín dụng trước đó",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "other_1",
+      "source_class": "internal",
+      "grain_hint": "Các lịch sử/thuộc tính bổ sung khác",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "tax_registry_a_1",
+      "source_class": "external",
+      "grain_hint": "Dữ liệu nguồn thuế A",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "tax_registry_b_1",
+      "source_class": "external",
+      "grain_hint": "Dữ liệu nguồn thuế B",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "tax_registry_c_1",
+      "source_class": "external",
+      "grain_hint": "Dữ liệu nguồn thuế C",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "credit_bureau_a_1",
+      "source_class": "external",
+      "grain_hint": "Lịch sử tín dụng bureau A",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "credit_bureau_b_1",
+      "source_class": "external",
+      "grain_hint": "Lịch sử tín dụng bureau B",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "deposit_1",
+      "source_class": "internal",
+      "grain_hint": "Bản ghi liên quan tiền gửi",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "person_1",
+      "source_class": "internal",
+      "grain_hint": "Thông tin về người/quan hệ của hồ sơ",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "debitcard_1",
+      "source_class": "internal",
+      "grain_hint": "Bản ghi liên quan thẻ ghi nợ",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "applprev_2",
+      "source_class": "internal",
+      "grain_hint": "Chi tiết cấp 2 của lịch sử đơn trước",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "person_2",
+      "source_class": "internal",
+      "grain_hint": "Chi tiết cấp 2 của person",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "credit_bureau_a_2",
+      "source_class": "external",
+      "grain_hint": "Chi tiết cấp 2 của bureau A",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    },
+    {
+      "logical_table": "credit_bureau_b_2",
+      "source_class": "external",
+      "grain_hint": "Chi tiết cấp 2 của bureau B",
+      "definition_status": "LOGICAL_DESIGN_NOT_PROVIDER_VERIFIED"
+    }
+  ]
+}

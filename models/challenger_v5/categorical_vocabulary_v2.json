@@ -1,0 +1,51 @@
+{
+  "education_level": [
+    "P106_81_188",
+    "P157_18_172",
+    "P17_36_170",
+    "P33_146_175",
+    "P97_36_170",
+    "a55475b1"
+  ],
+  "employment_length": [
+    "LESS_ONE",
+    "MORE_FIVE",
+    "MORE_ONE"
+  ],
+  "gender": [
+    "F",
+    "M"
+  ],
+  "housing_type": [],
+  "income_source_type": [
+    "EMPLOYED",
+    "HANDICAPPED",
+    "HANDICAPPED_2",
+    "HANDICAPPED_3",
+    "OTHER",
+    "PRIVATE_SECTOR_EMPLOYEE",
+    "RETIRED_PENSIONER",
+    "SALARIED_GOVT",
+    "SELFEMPLOYED"
+  ],
+  "marital_status": [
+    "DIVORCED",
+    "LIVING_WITH_PARTNER",
+    "MARRIED",
+    "SINGLE",
+    "WIDOWED"
+  ],
+  "static_application_process_type": [
+    "BO",
+    "FO"
+  ],
+  "static_card_type": [
+    "INSTANT",
+    "PERSONALIZED"
+  ],
+  "static_credit_type": [
+    "CAL",
+    "COL",
+    "REL"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "categorical_vocabulary_file": "categorical_vocabulary_v2.json",
+  "categorical_vocabulary_file_sha256": "03c1387519bcbc9cb7f3ad87412fe5bc4f79ef32bcfdc5480b0f0bed94309fc1",
+  "feature_count": 134,
+  "files": {
+    "X_train_fit_v2.parquet": {
+      "rows": 828906,
+      "sha256": "f012285a412221db41fb588dd0458733b592bfe39e4acac384ff924f1bb5ba05"
+    },
+    "X_train_stop_v2.parquet": {
+      "rows": 241856,
+      "sha256": "ce14972386399d6079920e59614df006484d14802e45cd247f5efa561a3db632"
+    },
+    "X_validation_v2.parquet": {
+      "rows": 226794,
+      "sha256": "af89a3da68455aaa3ddc64091e4763caf5346307335a1e29dc7396447c85db7f"
+    },
+    "y_train_fit_v2.parquet": {
+      "rows": 828906,
+      "sha256": "2488f6b599382066fb5d8e0d3dc1782754cf60ed06d922df039f9bdaefc88934"
+    },
+    "y_train_stop_v2.parquet": {
+      "rows": 241856,
+      "sha256": "82fb5b3aebcf8aa309c16392527c0a0b369e59143152b02814e174f6b823dad9"
+    },
+    "y_validation_v2.parquet": {
+      "rows": 226794,
+      "sha256": "b4d1324803e3067610e3b1c8feb802b584d1c9c4303d1fdc921e1a8c973068f6"
+    }
+  },
+  "gold_manifest_sha256": "af59f48caa1e186117d6c082e8b2133f036824f4c81c6c66482a42543963727f",
+  "gold_release_id": "GREL_20261118_foundation_w4_rev1",
+  "rows": {
+    "train_fit": 828906,
+    "train_stop": 241856,
+    "validation": 226794
+  },
+  "test_rows": 0,
+  "vocab_sha256": "355f5d48a214b95d0afd3b60ec65207480812eef994ca60a895581cf0c5ae4bd"
+}

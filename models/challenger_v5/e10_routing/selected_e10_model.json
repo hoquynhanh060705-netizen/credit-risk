@@ -1,0 +1,108 @@
+{
+  "spec_id": "SPEC-E10-SKEW-FIX-AND-ROUTING-V1",
+  "mode": "full",
+  "label": "POST-PROBE / EXPLORATORY",
+  "h1_selection_rule": "lgbm_e10_no_emb replaces M*_e08 iff its unrounded TRAIN_STOP Log-Loss is lower; VALIDATION never used",
+  "train_stop_log_loss": {
+    "lgbm_p2_e08_full": 0.12612289874299604,
+    "ens_p2_gnn_tabm": 0.12582699920313248,
+    "lgbm_e10_no_emb": 0.1259155609408247,
+    "ens_e10_static": 0.12572429937355362,
+    "ens_e10_gated_lr": 0.12539938969945466
+  },
+  "h1_selected": true,
+  "dropped_columns": [
+    "e08_gnn_emb_0",
+    "e08_gnn_emb_1",
+    "e08_gnn_emb_2",
+    "e08_gnn_emb_3",
+    "e08_gnn_cross_cos_sim"
+  ],
+  "n_features": 180,
+  "ens_e10_static": {
+    "spec_id": "SPEC-E03-GRAND-ENSEMBLE-V1",
+    "method": "logit_stack",
+    "model_names": [
+      "gbdt",
+      "tabm",
+      "gnn"
+    ],
+    "params": {
+      "intercept": 0.21025602738915558,
+      "betas": {
+        "gbdt": 0.8552153490317088,
+        "tabm": 0.11938505140224015,
+        "gnn": 0.05520446231626424
+      }
+    }
+  },
+  "ens_e10_gated_lr": "gated_lr_e10.json",
+  "decisions": {
+    "H1_skew_fix (TRAIN_STOP LogLoss)": "SELECTED",
+    "pair1_H1_gbdt (POST-PROBE)": "SUPPORTED",
+    "pair2_H1_ens (POST-PROBE)": "SUPPORTED",
+    "pair3_H2_gated (POST-PROBE)": "SUPPORTED",
+    "pair4_Total_E10 (POST-PROBE)": "SUPPORTED",
+    "guardrail NO_HISTORY_TOTAL/lgbm_e10_no_emb": "SATISFIED",
+    "guardrail NO_HISTORY_TOTAL/ens_e10_gated_lr": "SATISFIED",
+    "guardrail NO_GRAPH_NEIGHBORS/lgbm_e10_no_emb": "SATISFIED",
+    "guardrail NO_GRAPH_NEIGHBORS/ens_e10_gated_lr": "SATISFIED"
+  },
+  "prediction_files": {
+    "predictions_train_stop_lgbm_e10_no_emb.parquet": "cd7af02cbb3c1335b18371780903704afbdd1513ed4c74e4833c6535814b7039",
+    "predictions_validation_lgbm_e10_no_emb.parquet": "b97b8f4f723e9fe9466a9c719916eec086b7cb3c9f7086bbce62ccac9508f1be",
+    "predictions_train_stop_ens_e10_static.parquet": "931baa95fe7ad6c51a60b52efd9ba43fa70578936649fcac9425bab1e6f0035e",
+    "predictions_validation_ens_e10_static.parquet": "019da72ee9d92f34936eec1cc557983047551dee7ba7129ba469af3dc9d78d27",
+    "predictions_train_stop_ens_e10_gated_lr.parquet": "e01568146bd39f2db329a608f7cdf4bc2a0ae15d4561fb802464cbd8de4e060e",
+    "predictions_validation_ens_e10_gated_lr.parquet": "40f06ea3b8d9bf55d911531418da259422ab50cccd30c8aaf515f43e4cd1cebf"
+  },
+  "inputs": {
+    "docs/plans/plan_e03_grand_ensemble.md": "1ae688030266735bb7986a32abfe7f5a1ca43c03556ede00d04b7d2e62b4a0b1",
+    "models/challenger_v5/categorical_vocabulary_v2.json": "03c1387519bcbc9cb7f3ad87412fe5bc4f79ef32bcfdc5480b0f0bed94309fc1",
+    "models/challenger_v5/predictions_train_stop_clean_3way.parquet": "f63a0e414a6600421f5846185893d34dc1519153f8c40a6ee7e0bc3ca0054578",
+    "models/challenger_v5/predictions_validation_clean_3way.parquet": "7ac51fde80316003e0e172e7b311c2955e8c4f0ac8d10995ce0f5e6eedfe9150",
+    "models/challenger_v5/catboost/selected_catboost.json": "c22594631fd2cfc3af46327ab88ce6227c014d6eba754ab040d61485319a0972",
+    "models/challenger_v5/catboost/predictions_train_stop_cb_decay_3m_seed42.parquet": "6c19a10e2d1c1708af45c116890973da7697b4773036dd7ba9903e22d19ed0f3",
+    "models/challenger_v5/catboost/predictions_validation_cb_decay_3m_seed42.parquet": "ca3a1dd6daaa0c5e0b87fbfc319556f84536c08c914165f2fa7d835151486f51",
+    "models/challenger_v5/tabm/selected_variant.json": "7c98cc9d47e6f300ec66f5f0d6de33e21ffc29e73c71cc80185ea6befe27e70a",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed42.parquet": "53cc05d24b842820f5f54552aa9fb5e222e5ac42827f250570cceeacc5aa0442",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed43.parquet": "a5596ac83bfff8e14680eeccbbb150800672794c696563c5c3b51729484d7ee0",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed44.parquet": "474481f053c018f80ea90809ff1886715702b61655e1d2da84d80a707e2307b4",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed42.parquet": "b5e4ed8aade01bb3709f68fa265c66d260193bb6115680f54bb83b9e46b91f6f",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed43.parquet": "041c2f0b10a69cd45aeff4a7394577cbbf0afd4c5e96e7a39d1f4360e9257719",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed44.parquet": "a3918b8228810b75ff1eadd713d1da1f138afa3dcb0eebd6c73fda980e5bf487",
+    "models/challenger_v5/ensemble/selected_ensemble.json": "2636c739e5e7c1a410a231e79fba45031400dd634d8c6484dd465bbcf5b37039",
+    "models/challenger_v5/ensemble/predictions_validation_ensemble_track1_logit_stack.parquet": "54b4d18ab3347389070e48bd15b8f348cb5b16d1405b82115b686b38ac2cffbd",
+    "models/challenger_v5/training_config_clean_3way.json": "81c5d077f5b599d589e3c54ae3a2bf61469b3d1a268b813570834bf26947b89c",
+    "models/challenger_v5/sequence/features_train_fit_e06_e07.parquet": "8af1f8d91f01e14277d8692b822501ea96a3bb226780226214e2340ee8a03b7a",
+    "models/challenger_v5/sequence/features_train_stop_e06_e07.parquet": "9006ba2888e989cce449b1a000ff6b9d38c30df242218748bda37da97b36512f",
+    "models/challenger_v5/sequence/features_validation_e06_e07.parquet": "14a4c1691aa5dca018e3f5fe8c4aace60464256495e894da69c154becd4b4a8e",
+    "models/challenger_v5/sequence/predictions_validation_lgbm_e06.parquet": "27422c4b26b3d090ca3ecee99b989d46c0b75b4e533716ad4b2a29567fee2248",
+    "models/challenger_v5/sequence/predictions_validation_ens_seq_tabm.parquet": "5146767729650eb0a32327126b4a6d438c766997874ce1cdb7c9cb4a2eaa4b96",
+    "models/challenger_v5/depth2/features_train_fit_p2_depth2.parquet": "5f864a742732990efa2ba67f3274490af9caa097bda736a98b30ed6bb732a3a5",
+    "models/challenger_v5/depth2/features_train_stop_p2_depth2.parquet": "e160c2f880cd7e5240804e66848bdcc3a522dccc960f809e22f9b20f8c700131",
+    "models/challenger_v5/depth2/features_validation_p2_depth2.parquet": "b532f1488c7c9fb923402aecd9cdc3a0f7ba0d8114cbce74bd29664b26ded88a",
+    "models/challenger_v5/depth2/diagnostics_train_fit_p2_depth2.parquet": "12c2ecac7327e6a300c7388d2ec2a893cbf3bbff46c37a85d87b483447e515fd",
+    "models/challenger_v5/depth2/diagnostics_train_stop_p2_depth2.parquet": "5e79e7ef69ffbc4000ed0b0fd576c10b4cf241af060439f33409c040296d08d9",
+    "models/challenger_v5/depth2/diagnostics_validation_p2_depth2.parquet": "ba24ce3c6ab6f68a15c361e9d786bee9632fc3947e7d147c25ce1851e44f083a",
+    "models/challenger_v5/depth2/predictions_train_stop_lgbm_p2_seq.parquet": "1a21ec4ffc3932c39c9d6207afa1e813267ebdab5ef367b2deb11b5945b0ef27",
+    "models/challenger_v5/depth2/predictions_validation_lgbm_p2_seq.parquet": "b676d11b4d2fc5ad4c9c129793d9e6c037cc23f3e113db5af554f2e613005e39",
+    "models/challenger_v5/depth2/predictions_train_stop_ens_p2_tabm.parquet": "a4a86d2a91536da1de1e24cfc91f4c85179f3ff862100a2dff92fea67b47890b",
+    "models/challenger_v5/depth2/predictions_validation_ens_p2_tabm.parquet": "af02f1addde8e913302ae5e8c33282b1513af6b35bbe5eb8ba194ca2e39a7256",
+    "models/challenger_v5/hetero_gnn/features_train_fit_e08_hetero_gnn.parquet": "4de29ff1fa4c03e8684ea7a0225faa4d98358c990015590ad5a90bc0fd693866",
+    "models/challenger_v5/hetero_gnn/features_train_stop_e08_hetero_gnn.parquet": "6ae5635fb983d52e8d9c1778d93ae0719d85bbd741af9a46e97c9d3d84e0b069",
+    "models/challenger_v5/hetero_gnn/features_validation_e08_hetero_gnn.parquet": "69cd9d3424b516699b9e47c9f80633811a11345f640d81c55d7a222037a6d99c",
+    "models/challenger_v5/hetero_gnn/features_train_fit_e08_static.parquet": "6cae5e4f2500a5bc39c6e561a5604e43ef4c2d8e829470a531d0d12fd766134e",
+    "models/challenger_v5/hetero_gnn/features_train_stop_e08_static.parquet": "515e1598ac991b9e2b5c552036a32c76a3554bdbd3e5911f38d31b9f6c7c1a61",
+    "models/challenger_v5/hetero_gnn/features_validation_e08_static.parquet": "719b0cd8cbe846c6910daea64a062bccd10621f00082b9be3fc0a80e0d9d0f94",
+    "models/challenger_v5/hetero_gnn/diagnostics_train_fit_e08_hetero_gnn.parquet": "046aa152d39ece96b65d6218760f47101352511f6e778147b801ba632cd82466",
+    "models/challenger_v5/hetero_gnn/diagnostics_train_stop_e08_hetero_gnn.parquet": "0f36a97726ff8285028520ecc054279f06828bce1734282917f09e468d5d6d08",
+    "models/challenger_v5/hetero_gnn/diagnostics_validation_e08_hetero_gnn.parquet": "bb829ae449478595af036bd770edd07b80497f70708eb0b78067c27f2f279fd0",
+    "models/challenger_v5/hetero_gnn/predictions_train_stop_lgbm_p2_e08_full.parquet": "909f1c85d4ba29f5c36bb8416149e8c7016f7bbf02d28958900391870fe5e9cd",
+    "models/challenger_v5/hetero_gnn/predictions_validation_lgbm_p2_e08_full.parquet": "a2ce48c414097b0571416503868c9ea5210f280faca6cc9fd26fe214e8593c24",
+    "models/challenger_v5/hetero_gnn/predictions_train_stop_ens_p2_gnn_tabm.parquet": "d4b873f434b085860c8b47b3f18f2770c153d60d76ee63fce6e15f75ae2f0a8a",
+    "models/challenger_v5/hetero_gnn/predictions_validation_ens_p2_gnn_tabm.parquet": "778111824996952300dc5a182ee676731cada2e92d3a0e993ef83e5f666cdbe7"
+  },
+  "promotion": "NONE: serving pointer unchanged (V5 Clean)",
+  "timestamp_utc": "2026-12-01T09:25:10.776043+00:00"
+}

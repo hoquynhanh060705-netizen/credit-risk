@@ -1,0 +1,8 @@
+﻿{
+  "reference_id": "validation_weekly_v1",
+  "warning_quantile": 0.90,
+  "critical_quantile": 0.99,
+  "minimum_class_count": 2,
+  "low_support_class_count": 30,
+  "provenance": "Project heuristic: adverse deltas from frozen VALIDATION weekly variability; 90/99 percentiles exploratory, no industry-standard claim. Minimum 2 per class guards degenerate support; below 30 flagged, not confidence-certified. TEST never used for calibration."
+}

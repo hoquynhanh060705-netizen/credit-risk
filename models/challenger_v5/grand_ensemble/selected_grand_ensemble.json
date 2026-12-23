@@ -1,0 +1,56 @@
+{
+  "branch": "e03_grand",
+  "branch_winners": {
+    "e03_gbdt": "e03_gbdt__prob_blend",
+    "e03_grand": "e03_grand__logit_stack"
+  },
+  "catboost_input": "cb_decay_3m_seed42",
+  "ensemble": {
+    "method": "logit_stack",
+    "model_names": [
+      "v5_clean",
+      "catboost_decay_3m",
+      "tabm_3seed_avg"
+    ],
+    "params": {
+      "betas": {
+        "catboost_decay_3m": 0.16953407308905855,
+        "tabm_3seed_avg": 0.6289091668763721,
+        "v5_clean": 0.19298453558430728
+      },
+      "intercept": 0.11519707961039272
+    },
+    "spec_id": "SPEC-E03-GRAND-ENSEMBLE-V1"
+  },
+  "inputs": {
+    "docs/plans/plan_e03_grand_ensemble.md": "1ae688030266735bb7986a32abfe7f5a1ca43c03556ede00d04b7d2e62b4a0b1",
+    "models/challenger_v5/catboost/predictions_train_stop_cb_decay_3m_seed42.parquet": "6c19a10e2d1c1708af45c116890973da7697b4773036dd7ba9903e22d19ed0f3",
+    "models/challenger_v5/catboost/predictions_validation_cb_decay_3m_seed42.parquet": "ca3a1dd6daaa0c5e0b87fbfc319556f84536c08c914165f2fa7d835151486f51",
+    "models/challenger_v5/catboost/selected_catboost.json": "c22594631fd2cfc3af46327ab88ce6227c014d6eba754ab040d61485319a0972",
+    "models/challenger_v5/categorical_vocabulary_v2.json": "03c1387519bcbc9cb7f3ad87412fe5bc4f79ef32bcfdc5480b0f0bed94309fc1",
+    "models/challenger_v5/ensemble/predictions_validation_ensemble_track1_logit_stack.parquet": "54b4d18ab3347389070e48bd15b8f348cb5b16d1405b82115b686b38ac2cffbd",
+    "models/challenger_v5/ensemble/selected_ensemble.json": "2636c739e5e7c1a410a231e79fba45031400dd634d8c6484dd465bbcf5b37039",
+    "models/challenger_v5/predictions_train_stop_clean_3way.parquet": "f63a0e414a6600421f5846185893d34dc1519153f8c40a6ee7e0bc3ca0054578",
+    "models/challenger_v5/predictions_validation_clean_3way.parquet": "7ac51fde80316003e0e172e7b311c2955e8c4f0ac8d10995ce0f5e6eedfe9150",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed42.parquet": "53cc05d24b842820f5f54552aa9fb5e222e5ac42827f250570cceeacc5aa0442",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed43.parquet": "a5596ac83bfff8e14680eeccbbb150800672794c696563c5c3b51729484d7ee0",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed44.parquet": "474481f053c018f80ea90809ff1886715702b61655e1d2da84d80a707e2307b4",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed42.parquet": "b5e4ed8aade01bb3709f68fa265c66d260193bb6115680f54bb83b9e46b91f6f",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed43.parquet": "041c2f0b10a69cd45aeff4a7394577cbbf0afd4c5e96e7a39d1f4360e9257719",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed44.parquet": "a3918b8228810b75ff1eadd713d1da1f138afa3dcb0eebd6c73fda980e5bf487",
+    "models/challenger_v5/tabm/selected_variant.json": "7c98cc9d47e6f300ec66f5f0d6de33e21ffc29e73c71cc80185ea6befe27e70a"
+  },
+  "method": "logit_stack",
+  "mode": "full",
+  "prediction_files": {
+    "predictions_train_stop_e03_gbdt.parquet": "09200f0593589ba428f08548b0511c72ac55f5d3417a8a559d5350044e829532",
+    "predictions_train_stop_e03_grand.parquet": "fdb0d4bbf74f3199aaf84027509369320030b133615d945544b034811b9d03ad",
+    "predictions_validation_e03_gbdt.parquet": "6cef96988728e5a6220508bc483cc2c0c3c22668224f8a23f36c10804057fff0",
+    "predictions_validation_e03_grand.parquet": "849d6c61e249ec5edbb81e05cf11d83254efba30aa718aac2311cdab14124d79"
+  },
+  "promotion": "NONE: serving pointer unchanged pending Codex acceptance",
+  "selected": "e03_grand__logit_stack",
+  "selection_rule": "lowest TRAIN_STOP Log-Loss per branch (method) and then across branches (TRAIN_STOP ROC-AUC tie-break); VALIDATION never used for selection",
+  "spec_id": "SPEC-E03-GRAND-ENSEMBLE-V1",
+  "timestamp_utc": "2026-11-20T20:33:05.783429+00:00"
+}

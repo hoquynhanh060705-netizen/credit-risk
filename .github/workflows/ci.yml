@@ -1,0 +1,62 @@
+# Wave 3 Slice 3A: fresh-clone-safe CI. The Gold/Silver parquet (../credit-risk-data, data/processed) and model binaries
+# are not in git, so the API tests that need them keep running locally via `scripts/fast_verify.py --scope api`.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-governance-and-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"  # CLAUDE.md stack (local .venv)
+          cache: pip
+      - name: Install
+        run: python -m pip install -e ".[test,ml]" fastapi pydantic httpx psutil pyyaml
+      - name: Fast policy check (G12 / G14 / G15 / G5a)
+        run: python scripts/fast_check.py
+      - name: UI research snapshot is up to date
+        run: python scripts/build_ui_research_snapshot.py --check
+      - name: Fresh-clone-safe unit tests
+        run: >-
+          python -m pytest -q
+          tests/policy/test_ui_research_isolation.py
+          tests/unit/test_ui_research_snapshot.py
+          tests/unit/test_load_test_http.py
+          tests/unit/api/test_policy_guardrails_pure.py
+          tests/unit/test_e10_skew_fix_and_routing.py
+          tests/unit/test_temporal.py
+          tests/unit/test_train_perimeter.py
+
+  frontend-lint-build-ssr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install
+        working-directory: frontend
+        run: npm ci
+      - name: Lint
+        working-directory: frontend
+        run: npm run lint
+      - name: Build
+        working-directory: frontend
+        run: npm run build
+      # The QA scripts import ../../frontend/node_modules, so they run from the repo root.
+      - name: QA SSR — auth / graph / polish
+        run: node scripts/qa/qa_ui_polish_auth_graph_ssr.mjs
+      - name: QA SSR — E08/E10 workflow
+        run: node scripts/qa/qa_ui_e08_e10_workflow_ssr.mjs

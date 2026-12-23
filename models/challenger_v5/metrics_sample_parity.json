@@ -1,0 +1,11 @@
+{
+  "roc_auc": 0.783256,
+  "gini": 0.566513,
+  "brier_score": 0.039249,
+  "ks_statistic": 0.424376,
+  "log_loss": 0.156578,
+  "pr_auc": 0.161891,
+  "best_iteration": 393,
+  "early_stopping_triggered": false,
+  "positive_rate": 0.043709
+}

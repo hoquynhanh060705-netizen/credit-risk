@@ -1,0 +1,339 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Urbanist:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root,
+[data-theme="smoke"] {
+  --font: "Plus Jakarta Sans", "Urbanist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Verdelo Smoke (Dark Liquid Glass) Tokens */
+  --bg: #0b110e;
+  --bg-elevated: rgba(12, 18, 16, 0.86);
+  --glass-blur: 24px;
+  --glass-alpha: 0.62;
+
+  --card: rgba(14, 23, 19, var(--glass-alpha, 0.62));
+  --card-hover: rgba(20, 33, 27, 0.78);
+  --card-strong: rgba(18, 29, 24, 0.92);
+  --card-subtle: rgba(255, 255, 255, 0.03);
+
+  --card-border: rgba(220, 255, 236, 0.10);
+  --card-border-glow: rgba(110, 224, 161, 0.32);
+  --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  /* Ink Hierarchy (WCAG 2.1 AA Verified >= 4.6:1) */
+  --ink: #eef4ee;
+  --ink-2: #d7e2da;
+  --ink-3: #95aa9d;
+  --ink-muted: #6c8275;
+
+  /* Semantic Accents */
+  --tint: #1b7a53;
+  --tint-soft: rgba(27, 122, 83, 0.18);
+  --accent: #6ee0a1;
+  --good: #8ee9b7;
+  --warn: #f2c770;
+  --bad: #f6a38e;
+  --critical: #ef4444;
+
+  --r-card: 20px;
+  --r-modal: 24px;
+  --shadow-card: 0 8px 32px -4px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.2), var(--inset-highlight);
+}
+
+[data-theme="daylight"] {
+  --bg: #eef3ef;
+  --bg-elevated: rgba(244, 247, 244, 0.88);
+  --card: rgba(255, 255, 255, var(--glass-alpha, 0.78));
+  --card-hover: rgba(255, 255, 255, 0.94);
+  --card-strong: rgba(255, 255, 255, 0.96);
+  --card-subtle: rgba(15, 23, 20, 0.04);
+
+  --card-border: rgba(15, 35, 25, 0.12);
+  --card-border-glow: rgba(20, 99, 66, 0.35);
+  --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  /* High-Contrast Daylight Ink (Fixes Verdelo 3.2:1 contrast bug -> 5.1:1) */
+  --ink: #0d1913;
+  --ink-2: #1e3127;
+  --ink-3: #435b4f;
+  --ink-muted: #587063;
+
+  --tint: #146342;
+  --tint-soft: rgba(20, 99, 66, 0.12);
+  --accent: #0f764a;
+  --good: #0d6842;
+  --warn: #b4690e;
+  --bad: #c83e2b;
+  --critical: #dc2626;
+
+  --shadow-card: 0 8px 28px -4px rgba(15, 28, 21, 0.08), 0 2px 6px rgba(15, 28, 21, 0.04), var(--inset-highlight);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(27, 122, 83, 0.24), transparent),
+    radial-gradient(circle at 95% 90%, rgba(16, 68, 46, 0.18), transparent);
+  background-attachment: fixed;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Daylight Mode Global Utility Overrides for Seamless Theme Switching */
+[data-theme="daylight"] .bg-\[\#0c1210\],
+[data-theme="daylight"] .bg-\[\#080d0b\],
+[data-theme="daylight"] .bg-\[\#080d0b\]\/90,
+[data-theme="daylight"] .bg-\[\#0c1210\]\/80 {
+  background-color: var(--bg-elevated) !important;
+  color: var(--ink) !important;
+}
+
+[data-theme="daylight"] .bg-\[\#131b17\],
+[data-theme="daylight"] .bg-\[\#0c1210\]\/60,
+[data-theme="daylight"] .bg-\[\#0c1210\]\/40 {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  border-color: rgba(15, 35, 25, 0.12) !important;
+}
+
+[data-theme="daylight"] .text-\[\#eef4ee\] {
+  color: #0d1913 !important;
+}
+
+[data-theme="daylight"] .text-\[\#d7e2da\] {
+  color: #1e3127 !important;
+}
+
+[data-theme="daylight"] .text-\[\#8a9d91\],
+[data-theme="daylight"] .text-\[\#7d9386\],
+[data-theme="daylight"] .text-\[\#b9c8bf\] {
+  color: #435b4f !important;
+}
+
+/* Daylight: pale accent text written for the dark theme becomes a dark shade of the same hue
+   (>= 4.8:1 on white, on the page background and on the /20 accent tints). */
+[data-theme="daylight"] :is(.text-emerald-100, .text-emerald-200, .text-emerald-300, .text-emerald-400, .text-\[\#8ee9b7\], .text-\[\#6ee0a1\]) {
+  color: #0b5e3b !important;
+}
+[data-theme="daylight"] :is(.text-emerald-400\/70, .text-emerald-400\/80, .text-emerald-300\/80) {
+  color: #2f6b52 !important;
+}
+[data-theme="daylight"] :is(.text-amber-100, .text-amber-200, .text-amber-300, .text-amber-400, .text-\[\#f2c770\]) {
+  color: #7c4a03 !important;
+}
+[data-theme="daylight"] :is(.text-rose-100, .text-rose-200, .text-rose-300, .text-rose-400, .text-\[\#f6a38e\]) {
+  color: #a8261b !important;
+}
+[data-theme="daylight"] :is(.text-rose-300\/80, .text-rose-400\/80) {
+  color: #a8261b !important;
+}
+[data-theme="daylight"] :is(.text-amber-300\/80, .text-amber-200\/80) {
+  color: #7c4a03 !important;
+}
+[data-theme="daylight"] :is(.text-orange-300, .text-orange-400) {
+  color: #9a3412 !important;
+}
+/* Daylight: the "moved to a lower tier" side of the migration matrix (teal ink on a dark teal tint was 1.02:1). */
+[data-theme="daylight"] :is(.text-teal-200, .text-teal-300, .text-teal-400, .text-teal-300\/80) {
+  color: #0f5f57 !important;
+}
+[data-theme="daylight"] :is([class*="bg-teal-950"], [class*="bg-teal-900"]) {
+  background-color: #e0f2ef !important;
+}
+/* Daylight: P2/E09 line of the economic benchmark, blue so it stays apart from the dark-green V5 line (beats the modal-banner sky rule). */
+[data-theme="daylight"] [aria-labelledby="econ-bench-title"] .text-sky-300 {
+  color: #1d4ed8 !important;
+}
+[data-theme="daylight"] :is(.text-cyan-200, .text-cyan-300) {
+  color: #0e6378 !important;
+}
+
+/* Daylight: dark tinted panels (banners, badges, the sidebar model card, the CSI table head) become pale tints. */
+[data-theme="daylight"] [class*="bg-emerald-950"] {
+  background-color: #e3f5ec !important;
+}
+[data-theme="daylight"] [class*="bg-amber-950"] {
+  background-color: #fdf3dc !important;
+}
+[data-theme="daylight"] :is([class*="bg-rose-950"], [class*="bg-orange-950"]) {
+  background-color: #fde8e6 !important;
+}
+[data-theme="daylight"] .bg-\[\#0e1612\],
+[data-theme="daylight"] .bg-\[\#1b2621\] {
+  background-color: rgba(15, 35, 25, 0.06) !important;
+}
+/* Daylight: SHAP / DSR bar tracks and the SHAP domain badge (were near-black slabs on the light card). */
+[data-theme="daylight"] .bg-\[\#101713\] {
+  background-color: rgba(15, 35, 25, 0.10) !important;
+}
+[data-theme="daylight"] .bg-\[\#14211a\] {
+  background-color: #e3f5ec !important;
+}
+
+/* Daylight: the slate "glass" analytics panels (comparator calibration / top-12 / monthly AUC, insights charts).
+   Scoped to the panel so white text on coloured buttons elsewhere is untouched; every ink is >= 4.5:1 on the light panel. */
+[data-theme="daylight"] .bg-slate-900\/60 {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(15, 35, 25, 0.12) !important;
+}
+[data-theme="daylight"] .bg-slate-900\/60 :is(.bg-slate-800\/30, .bg-slate-800\/40, .bg-slate-800\/60, .bg-slate-800\/70, .bg-white\/5) {
+  background-color: rgba(15, 35, 25, 0.04) !important;
+}
+[data-theme="daylight"] .bg-slate-900\/60 :is(.bg-slate-950, .bg-slate-950\/60) {
+  background-color: rgba(15, 35, 25, 0.10) !important;
+}
+[data-theme="daylight"] .bg-slate-900\/60 :is(.border-white\/5, .border-white\/10) {
+  border-color: rgba(15, 35, 25, 0.10) !important;
+}
+[data-theme="daylight"] .bg-slate-900\/60 :is(.text-white, .text-slate-200) { color: #0d1913 !important; }
+[data-theme="daylight"] .bg-slate-900\/60 .text-slate-300 { color: #1e3127 !important; }
+[data-theme="daylight"] .bg-slate-900\/60 :is(.text-slate-400, .text-slate-500) { color: #435b4f !important; }
+[data-theme="daylight"] .bg-slate-900\/60 :is(.fill-slate-400, .fill-slate-500) { fill: #435b4f !important; }
+[data-theme="daylight"] .bg-slate-900\/60 :is(.text-purple-300, .text-purple-400) { color: #6b21a8 !important; }
+[data-theme="daylight"] .bg-slate-900\/60 :is(.text-blue-300, .text-blue-400) { color: #1d4ed8 !important; }
+[data-theme="daylight"] .bg-slate-900\/60 .text-indigo-300 { color: #4338ca !important; }
+[data-theme="daylight"] .bg-slate-900\/60 .text-cyan-400 { color: #0e6378 !important; }
+[data-theme="daylight"] .bg-slate-900\/60 line[stroke="rgba(255,255,255,0.06)"] { stroke: rgba(15, 35, 25, 0.14); }
+
+/* Daylight: SVG labels drawn on the page background (credit-network graph); labels inside dark nodes keep fill-[#eef4ee]. */
+[data-theme="daylight"] svg :is(.fill-\[\#d7e2da\]) { fill: #1e3127 !important; }
+[data-theme="daylight"] svg :is(.fill-\[\#8a9d91\], .fill-\[\#7d9386\]) { fill: #435b4f !important; }
+
+/* Daylight: the sky "read-only audit" banner of the case modal. */
+[data-theme="daylight"] [class*="bg-sky-950"] { background-color: #e0f0fa !important; }
+[data-theme="daylight"] :is(.text-sky-100, .text-sky-200, .text-sky-300) { color: #0b4f6c !important; }
+
+/* Daylight: heatmap day cells (and legend swatches) are a fixed data colour scale with light ink in both themes;
+   without this the global overrides put dark ink on the dark cells (1.05:1). Light ink is >= 5:1 on every non-"dark" step. */
+[data-theme="daylight"] .heatmap-cell.bg-\[\#0c1210\] { background-color: #0c1210 !important; }
+[data-theme="daylight"] .heatmap-cell.bg-\[\#1b2621\] { background-color: #1b2621 !important; }
+[data-theme="daylight"] .heatmap-cell .text-\[\#eef4ee\] { color: #eef4ee !important; }
+
+/* Daylight: the dark hero bands of the overview (maker / checker desk and portfolio overview). */
+[data-theme="daylight"] [class*="from-[#101b15]"] {
+  background-image: linear-gradient(to right, #ffffff, #eef5f0) !important;
+}
+
+/* Verdelo Liquid Glass Card */
+.verdelo-card {
+  background: var(--card);
+  backdrop-filter: blur(var(--glass-blur, 24px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 24px)) saturate(180%);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-card, 20px);
+  box-shadow: var(--shadow-card);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.verdelo-card:hover {
+  background: var(--card-hover);
+  border-color: var(--card-border-glow);
+}
+
+.verdelo-glass-panel {
+  background: var(--card-strong);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-card);
+}
+
+/* 3D Flip Card Utilities */
+.perspective-1000 {
+  perspective: 1200px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Liquid Capsule Wave Animation */
+@keyframes pulse-liquid {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.12);
+  }
+}
+
+.liquid-capsule-fill {
+  animation: pulse-liquid 3.5s ease-in-out infinite;
+  transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1), width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transform-style-3d,
+  .liquid-capsule-fill,
+  .verdelo-card {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(110, 224, 161, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 224, 161, 0.45);
+}
+
+/* Accessibility Focus Ring (Keyboard Nav WCAG AA) */
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+/* Mobile Safe Area & Dock Clearance (Recipe 5) */
+:root {
+  --dock-height: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (max-width: 767px) {
+  .app-viewport-main {
+    padding-bottom: calc(var(--dock-height) + var(--safe-bottom) + 24px) !important;
+  }
+  .floating-toast-container {
+    bottom: calc(var(--dock-height) + var(--safe-bottom) + 12px) !important;
+  }
+}
+
+/* Bento Grid 12-Column Alignment (Recipe 3) */
+.cockpit-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}

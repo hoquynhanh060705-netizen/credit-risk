@@ -1,0 +1,93 @@
+{
+  "status": "SIMULATION_ONLY",
+  "score_source": "ens_e10_gated_lr",
+  "model_id": "CR_E10_SKEW_FIX_ROUTING",
+  "serving_api_bound": false,
+  "spec_id": "SPEC-E10-SKEW-FIX-AND-ROUTING-V1",
+  "router": "grey_zone_pd",
+  "tau_reject": 0.09216106350959166,
+  "tau_reject_rule": "top-10% PD quantile of the score on TRAIN_STOP",
+  "half_width_rule": "label-free |PD - tau_reject| quantile on mature VALIDATION at the stated manual capacity",
+  "zones_by_capacity": {
+    "capacity_10pct": {
+      "AUTO_APPROVE": {
+        "pd_lt": 0.06568835176135782
+      },
+      "MAKER_CHECKER_REVIEW": {
+        "pd_ge": 0.06568835176135782,
+        "pd_le": 0.11863377525782551
+      },
+      "AUTO_REJECT": {
+        "pd_gt": 0.11863377525782551
+      }
+    },
+    "capacity_20pct": {
+      "AUTO_APPROVE": {
+        "pd_lt": 0.04566539319172264
+      },
+      "MAKER_CHECKER_REVIEW": {
+        "pd_ge": 0.04566539319172264,
+        "pd_le": 0.1386567338274607
+      },
+      "AUTO_REJECT": {
+        "pd_gt": 0.1386567338274607
+      }
+    }
+  },
+  "simulation": {
+    "mature_validation_rows": 222681,
+    "rows": [
+      {
+        "router": "grey_zone_pd",
+        "capacity": 0.1,
+        "routed": 22268,
+        "routed_pct": 0.09999955092711098,
+        "auto_roc_auc": 0.8365325418962677,
+        "wrong_decision_rate": 0.09285325802218419,
+        "auto_approve_bad_rate": 0.02057520297234072,
+        "auto_approved_pct": 0.8158531711282058,
+        "routed_bad_rate": 0.0998742590264056,
+        "auc_signal_to_wrong": 0.6532472612466425
+      },
+      {
+        "router": "random_routing",
+        "capacity": 0.1,
+        "routed": 22268,
+        "routed_pct": 0.09999955092711098,
+        "auto_roc_auc": 0.8243470341153758,
+        "wrong_decision_rate": 0.12242020228228707,
+        "auto_approve_bad_rate": 0.025341828878603295,
+        "auto_approved_pct": 0.790198086051347,
+        "routed_bad_rate": 0.044651517873181244,
+        "auc_signal_to_wrong": 0.5,
+        "n_seeds": 20
+      },
+      {
+        "router": "grey_zone_pd",
+        "capacity": 0.2,
+        "routed": 44536,
+        "routed_pct": 0.19999910185422196,
+        "auto_roc_auc": 0.8484051877652667,
+        "wrong_decision_rate": 0.07635353223497712,
+        "auto_approve_bad_rate": 0.016005074779808233,
+        "auto_approved_pct": 0.7362460200915211,
+        "routed_bad_rate": 0.08950062870486797,
+        "auc_signal_to_wrong": 0.6532472612466425
+      },
+      {
+        "router": "random_routing",
+        "capacity": 0.2,
+        "routed": 44536,
+        "routed_pct": 0.19999910185422196,
+        "auto_roc_auc": 0.8241395036073274,
+        "wrong_decision_rate": 0.12238569704454239,
+        "auto_approve_bad_rate": 0.025354472267330185,
+        "auto_approved_pct": 0.7024324033033802,
+        "routed_bad_rate": 0.044300116759475476,
+        "auc_signal_to_wrong": 0.5,
+        "n_seeds": 20
+      }
+    ]
+  },
+  "note": "POST-PROBE / EXPLORATORY; credit_risk.api must not read this file before a promotion DEC (G12)."
+}

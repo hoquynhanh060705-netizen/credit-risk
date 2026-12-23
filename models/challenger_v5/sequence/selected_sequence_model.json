@@ -1,0 +1,65 @@
+{
+  "decisions": {
+    "E07 non-inferiority (CI95 lower bound > -0.01)": "NOT SATISFIED",
+    "H1_supervised_sequence_superiority (pair1)": "SUPPORTED",
+    "H2_self_supervised_utility (pair2)": "NOT SUPPORTED",
+    "H3_ensemble_ceiling (pair6)": "SUPPORTED",
+    "H_E07_stability (CI95 lower bound of dS vs v5_clean > 0)": "NOT SUPPORTED",
+    "pair4_e07_vs_e06 (two-sided)": "e06 v\u01b0\u1ee3t tr\u1ed9i",
+    "pair5_e06_vs_permuted": "t\u00edn hi\u1ec7u E06 kh\u00f4ng do ng\u1eabu nhi\u00ean colsample (REJECT H0)",
+    "synergy (pair3)": "NOT SUPPORTED"
+  },
+  "ens_seq_tabm": {
+    "method": "logit_stack",
+    "model_names": [
+      "gbdt",
+      "tabm"
+    ],
+    "params": {
+      "betas": {
+        "gbdt": 0.5309430765186413,
+        "tabm": 0.4695987121442361
+      },
+      "intercept": 0.1299878416442853
+    },
+    "spec_id": "SPEC-E03-GRAND-ENSEMBLE-V1"
+  },
+  "inputs": {
+    "docs/plans/plan_e03_grand_ensemble.md": "1ae688030266735bb7986a32abfe7f5a1ca43c03556ede00d04b7d2e62b4a0b1",
+    "models/challenger_v5/catboost/predictions_train_stop_cb_decay_3m_seed42.parquet": "6c19a10e2d1c1708af45c116890973da7697b4773036dd7ba9903e22d19ed0f3",
+    "models/challenger_v5/catboost/predictions_validation_cb_decay_3m_seed42.parquet": "ca3a1dd6daaa0c5e0b87fbfc319556f84536c08c914165f2fa7d835151486f51",
+    "models/challenger_v5/catboost/selected_catboost.json": "c22594631fd2cfc3af46327ab88ce6227c014d6eba754ab040d61485319a0972",
+    "models/challenger_v5/categorical_vocabulary_v2.json": "03c1387519bcbc9cb7f3ad87412fe5bc4f79ef32bcfdc5480b0f0bed94309fc1",
+    "models/challenger_v5/ensemble/predictions_validation_ensemble_track1_logit_stack.parquet": "54b4d18ab3347389070e48bd15b8f348cb5b16d1405b82115b686b38ac2cffbd",
+    "models/challenger_v5/ensemble/selected_ensemble.json": "2636c739e5e7c1a410a231e79fba45031400dd634d8c6484dd465bbcf5b37039",
+    "models/challenger_v5/predictions_train_stop_clean_3way.parquet": "f63a0e414a6600421f5846185893d34dc1519153f8c40a6ee7e0bc3ca0054578",
+    "models/challenger_v5/predictions_validation_clean_3way.parquet": "7ac51fde80316003e0e172e7b311c2955e8c4f0ac8d10995ce0f5e6eedfe9150",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed42.parquet": "53cc05d24b842820f5f54552aa9fb5e222e5ac42827f250570cceeacc5aa0442",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed43.parquet": "a5596ac83bfff8e14680eeccbbb150800672794c696563c5c3b51729484d7ee0",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed44.parquet": "474481f053c018f80ea90809ff1886715702b61655e1d2da84d80a707e2307b4",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed42.parquet": "b5e4ed8aade01bb3709f68fa265c66d260193bb6115680f54bb83b9e46b91f6f",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed43.parquet": "041c2f0b10a69cd45aeff4a7394577cbbf0afd4c5e96e7a39d1f4360e9257719",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed44.parquet": "a3918b8228810b75ff1eadd713d1da1f138afa3dcb0eebd6c73fda980e5bf487",
+    "models/challenger_v5/tabm/selected_variant.json": "7c98cc9d47e6f300ec66f5f0d6de33e21ffc29e73c71cc80185ea6befe27e70a"
+  },
+  "m_star": "lgbm_e06",
+  "mode": "full",
+  "prediction_files": {
+    "predictions_train_stop_ens_seq_tabm.parquet": "11e62e39037cabc5b658007e3bef38f2cd41a1bdc2e47192d4828a47dcb95bb8",
+    "predictions_train_stop_lgbm_e06.parquet": "fcd9d84e32e0523a15c4144876adf47b5dcbb365fd02b46776bdc8f1db5e13f7",
+    "predictions_train_stop_lgbm_e06_e07.parquet": "87e6466c463cfd109c61ad6613e05fae4b68f13eaf7ca58c91ed4e9a49052d9c",
+    "predictions_train_stop_lgbm_e06_permuted.parquet": "3849820abfe100170c61c4a6eb83857bf2f0a38c13a4e2e16a5e3d43d2255d62",
+    "predictions_train_stop_lgbm_e07.parquet": "d883c8907153dd8860360898e22ce264cd6beb53be6e7ed3893707cf6fc40a6c",
+    "predictions_train_stop_lgbm_static16.parquet": "bf1baa4d70594788014456a6bf60723d0c4d239adc37e6ee6c6a66af92a42d85",
+    "predictions_validation_ens_seq_tabm.parquet": "5146767729650eb0a32327126b4a6d438c766997874ce1cdb7c9cb4a2eaa4b96",
+    "predictions_validation_lgbm_e06.parquet": "27422c4b26b3d090ca3ecee99b989d46c0b75b4e533716ad4b2a29567fee2248",
+    "predictions_validation_lgbm_e06_e07.parquet": "a81152974bdb31e56f65235386bcf29f44356e40080bd0064814e3efe55c903a",
+    "predictions_validation_lgbm_e06_permuted.parquet": "c614f2905c5acf36b650d20f3c0e95777f627e9d2f75bf4b8fb0c268f3bc7829",
+    "predictions_validation_lgbm_e07.parquet": "4f041ac456b8a1d25b7e5cb3046645a9f3a288944d3654fc36720ce1b77e9b88",
+    "predictions_validation_lgbm_static16.parquet": "2ffb53e8bb71dea712a35718d54a008a333836f468d79c80bc2145023476e24c"
+  },
+  "promotion": "NONE: serving pointer unchanged pending Codex acceptance",
+  "selection_rule": "highest TRAIN_STOP ROC-AUC (tie-break Log-Loss) among lgbm_static16/e06/e07/e06_e07; VALIDATION never used for selection",
+  "spec_id": "SPEC-E06-E07-SEQUENCE-V2.1",
+  "timestamp_utc": "2026-11-21T04:20:40.373462+00:00"
+}

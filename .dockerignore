@@ -1,0 +1,5 @@
+﻿# Build sends only the Dockerfile and requirements, never raw/model artifacts.
+**
+!airflow/
+!airflow/Dockerfile
+!airflow/requirements.txt

@@ -1,0 +1,44 @@
+{
+  "ensemble": {
+    "method": "logit_stack",
+    "params": {
+      "beta_dl": 0.6497451081475943,
+      "beta_gbdt": 0.33474641338762107,
+      "intercept": 0.0942008580650899
+    },
+    "spec_id": "SPEC-E05-ENSEMBLE-V1"
+  },
+  "inputs": {
+    "models/challenger_v5/categorical_vocabulary_v2.json": "03c1387519bcbc9cb7f3ad87412fe5bc4f79ef32bcfdc5480b0f0bed94309fc1",
+    "models/challenger_v5/model_clean_3way.txt": "58979fd0db31df6e7f84fbbe6cbd9b8a8993393ca9bc75a029c625a65cdcf8bd",
+    "models/challenger_v5/predictions_train_stop_clean_3way.parquet": "f63a0e414a6600421f5846185893d34dc1519153f8c40a6ee7e0bc3ca0054578",
+    "models/challenger_v5/predictions_validation_clean_3way.parquet": "7ac51fde80316003e0e172e7b311c2955e8c4f0ac8d10995ce0f5e6eedfe9150",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed42.parquet": "53cc05d24b842820f5f54552aa9fb5e222e5ac42827f250570cceeacc5aa0442",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed43.parquet": "a5596ac83bfff8e14680eeccbbb150800672794c696563c5c3b51729484d7ee0",
+    "models/challenger_v5/tabm/predictions_train_stop_tabm_mini_ple_seed44.parquet": "474481f053c018f80ea90809ff1886715702b61655e1d2da84d80a707e2307b4",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed42.parquet": "b5e4ed8aade01bb3709f68fa265c66d260193bb6115680f54bb83b9e46b91f6f",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed43.parquet": "041c2f0b10a69cd45aeff4a7394577cbbf0afd4c5e96e7a39d1f4360e9257719",
+    "models/challenger_v5/tabm/predictions_validation_tabm_mini_ple_seed44.parquet": "a3918b8228810b75ff1eadd713d1da1f138afa3dcb0eebd6c73fda980e5bf487"
+  },
+  "method": "logit_stack",
+  "prediction_files": {
+    "predictions_train_stop_ensemble_track1_logit_stack.parquet": "0350d1abfafd885b499dcda3c29ab190039862475956d14c2ad1273a5042e309",
+    "predictions_train_stop_ensemble_track2_logit_stack.parquet": "871ee348a9a7724e9ab6d1e4ab98acc8454d3485e702af51c8dfe393ecffda48",
+    "predictions_validation_ensemble_track1_logit_stack.parquet": "54b4d18ab3347389070e48bd15b8f348cb5b16d1405b82115b686b38ac2cffbd",
+    "predictions_validation_ensemble_track2_logit_stack.parquet": "8955f942061e12988dd2cc8793c32725a92d4df8108c65d9f8b9da08cc3531eb"
+  },
+  "promotion": "NONE: serving pointer unchanged pending Codex acceptance",
+  "selected": "track1_logit_stack",
+  "selection_rule": "lowest TRAIN_STOP Log-Loss per track (TRAIN_STOP ROC-AUC tie-break); VALIDATION never used for selection",
+  "spec_id": "SPEC-E05-ENSEMBLE-V1",
+  "tabm_seeds": [
+    42,
+    43,
+    44
+  ],
+  "track": "track1 (tabm_3seed_avg)",
+  "track_winners": {
+    "track1": "track1_logit_stack",
+    "track2": "track2_logit_stack"
+  }
+}

@@ -1,0 +1,399 @@
+{
+  "version": 1,
+  "historical_mapping_sha256": "31e4adad5e8dccc3c9f5759ee9327ebeb9f645beed6c4d2791ce5ed43af4ed08",
+  "rollback_policy": "Retain all historical destinations; canonical consumers use new paths. No deletion authorized.",
+  "files": [
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/prefetch_source.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/prefetch_source.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/prefetch_source.json",
+      "size": 261,
+      "sha256": "813f559e5c2c8259eeeb9fb08b019d1844d075944bf1f388c9680bceac2f994e"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/progress.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/progress.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/progress.json",
+      "size": 727,
+      "sha256": "c8607d37b4f73c19dd03744e53102b48fcfca457fffb24a974b7742268cf0c39"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/protocol.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/protocol.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/protocol.json",
+      "size": 3683,
+      "sha256": "4278cf7432183340cd0a8f23fb3119a26603e94cb08675f0a831450ad19030fc"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/result.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/result.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/result.json",
+      "size": 19114,
+      "sha256": "73ea36043f7efc055450732bb3bb9d7b5710f9f6e18623692e418ddc8a539971"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/termination_process.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/termination_process.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/termination_process.json",
+      "size": 1245,
+      "sha256": "58425e83a66e6b11530fc988a6c266ce63e0959cdd472099cb504fb36b98e414"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/verification.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/verification.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/verification.json",
+      "size": 1924,
+      "sha256": "eb564254791e232df401a53f835ef372ecb851f3bd67cb5b49f008ffbb72289d"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/folds.npy",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/folds.npy",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_42/folds.npy",
+      "size": 1070890,
+      "sha256": "6620ed35bca3ea9c29bf08343fbd7b78f77cd589e7914b37e204f4daa48399ee"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_0.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_0.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/seed_42/fold_0.json",
+      "size": 488,
+      "sha256": "09ac7a6eb7004d9b03779bc5fbbf6fbec05384319613178e03235586ebc7925c"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_0.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_0.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_42/fold_0.pt",
+      "size": 76920,
+      "sha256": "eb302d43fba3b2499bf7ab23e3b85feb1d39419ab287b9fe35c86d35ce56cdc7"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_1.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_1.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/seed_42/fold_1.json",
+      "size": 488,
+      "sha256": "af7f95dac89109df5bd570451970009126f6d1dee3483a0bee3c4684828033d5"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_1.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_1.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_42/fold_1.pt",
+      "size": 76920,
+      "sha256": "31eea27328df6044021420995ae1c33ecb6fd094790f61c398efea379001c8ea"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_2.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_2.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/seed_42/fold_2.json",
+      "size": 488,
+      "sha256": "5d7a6ca99c474abd89c6f66209ec6a04195eccb825bce17c5cbcc2fef5c2a9ac"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_2.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_2.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_42/fold_2.pt",
+      "size": 76920,
+      "sha256": "2c38257fbb71a6f43061cce4c71035148a96c4523044ba8716b4b7ebd94493d7"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_3.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_3.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/seed_42/fold_3.json",
+      "size": 488,
+      "sha256": "907f955f2cfa14e91338ae32d79c3e43e68b9427c4d6fd374e30fce0ee860e0c"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_3.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_3.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_42/fold_3.pt",
+      "size": 76920,
+      "sha256": "eeb26183171f0ef909fc53e23173493386254269472425d9de561ef1f4441dc9"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_4.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_4.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/seed_42/fold_4.json",
+      "size": 488,
+      "sha256": "08bae49e4e44a1999077689325baabd53afaad4537bb6b63ea19110268622ace"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_4.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/fold_4.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_42/fold_4.pt",
+      "size": 76920,
+      "sha256": "9d91c17017c807bdffcb279b860269b1724ba2f1d4f2c93ee758a437e81e794e"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/full_train.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/full_train.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_42/full_train.pt",
+      "size": 76920,
+      "sha256": "69c4e190331d767e0f39ea278e283824f963ea72755234c4709901e7a54e78ba"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/head.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/head.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/seed_42/head.json",
+      "size": 185,
+      "sha256": "0f599ab556de750ade5fb615334ece95a84164076ec4661e448597fee1523edb"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/hybrid.txt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/hybrid.txt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_42/hybrid.txt",
+      "size": 994577,
+      "sha256": "b4f79d67150734f70a70b00672041eb144208bef4b7170e3aeadbe16e3476a74"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/oof.npy",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/oof.npy",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_42/oof.npy",
+      "size": 282681296,
+      "sha256": "62659b6d2c6586c334ae45e6a08b5b2710a14ed5ca674ba00d8528752f929795"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/validation_embeddings.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/validation_embeddings.json",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_42/validation_embeddings.json",
+      "size": 189,
+      "sha256": "fb0ce711e55cd16ee39dc0c7fbcd393bf81da1269457455b28f423579c40f74a"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/validation_embeddings.npy",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/validation_embeddings.npy",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_42/validation_embeddings.npy",
+      "size": 59873744,
+      "sha256": "54f7cf20ab4e1b08c21573743999b1b997e09dfa2e1ab30b24aedb3e9989ffe3"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/validation_predictions.npy",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_42/validation_predictions.npy",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_42/validation_predictions.npy",
+      "size": 1814480,
+      "sha256": "c141071a6f82d269ac9d8b977fb432b923d3fa41a24fdaab87adaf96dba9beae"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/folds.npy",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/folds.npy",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_43/folds.npy",
+      "size": 1070890,
+      "sha256": "bb37cf2fe538011e433a774015a93a47d7b708792b3fdc7559809242924bf53f"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_0.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_0.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/seed_43/fold_0.json",
+      "size": 488,
+      "sha256": "7cf415778e02533366008f784805c1447d9265f511915dcffed3120046e94a9f"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_0.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_0.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_43/fold_0.pt",
+      "size": 76920,
+      "sha256": "044fe3c1741cd80bb6ef2745b45ca44f1fdc9342a5679b24570ef0e736d47676"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_1.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_1.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/seed_43/fold_1.json",
+      "size": 488,
+      "sha256": "25e5b22f475f9d462a3b9e827386e1015e951eaa555502f997ed7f219814e06b"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_1.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_1.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_43/fold_1.pt",
+      "size": 76920,
+      "sha256": "ed8417c775929d23689271ee41fe4efe6d2a528d55ad8aeedfd86ca12e1e79f6"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_2.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_2.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/seed_43/fold_2.json",
+      "size": 488,
+      "sha256": "fe4cbfb54208c85b3726c3b51b9e9c988f64e4032c5ab8fc43296007ed15262c"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_2.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_2.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_43/fold_2.pt",
+      "size": 76920,
+      "sha256": "9ab5bb0b40865fb8f1c44960ead31b209a968b16762c614fd81487de4ffb51e6"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_3.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_3.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/seed_43/fold_3.json",
+      "size": 488,
+      "sha256": "3d5f7f84121687b84469f56949ce1e82122f1715bb580a26e813713f12e787a2"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_3.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_3.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_43/fold_3.pt",
+      "size": 76920,
+      "sha256": "201eedb2c0e854694424824ac4b55178eb435d6879038a6fac018e20f62f8a2b"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_4.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_4.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/seed_43/fold_4.json",
+      "size": 488,
+      "sha256": "c4dfad2059321eaf64ee918e8cce3231c24dc14d24d96246d846d553e44184fc"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_4.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/fold_4.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_43/fold_4.pt",
+      "size": 76920,
+      "sha256": "06f53bbcd629c41a8ff991badd90836c6c4eede10ed032394805a110c73916b9"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/full_train.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/full_train.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_43/full_train.pt",
+      "size": 76920,
+      "sha256": "380b035c75c8423b4c3cf03be0b9b85538882ec9d62ec6608b6fa51ce9e64e00"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/head.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/head.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/seed_43/head.json",
+      "size": 185,
+      "sha256": "34ba5ee3df1406a4c902fa389c9b24547ddb3b6dc810a9b66a8bc8b2bd7db31a"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/hybrid.txt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/hybrid.txt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_43/hybrid.txt",
+      "size": 994892,
+      "sha256": "8b506cc0be0298a174dca0149bf3ef977ed8e96579288d674e4c514e74f8f76c"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/oof.npy",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/oof.npy",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_43/oof.npy",
+      "size": 282681296,
+      "sha256": "ad26454ccec640d7d69fe337f7c2c6bb71e1f862de30c57a3223e6bbd1c62945"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/validation_embeddings.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/validation_embeddings.json",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_43/validation_embeddings.json",
+      "size": 189,
+      "sha256": "d38cd62d81a9111d424085b5fd2788e7c2b06cab3d4d3d871cd82ad612477273"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/validation_embeddings.npy",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/validation_embeddings.npy",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_43/validation_embeddings.npy",
+      "size": 59873744,
+      "sha256": "ba9d828c312ca9021f803d355c152dd326012ec219734056f2a0cb6f20f16a52"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/validation_predictions.npy",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_43/validation_predictions.npy",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_43/validation_predictions.npy",
+      "size": 1814480,
+      "sha256": "47ae89597d850150e594c909aa53e27f549c32ec9eb62cf0e53563c324a9ef5e"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/folds.npy",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/folds.npy",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_44/folds.npy",
+      "size": 1070890,
+      "sha256": "0cf463746f53dd6c950b6db58dd9961c633f9b12cc9b1c289d6718d06b7dfa66"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/fold_0.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/fold_0.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_44/fold_0.pt",
+      "size": 76920,
+      "sha256": "bee76a683460996bca0ad319f0b23ecb71bc46253c3706b6e2dadc8e74f49cb3"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/full_train.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/full_train.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_44/full_train.pt",
+      "size": 76920,
+      "sha256": "1db51df733ca44a8cb0680f31d848dd3e3733f531f714b0f683137f64ef21349"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/oof.npy",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/oof.npy",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_44/oof.npy",
+      "size": 282681296,
+      "sha256": "eca43a7cd0021cffe7f7d0a2b3346adc43036724a90cb8e99e71c93420d79bd9"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/terminated_fold_0.pt",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/terminated_fold_0.pt",
+      "canonical_path": "05_artifacts/models/nb18_crossfit/20261006_crossfit_5fold/seed_44/terminated_fold_0.pt",
+      "size": 76920,
+      "sha256": "bee76a683460996bca0ad319f0b23ecb71bc46253c3706b6e2dadc8e74f49cb3"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/termination_state.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/termination_state.json",
+      "canonical_path": "05_artifacts/evaluations/nb18_crossfit/20261006_crossfit_5fold/seed_44/termination_state.json",
+      "size": 1213,
+      "sha256": "a73006b10a0b85751e2b910ccef74886d80cc0dda06dfe8bc97f1eec487a2d60"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/validation_embeddings.json",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/validation_embeddings.json",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_44/validation_embeddings.json",
+      "size": 189,
+      "sha256": "b440548ba9f74b2818736703d5355b27712b9d72424a263f79f0df01f3b8f668"
+    },
+    {
+      "legacy_path": "data/processed/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/validation_embeddings.npy",
+      "retained_rollback_path": "07_runtime/temp/nb18_crossfit_runs/20261006_crossfit_5fold/seed_44/validation_embeddings.npy",
+      "canonical_path": "05_artifacts/predictions/nb18_crossfit/20261006_crossfit_5fold/seed_44/validation_embeddings.npy",
+      "size": 59873744,
+      "sha256": "878ee99eb3d796bc845bfe1bc36b398e2c522ff97d80addf37253a47dc5906c6"
+    },
+    {
+      "legacy_path": "data/processed/runs/20261005T181759_f04a818836/test.parquet",
+      "retained_rollback_path": "06_metadata/manifests/v2_runs/20261005T181759_f04a818836/test.parquet",
+      "canonical_path": "03_gold/champion_v2_marts/20261005T181759_f04a818836/test.parquet",
+      "size": 19345527,
+      "sha256": "f6aa98187336fcc49575a28f774647bca412ce437fb58b7ddeb7964fc29b4243"
+    },
+    {
+      "legacy_path": "data/processed/runs/20261005T181759_f04a818836/train.parquet",
+      "retained_rollback_path": "06_metadata/manifests/v2_runs/20261005T181759_f04a818836/train.parquet",
+      "canonical_path": "03_gold/champion_v2_marts/20261005T181759_f04a818836/train.parquet",
+      "size": 79630298,
+      "sha256": "6aab18a18a1a1a4c9101d7b8d36406c70ad35a77a6b6dd7a6ab016ce221eb255"
+    },
+    {
+      "legacy_path": "data/processed/runs/20261005T181759_f04a818836/validation.parquet",
+      "retained_rollback_path": "06_metadata/manifests/v2_runs/20261005T181759_f04a818836/validation.parquet",
+      "canonical_path": "03_gold/champion_v2_marts/20261005T181759_f04a818836/validation.parquet",
+      "size": 18926852,
+      "sha256": "aeadf78502f01060ca6a9a31b44edbfe0c63ee53329f713a0bddedce3ccd07fe"
+    },
+    {
+      "legacy_path": "data/processed/runs/20261005T182032_dbf4896212/test.parquet",
+      "retained_rollback_path": "06_metadata/manifests/v2_runs/20261005T182032_dbf4896212/test.parquet",
+      "canonical_path": "03_gold/champion_v2_marts/20261005T182032_dbf4896212/test.parquet",
+      "size": 19345527,
+      "sha256": "f6aa98187336fcc49575a28f774647bca412ce437fb58b7ddeb7964fc29b4243"
+    },
+    {
+      "legacy_path": "data/processed/runs/20261005T182032_dbf4896212/train.parquet",
+      "retained_rollback_path": "06_metadata/manifests/v2_runs/20261005T182032_dbf4896212/train.parquet",
+      "canonical_path": "03_gold/champion_v2_marts/20261005T182032_dbf4896212/train.parquet",
+      "size": 79630298,
+      "sha256": "6aab18a18a1a1a4c9101d7b8d36406c70ad35a77a6b6dd7a6ab016ce221eb255"
+    },
+    {
+      "legacy_path": "data/processed/runs/20261005T182032_dbf4896212/validation.parquet",
+      "retained_rollback_path": "06_metadata/manifests/v2_runs/20261005T182032_dbf4896212/validation.parquet",
+      "canonical_path": "03_gold/champion_v2_marts/20261005T182032_dbf4896212/validation.parquet",
+      "size": 18926852,
+      "sha256": "aeadf78502f01060ca6a9a31b44edbfe0c63ee53329f713a0bddedce3ccd07fe"
+    }
+  ]
+}

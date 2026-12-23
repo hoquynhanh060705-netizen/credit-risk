@@ -1,0 +1,41 @@
+{
+  "spec_id": "SPEC-LOCKBOX-EVAL-V1.1",
+  "decision": "DEC-FINAL-TEST-001",
+  "fit_split": "VALIDATION",
+  "fit_rows": 226794,
+  "applied_to": "the 6 calibrated / ensemble PD streams",
+  "label": "frozen before Phase 5A; 0 fit on the quarantined split",
+  "shifts": {
+    "v5_clean_platt": {
+      "b": 0.15243277756330695,
+      "method": "shift",
+      "A": 1.0
+    },
+    "v5_sr11_7_clean_platt": {
+      "b": 0.14103722040846847,
+      "method": "shift",
+      "A": 1.0
+    },
+    "p2_e09_ens_p2_tabm": {
+      "b": 0.11275884815506593,
+      "method": "shift",
+      "A": 1.0
+    },
+    "e08_ens_p2_gnn_tabm": {
+      "b": 0.11287793190701573,
+      "method": "shift",
+      "A": 1.0
+    },
+    "e10_ens_e10_static": {
+      "b": 0.10822904551881964,
+      "method": "shift",
+      "A": 1.0
+    },
+    "e10_ens_e10_gated_lr": {
+      "b": 0.101473564259699,
+      "method": "shift",
+      "A": 1.0
+    }
+  },
+  "timestamp_utc": "2026-12-02T11:56:27.388412+00:00"
+}

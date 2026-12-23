@@ -1,0 +1,42 @@
+{
+  "spec_id": "SPEC-E01-CATBOOST-V1",
+  "mode": "full",
+  "selected_variant": "cb_decay_3m",
+  "representative_seed": 42,
+  "selection_rule": "highest TRAIN_STOP ROC-AUC (tie-break lowest TRAIN_STOP Log-Loss); cb_uniform represented by seed 42; VALIDATION never used for selection",
+  "model_file": "catboost_cb_decay_3m_seed42.cbm",
+  "prediction_files": {
+    "train_stop": "predictions_train_stop_cb_decay_3m_seed42.parquet",
+    "validation": "predictions_validation_cb_decay_3m_seed42.parquet"
+  },
+  "e03_input_name": "cb_decay_3m_seed42",
+  "e03_input_prediction_files": {
+    "train_stop": "predictions_train_stop_cb_decay_3m_seed42.parquet",
+    "validation": "predictions_validation_cb_decay_3m_seed42.parquet"
+  },
+  "hyperparameters": {
+    "iterations": 2500,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "loss_function": "Logloss",
+    "eval_metric": "AUC",
+    "l2_leaf_reg": 3.0,
+    "boosting_type": "Plain",
+    "bootstrap_type": "Bayesian",
+    "bagging_temperature": 1.0,
+    "random_strength": 1.0,
+    "border_count": 64,
+    "max_ctr_complexity": 1,
+    "one_hot_max_size": 2,
+    "nan_mode": "Min",
+    "counter_calc_method": "SkipTest",
+    "use_best_model": true,
+    "od_type": "Iter",
+    "od_wait": 100,
+    "thread_count": 16,
+    "allow_writing_files": false
+  },
+  "e03_spec_sha256": "1ae688030266735bb7986a32abfe7f5a1ca43c03556ede00d04b7d2e62b4a0b1",
+  "promotion": "NONE: serving pointer unchanged pending Codex acceptance",
+  "timestamp_utc": "2026-11-20T19:48:45.987899+00:00"
+}
