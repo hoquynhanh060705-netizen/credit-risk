@@ -13,12 +13,17 @@ from credit_risk.features.dq_gate import run_source_dq_gate
 from credit_risk.features.sources import (
     assert_no_test_perimeter,
     build_canonical_source_view,
+    build_feature_source_view,
+    detect_nonfinite_values,
     detect_try_cast_errors,
+    inspect_raw_source_view,
     load_authorized_split_map,
     validate_allowed_splits,
     verify_bronze_source_shards,
+    verify_split_map,
 )
 from credit_risk.silver.contracts import get_table_contract
+import importlib.util
 
 
 def _write_pq(path: Path, sql: str) -> Path:
@@ -180,3 +185,122 @@ def test_verify_bronze_source_shards_fails_closed_on_bad_lock(tmp_path: Path) ->
     lock_file.write_text(json.dumps({"bronze": {"manifest_path": "missing.json", "manifest_sha256": "abc"}}), encoding="utf-8")
     with pytest.raises(FileNotFoundError):
         verify_bronze_source_shards("base", data_lock_path=lock_file, repo_root=tmp_path)
+
+
+def test_hardening_split_map_verification_negative_cases(tmp_path: Path) -> None:
+    con = duckdb.connect()
+    try:
+        # 1. Missing required sha256 when require_sha256=True
+        sm_ok = _write_pq(
+            tmp_path / "sm_ok.parquet",
+            "SELECT * FROM (VALUES (1, 'TRAIN_FIT'), (2, 'TRAIN_STOP'), (3, 'VALIDATION')) t(case_id, internal_subsplit)",
+        )
+        with pytest.raises(ValueError, match="expected_sha256 was not provided"):
+            verify_split_map(con, sm_ok, require_sha256=True)
+
+        # 2. Wrong sha256
+        with pytest.raises(ValueError, match="SHA-256 mismatch"):
+            verify_split_map(con, sm_ok, expected_sha256="0" * 64, require_sha256=True)
+
+        # 3. Duplicate case_id
+        sm_dup = _write_pq(
+            tmp_path / "sm_dup.parquet",
+            "SELECT * FROM (VALUES (1, 'TRAIN_FIT'), (1, 'TRAIN_STOP')) t(case_id, internal_subsplit)",
+        )
+        with pytest.raises(ValueError, match="duplicate case_id"):
+            verify_split_map(con, sm_dup)
+
+        # 4. NULL case_id
+        sm_null = _write_pq(
+            tmp_path / "sm_null.parquet",
+            "SELECT * FROM (VALUES (1, 'TRAIN_FIT'), (NULL::BIGINT, 'VALIDATION')) t(case_id, internal_subsplit)",
+        )
+        with pytest.raises(ValueError, match="NULL case_id"):
+            verify_split_map(con, sm_null)
+
+        # 5. Cohort count mismatch
+        with pytest.raises(ValueError, match="cohort count mismatch"):
+            verify_split_map(
+                con,
+                sm_ok,
+                expected_cohort_counts={"TRAIN_FIT": 99, "TRAIN_STOP": 1, "VALIDATION": 1},
+            )
+
+        # 6. Unknown internal_subsplit
+        sm_bad_tok = _write_pq(
+            tmp_path / "sm_bad_tok.parquet",
+            "SELECT * FROM (VALUES (1, 'TRAIN_FIT'), (2, 'UNKNOWN_SPLIT')) t(case_id, internal_subsplit)",
+        )
+        with pytest.raises(ValueError, match="unknown internal_subsplit"):
+            load_authorized_split_map(con, sm_bad_tok)
+    finally:
+        con.close()
+
+
+def test_hardening_consumer_vs_inspection_separation_and_raw_nonfinite(tmp_path: Path) -> None:
+    shard = _make_deposit_shard(
+        tmp_path / "dep_nf2.parquet",
+        "VALUES (1, 'nan'::DOUBLE, '2019-01-01', 0, '2018-01-01'), "
+        "(2, '-inf'::DOUBLE, '2019-01-01', 0, '2018-01-01'), "
+        "(3, 250.0, '2019-01-01', 0, '2018-01-01')",
+    )
+    con = duckdb.connect()
+    try:
+        with pytest.raises(ValueError, match="verified split_map_path"):
+            build_feature_source_view(con, "deposit_1", split_map_path=None)  # type: ignore[arg-type]
+
+        contract = get_table_contract("deposit_1")
+        assert detect_nonfinite_values(con, [shard], contract.schema) == {"amount_416A": 2}
+
+        v_insp, errs, raw_nf = inspect_raw_source_view(
+            con, "deposit_1", shard_paths=[shard], safe_null=True, strict_cast=True, exclude_quarantined=False
+        )
+        assert raw_nf == {"amount_416A": 2}
+        rep = run_source_dq_gate(
+            con,
+            "deposit_1",
+            v_insp,
+            try_cast_errors=errs,
+            raw_nonfinite_counts_before_safe_null=raw_nf,
+        )
+        assert rep.nonfinite_counts == {}
+        assert rep.raw_nonfinite_counts_before_safe_null == {"amount_416A": 2}
+        assert rep.passed
+
+        # MINOR-01: When split_map_path is given, raw_nonfinite_counts_before_safe_null excludes TEST rows
+        q_label = "QUARANTINED_" + "INTERNAL_TEST"
+        sm = _write_pq(
+            tmp_path / "sm_nf.parquet",
+            f"SELECT * FROM (VALUES (1, '{q_label}'), (2, 'TRAIN_FIT'), (3, 'VALIDATION')) t(case_id, internal_subsplit)",
+        )
+        _, _, raw_nf_auth = inspect_raw_source_view(
+            con, "deposit_1", view_name="v_insp_auth", shard_paths=[shard], split_map_path=sm, safe_null=True
+        )
+        assert raw_nf_auth == {"amount_416A": 1}
+    finally:
+        con.close()
+
+
+def test_hardening_parity_script_fails_closed_on_missing_manifest_or_fail() -> None:
+    script_path = Path(__file__).resolve().parents[3] / "scripts" / "p1_1_source_parity.py"
+    spec = importlib.util.spec_from_file_location("p1_1_parity_mod", script_path)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    with pytest.raises(RuntimeError, match="Missing Silver batch manifest"):
+        mod.extract_expected_quarantined({"base": {"quarantined": 0}}, "deposit_1")
+    with pytest.raises(RuntimeError, match="missing 'quarantined' field"):
+        mod.extract_expected_quarantined({"deposit_1": {"accepted": 10}}, "deposit_1")
+    assert mod.extract_expected_quarantined({"deposit_1": {"quarantined": 3}}, "deposit_1") == 3
+
+    bad_tables = {
+        "base": {
+            "dq": {"passed": False},
+            "parity": {"parity_passed": False},
+            "quarantine_manifest_match": False,
+        }
+    }
+    bad_repro = {"static_0": {"dq_identical": False, "parity_identical": False}}
+    failures = mod.evaluate_p1_1_acceptance(bad_tables, bad_repro)
+    assert len(failures) == 5

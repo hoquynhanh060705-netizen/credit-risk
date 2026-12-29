@@ -38,6 +38,7 @@ _T0_COMPARISON = re.compile(
 
 # Reviewed 2026-11-21 (count of lines per file in src/credit_risk/gold/). Adding a site requires a reviewed update here.
 G5A_REVIEWED_INVENTORY = {
+    "src/credit_risk/features/builders.py": 3,
     "src/credit_risk/gold/contracts.py": 2,
     "src/credit_risk/gold/feature_wave1.py": 1,
     "src/credit_risk/gold/feature_wave3.py": 2,
@@ -138,7 +139,12 @@ def _forbidden(source_pkg: str, target: str) -> bool:
         return (target == "scripts" or target.startswith("scripts.")
                 or target == "credit_risk.experiments" or target.startswith("credit_risk.experiments.")
                 or (len(parts) >= 3 and parts[:2] == ["credit_risk", "models"] and parts[2].startswith("train")))
-    if source_pkg in ("gold", "silver", "ingestion", "features"):
+    if source_pkg == "features":
+        return any(
+            target == prefix or target.startswith(prefix + ".")
+            for prefix in ("credit_risk.api", "credit_risk.models", "credit_risk.experiments")
+        )
+    if source_pkg in ("gold", "silver", "ingestion"):
         return target == "credit_risk.api" or target.startswith("credit_risk.api.")
     return False
 
@@ -183,6 +189,7 @@ def test_module_import_boundaries():
     ("credit_risk.silver.x", "import credit_risk.api.config", ["credit_risk.api.config"]),
     ("credit_risk.ingestion.x", "from ..api.config import C", ["credit_risk.api.config", "credit_risk.api.config.C"]),
     ("credit_risk.features.sources", "from credit_risk.api import service", ["credit_risk.api", "credit_risk.api.service"]),
+    ("credit_risk.features.registry", "from credit_risk.models import hetero_gnn_e08", ["credit_risk.models", "credit_risk.models.hetero_gnn_e08"]),
 ])
 def test_n_p1_07_forbidden_imports_detected(module, src, expected):
     assert [t for _, t in find_forbidden_imports(src, module)] == expected

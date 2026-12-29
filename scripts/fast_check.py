@@ -56,7 +56,12 @@ def _is_forbidden_import(source_pkg: str, target: str) -> bool:
             or target.startswith("credit_risk.experiments.")
             or (len(parts) >= 3 and parts[:2] == ["credit_risk", "models"] and parts[2].startswith("train"))
         )
-    if source_pkg in ("gold", "silver", "ingestion", "features"):
+    if source_pkg == "features":
+        return any(
+            target == prefix or target.startswith(prefix + ".")
+            for prefix in ("credit_risk.api", "credit_risk.models", "credit_risk.experiments")
+        )
+    if source_pkg in ("gold", "silver", "ingestion"):
         return target == "credit_risk.api" or target.startswith("credit_risk.api.")
     return False
 
@@ -210,6 +215,7 @@ _T0_COMPARISON = re.compile(
 )
 
 G5A_REVIEWED_INVENTORY = {
+    "src/credit_risk/features/builders.py": 3,
     "src/credit_risk/gold/contracts.py": 2,
     "src/credit_risk/gold/feature_wave1.py": 1,
     "src/credit_risk/gold/feature_wave3.py": 2,

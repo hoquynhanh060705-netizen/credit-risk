@@ -28,8 +28,8 @@ Chi tiết và số liệu: [CHANGELOG](CHANGELOG.md), [DECISIONS](DECISIONS.md)
 - **Gold `pit1` (`DEC-EXP-019`) CLOSED_WITH_DOCUMENTED_LIMITATIONS; PIT1 Completion (`DEC-EXP-022`) COMPLETED** — PIT certification NONE; [handoff](docs/handoffs/GOLD_PIT1_COMPLETION.md).
 - **PIT1 Completion Suite (`DEC-EXP-023`)** — COMPLETED_WITH_DOCUMENTED_LIMITATIONS, `POST-LOCKBOX EXPLORATORY`: [report](reports/experiments/pit1_completion_suite/report.md).
 - **D126 Stability / Threshold (`DEC-EXP-020/021`)** — CLOSED_WITH_DOCUMENTED_LIMITATIONS: [stability](reports/experiments/d126_decision_stability/report.md), [threshold](reports/experiments/d126_threshold_analysis/report.md).
-- **Phase 2 B1–B3 + P0 (`DEC-ARCH-001`)** — Review Round 2 LGTM (3 MAJOR resolved); P0 ready for Human closeout. MLflow pytest isolated; [benchmark](reports/benchmarks/phase2/README.md). 2 test cũ `test_g1_5_challenger_v5.py` FAIL (đòi 134 biến).
-- **Phase 2 P1.1 — PENDING_REVIEW (`DEC-ARCH-002`, 29/12):** `src/credit_risk/features/` (`Canonical Source Views` + `Source DQ Gate`), sync `G5a`/`G12`, 8/8 bảng còn lại PASS `dq_pass` & `parity_pass` ([p1_1_source_parity](reports/benchmarks/phase2/p1_1_source_parity.md)). P1.2–P1.4 chưa mở; Silver giữ Read-Only.
+- **Phase 2 B1–B3 + P0 (`DEC-ARCH-001`)** — Review Round 2 LGTM (3 MAJOR resolved); MLflow pytest isolated; [benchmark](reports/benchmarks/phase2/README.md). 2 test cũ `test_g1_5_challenger_v5.py` FAIL (đòi 134 biến).
+- **Phase 2 P1.1 & P1.2 — ACCEPTED (`DEC-ARCH-002`, 29/12); P1.3 — PENDING_REVIEW Round 2 (chốt B2 + D-P1-02 Addendum):** `FREL_20261229_p1_3` + Cached `pit1_comp_124`/`comp_106` đạt `acceptance_passed=True` (đã vá `MAJ-P13-01` dung sai hẹp `STDDEV_POP` 11 ô & `MAJ-P13-02` live `DATA_LOCK.json` hash); 4/4 repro `identical=True`; Peak USS ≤ `1.993 GB`. `e08_8` dời P1.4; `Silver` Read-Only.
 
 ## Blocker và ưu tiên
 

@@ -2,6 +2,27 @@
 
 Record completed changes only: date, task, agent, files, change, checks and handoff. Pending portions stay explicitly pending; no-op tasks need only a handoff. Domain-specific remediation logs remain intact and authoritative in their own scope.
 
+## 2026-12-29 - PHASE2 P1.3 ROUND 1 FIXES (MAJ-P13-01, MAJ-P13-02, PENDING_REVIEW R2)
+
+- Agent: Lead Implementer (`antigravity`). Reviewer: `claude-code` (Round 1 `CHANGES REQUIRED`, 0 BLOCKER, 2 MAJOR).
+- Files: `src/credit_risk/features/{manifest.py,views.py,cache.py}`, `scripts/p1_3_materialize_and_verify.py`, `tests/unit/features/test_p1_3_pipeline_and_cache.py`, `reports/benchmarks/phase2/p1_3_parity_and_resources.{json,md}`, `DECISIONS.md`, `PROJECT_STATE.md`.
+- Change: (MAJ-P13-01) Under Human-approved narrow `D-P1-02` addendum, encoded `|Δ| <= max(1 ULP float32, eps_double * |mean_mean|)` for `p2_28` `*_parent_mean_std` (`STDDEV_POP`) only and added `--verify-only` gate on existing parquets. (MAJ-P13-02) Enforced live `DATA_LOCK.json` SHA-256 + PIT policy + formula hash verification in `verify_cached_matrix`, `build_cached_split_matrices`, and `create_profile_feature_view`, plus `expected_p2_formula_hash` in `verify_cohort_manifest`; fixed `threads=1` docstring.
+- Checks: `fast_check.py` PASS; `pytest tests/unit/features/ tests/policy/test_repo_policies.py` PASS (85 passed); `p1_3_materialize_and_verify.py --verify-only` PASS (`acceptance_passed=True`, `failures=[]`); `fast_verify --scope gold` (79) & `--scope training` (81) PASS; `05_artifacts/mlflow` (306) & `02_silver` untouched.
+
+## 2026-12-29 - PHASE2 P1.3 COHORT MATERIALIZATION, VIEWS, CACHE & PARITY (DEC-ARCH-002, PENDING_REVIEW)
+
+- Agent: Lead Implementer (`antigravity`). Reviewer: `claude-code` (pending independent review).
+- Files: `src/credit_risk/features/{__init__.py,sources.py,builders.py,depth2_e08.py,views.py,cache.py,manifest.py}`, `scripts/{p1_3_materialize_and_verify.py,fast_check.py}`, `tests/policy/test_repo_policies.py`, `tests/unit/features/test_p1_3_pipeline_and_cache.py`, `reports/benchmarks/phase2/p1_3_parity_and_resources.{json,md}`, `DECISIONS.md`, `PROJECT_STATE.md`.
+- Change: Implemented P1.3A–P1.3D under Option B2 (`e08_8` deferred to P1.4): split-independent Cohort Feature Tables `FREL_20261229_p1_3` (`d01..d09`, `p2_depth2`, `1,297,556` non-TEST rows, zero `target`, `string` categoricals, excluding `tax_registry_c_1`/`CONFIRMED4`), Virtual Feature Views (`views.py`), Cached Split Matrices (`pit1_comp_124`, `comp_106`, `TRAIN_FIT`-only vocab, dynamic index dtype, 5-hash cache invalidation), and deterministic `threads=1` DuckDB runs.
+- Checks: `fast_check.py` PASS; `pytest tests/unit/features/ tests/policy/test_repo_policies.py` PASS (84 passed); `fast_verify --scope gold` & `--scope training` PASS; real-cohort parity `0/0/0` across all 3 splits for `pit1_comp_124` (view+cache), `comp_106` (view+cache, `12.51s -> 0.40s`), `clean_38` (view); `p2_28` `0/0/0` on `validation` and 11 `STDDEV_POP` cells (`<= 2.70e-11`, 0 NULL/exact diffs) on `train_fit`/`train_stop` due to `threads=1` determinism vs legacy `threads=2`; 4/4 repro `identical=True`; Peak USS `<= 1.988 GB`; `05_artifacts/mlflow` (306) & `02_silver` untouched; `e08_8` & P1.4 not started.
+
+## 2026-12-29 - PHASE2 P1.1 HARDENING & P1.2 PIT POLICY / FEATURE REGISTRY (DEC-ARCH-002, ACCEPTED)
+
+- Agent: Lead Implementer (`antigravity`). Reviewer: `claude-code` (Round 1 `CHANGES REQUIRED`: `BLK-P12-01`, `MAJ-P12-01`, `MINOR-01/02`; Round 2 `APPROVED WITH NOTES`: all 4 RESOLVED, 1 new `MAJ-P12-02` patched under Human approval).
+- Files: `src/credit_risk/features/{__init__.py,sources.py,dq_gate.py,pit_policy.py,registry.py}`, `scripts/{p1_1_source_parity.py,fast_check.py}`, `tests/policy/test_repo_policies.py`, `tests/unit/features/{test_p1_1_sources_and_dq.py,test_p1_2_pit_and_registry.py}`, `DECISIONS.md`, `PROJECT_STATE.md`.
+- Change: (P1.1 Hardening) Added `verify_split_map`, perimeter-scoped `detect_nonfinite_values` before `SAFE_NULL`, strict consumer vs inspection separation (`build_feature_source_view` vs `inspect_raw_source_view`), and fail-closed `extract_expected_quarantined` / `evaluate_p1_1_acceptance` in `p1_1_source_parity.py`. (P1.2) Implemented 4-tier `SOURCE_PIT_POLICIES` across all 17 tables (`pit_policy.py`) with per-slot `act_ok`/`cls_ok`/`cls_present` flags for dual-slot Bureau A (`BLK-P12-01`, `MAJ-P12-01`, `MAJ-P12-02`), and 6-profile `FEATURE_PROFILES` registry (`registry.py`: `pit1_126`, `pit1_comp_124`, `comp_106`, `clean_38`, `p2_28`, `e08_8`) with SHA-256 locking, lineage/cycle/hard-block checks, monotonic caution inheritance, and non-upgrade guards; strengthened `G12` for `features`.
+- Checks: verified after final edits via `fast_check.py`, `pytest tests/unit/features/ tests/policy/test_repo_policies.py`, `fast_verify.py --scope gold`, `fast_verify.py --scope training`. No TEST access, no retraining, no Silver deletion, P1.3–P1.4 not started.
+
 ## 2026-12-29 - PHASE2 P1.1 CANONICAL SOURCE VIEWS & SOURCE DQ GATE (DEC-ARCH-002, PENDING_REVIEW)
 
 - Agent: Lead Implementer (`antigravity`). Reviewer: `claude-code` (pending independent review).

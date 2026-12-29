@@ -86,9 +86,43 @@ def _silver_manifest_quarantined() -> dict[str, dict[str, int]]:
     return counts
 
 
+def extract_expected_quarantined(silver_counts: dict[str, dict[str, int]], table: str) -> int:
+    """Fail closed if a table is missing from Silver batch manifests or lacks a 'quarantined' entry."""
+    if table not in silver_counts:
+        raise RuntimeError(f"Missing Silver batch manifest entry for '{table}' (cannot assume quarantined=0).")
+    entry = silver_counts[table]
+    if "quarantined" not in entry:
+        raise RuntimeError(f"Silver batch manifest for '{table}' missing 'quarantined' field (cannot assume 0).")
+    return int(entry["quarantined"])
+
+
+def evaluate_p1_1_acceptance(tables_out: dict[str, dict], repro: dict[str, dict]) -> list[str]:
+    """Verify all DQ, parity, quarantine-manifest, and reproducibility gates fail closed."""
+    failures: list[str] = []
+    for tbl, res in tables_out.items():
+        if not res.get("dq", {}).get("passed", False):
+            failures.append(f"{tbl}: dq.passed is False")
+        if not res.get("parity", {}).get("parity_passed", False):
+            failures.append(f"{tbl}: parity.parity_passed is False")
+        if not res.get("quarantine_manifest_match", False):
+            failures.append(f"{tbl}: quarantine_manifest_match is False")
+    for tbl, chk in repro.items():
+        if not chk.get("dq_identical", False):
+            failures.append(f"repro:{tbl}: dq_identical is False")
+        if not chk.get("parity_identical", False):
+            failures.append(f"repro:{tbl}: parity_identical is False")
+    return failures
+
+
 def _verify_table_child(table: str, one_to_one: bool, out_dir: Path) -> None:
     from credit_risk.features.dq_gate import run_source_dq_gate
-    from credit_risk.features.sources import ALLOWED_FEATURE_SPLITS, build_canonical_source_view
+    from credit_risk.features.sources import (
+        ALLOWED_FEATURE_SPLITS,
+        PINNED_AUTHORIZED_COHORT_COUNTS,
+        PINNED_SPLIT_MAP_SHA256,
+        build_feature_source_view,
+        inspect_raw_source_view,
+    )
     from credit_risk.silver.contracts import get_table_contract
     from credit_risk.silver.reader import read_silver_table
 
@@ -101,28 +135,82 @@ def _verify_table_child(table: str, one_to_one: bool, out_dir: Path) -> None:
     t0 = time.perf_counter()
     try:
         splits = sorted(ALLOWED_FEATURE_SPLITS)
-        # MAJ-P11-01: Build DQ view with exclude_quarantined=False so NULL mandatory keys are measured, not pre-filtered.
-        v_base, _ = build_canonical_source_view(
-            con, "base", view_name="v_base_auth", split_map_path=SPLIT_MAP, allowed_splits=splits,
-            exclude_quarantined=False, repo_root=ROOT,
+        # Inspection path: verified split_map + exclude_quarantined=False to measure NULL mandatory keys & pre-SAFE_NULL non-finite counts
+        v_base, _, _ = inspect_raw_source_view(
+            con,
+            "base",
+            view_name="v_base_auth",
+            split_map_path=SPLIT_MAP,
+            expected_split_map_sha256=PINNED_SPLIT_MAP_SHA256,
+            expected_cohort_counts=PINNED_AUTHORIZED_COHORT_COUNTS,
+            allowed_splits=splits,
+            safe_null=True,
+            strict_cast=True,
+            exclude_quarantined=False,
+            repo_root=ROOT,
         )
         if table == "base":
-            v_dq, v_bronze, cast_errs = v_base, v_base, {}
-            dq = run_source_dq_gate(con, "base", v_dq, try_cast_errors=cast_errs)
-        else:
-            v_dq, cast_errs = build_canonical_source_view(
-                con, table, view_name=f"v_dq_{table}", split_map_path=SPLIT_MAP, allowed_splits=splits,
-                exclude_quarantined=False, repo_root=ROOT,
+            v_dq, cast_errs, raw_nf = inspect_raw_source_view(
+                con,
+                "base",
+                view_name="v_dq_base",
+                split_map_path=SPLIT_MAP,
+                expected_split_map_sha256=PINNED_SPLIT_MAP_SHA256,
+                expected_cohort_counts=PINNED_AUTHORIZED_COHORT_COUNTS,
+                allowed_splits=splits,
+                safe_null=True,
+                strict_cast=True,
+                exclude_quarantined=False,
+                repo_root=ROOT,
             )
             dq = run_source_dq_gate(
-                con, table, v_dq, try_cast_errors=cast_errs, base_relation_name=v_base, require_1_to_1_with_base=one_to_one
+                con, "base", v_dq, try_cast_errors=cast_errs, raw_nonfinite_counts_before_safe_null=raw_nf
             )
-            v_bronze, _ = build_canonical_source_view(
-                con, table, view_name=f"v_bronze_{table}", split_map_path=SPLIT_MAP, allowed_splits=splits,
-                exclude_quarantined=True, repo_root=ROOT,
+            v_bronze, _ = build_feature_source_view(
+                con,
+                "base",
+                view_name="v_bronze_base",
+                split_map_path=SPLIT_MAP,
+                expected_split_map_sha256=PINNED_SPLIT_MAP_SHA256,
+                expected_cohort_counts=PINNED_AUTHORIZED_COHORT_COUNTS,
+                allowed_splits=splits,
+                repo_root=ROOT,
+            )
+        else:
+            v_dq, cast_errs, raw_nf = inspect_raw_source_view(
+                con,
+                table,
+                view_name=f"v_dq_{table}",
+                split_map_path=SPLIT_MAP,
+                expected_split_map_sha256=PINNED_SPLIT_MAP_SHA256,
+                expected_cohort_counts=PINNED_AUTHORIZED_COHORT_COUNTS,
+                allowed_splits=splits,
+                safe_null=True,
+                strict_cast=True,
+                exclude_quarantined=False,
+                repo_root=ROOT,
+            )
+            dq = run_source_dq_gate(
+                con,
+                table,
+                v_dq,
+                try_cast_errors=cast_errs,
+                raw_nonfinite_counts_before_safe_null=raw_nf,
+                base_relation_name=v_base,
+                require_1_to_1_with_base=one_to_one,
+            )
+            v_bronze, _ = build_feature_source_view(
+                con,
+                table,
+                view_name=f"v_bronze_{table}",
+                split_map_path=SPLIT_MAP,
+                expected_split_map_sha256=PINNED_SPLIT_MAP_SHA256,
+                expected_cohort_counts=PINNED_AUTHORIZED_COHORT_COUNTS,
+                allowed_splits=splits,
+                repo_root=ROOT,
             )
 
-        raw_view_name = f"_raw_{'v_base_auth' if table == 'base' else f'v_dq_{table}'}"
+        raw_view_name = f"_raw_v_dq_{table}"
         raw_rows_total = int(con.execute(f"SELECT COUNT(*) FROM {raw_view_name}").fetchone()[0])
         orphan_vs_full_base = int(
             con.execute(
@@ -142,9 +230,9 @@ def _verify_table_child(table: str, one_to_one: bool, out_dir: Path) -> None:
         cols = list(contract.schema.keys())
         non_pk = [c for c in cols if c not in pk]
 
-        b_schema = [(r[0], r[1]) for r in con.execute(f"DESCRIBE v_bronze_{table}" if table != "base" else "DESCRIBE v_base_auth").fetchall()]
+        b_schema = [(r[0], r[1]) for r in con.execute(f"DESCRIBE v_bronze_{table}").fetchall()]
         s_schema = [(r[0], r[1]) for r in con.execute(f"DESCRIBE SELECT {', '.join(cols)} FROM v_silver_{table}").fetchall()]
-        b_name = "v_base_auth" if table == "base" else f"v_bronze_{table}"
+        b_name = f"v_bronze_{table}"
         s_name = f"v_silver_{table}"
 
         b_rows = int(con.execute(f"SELECT COUNT(*) FROM {b_name}").fetchone()[0])
@@ -244,12 +332,10 @@ def main() -> None:
     for table, one_to_one in TARGET_TABLES:
         print(f"[P1.1] Verifying {table} ...", flush=True)
         res = _run_child(table, one_to_one, "r1")
-        res["silver_manifest_counts"] = silver_counts.get(table, {})
-        expected_q = int(res["silver_manifest_counts"].get("quarantined", 0))
+        expected_q = extract_expected_quarantined(silver_counts, table)
+        res["silver_manifest_counts"] = silver_counts[table]
         observed_q = int(res["dq"]["quarantined_rows_computed"]) + int(res["perimeter"]["orphan_vs_full_base"])
         res["quarantine_manifest_match"] = (observed_q == expected_q)
-        if not res["quarantine_manifest_match"]:
-            raise RuntimeError(f"{table}: observed quarantine {observed_q} != silver manifest {expected_q}")
         tables_out[table] = res
         print(
             f"  rows={res['parity']['bronze_rows']:,}, dq_pass={res['dq']['passed']}, "
@@ -266,8 +352,11 @@ def main() -> None:
             "parity_identical": r2["parity"] == tables_out[tbl]["parity"],
         }
 
+    acceptance_failures = evaluate_p1_1_acceptance(tables_out, repro)
     report = {
         "scope": "P1.1_CANONICAL_SOURCE_VIEWS_AND_DQ_GATE",
+        "acceptance_passed": len(acceptance_failures) == 0,
+        "acceptance_failures": acceptance_failures,
         "b1_reused_tables": {
             t: {
                 "silver_manifest_counts": b1["preflight"]["silver_source_rows"][t],
@@ -285,14 +374,15 @@ def main() -> None:
         "",
         f"Reuse B1: {', '.join(B1_REUSED_TABLES)}. Verified remaining used tables against `{RELEASE}` (Read-Only, non-TEST splits).",
         "",
-        "| Table | Rows (non-TEST) | TRY_CAST errs | Quarantined | Dup extra | Orphan | DQ Pass | Exact Mismatches | Float32 Mismatches | Parity Pass | Peak RSS (GB) | Peak USS (GB) | Time (s) |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | :---: | --- | --- | :---: | ---: | ---: | ---: |",
+        "| Table | Rows (non-TEST) | TRY_CAST errs | Raw NonFinite | Quarantined | Dup extra | Orphan | DQ Pass | Exact Mismatches | Float32 Mismatches | Parity Pass | Peak RSS (GB) | Peak USS (GB) | Time (s) |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: | --- | --- | :---: | ---: | ---: | ---: |",
     ]
     for tbl, res in tables_out.items():
         dq, par = res["dq"], res["parity"]
         cast_sum = sum(dq["try_cast_errors"].values())
+        nf_sum = sum(dq.get("raw_nonfinite_counts_before_safe_null", {}).values())
         lines.append(
-            f"| `{tbl}` | {par['bronze_rows']:,} | {cast_sum} | {dq['quarantined_rows_computed']} | "
+            f"| `{tbl}` | {par['bronze_rows']:,} | {cast_sum} | {nf_sum} | {dq['quarantined_rows_computed']} | "
             f"{dq['duplicate_extra_rows']} | {dq['orphan_rows_in_source']} | {dq['passed']} | "
             f"{len(par['exact_mismatches'])} | {len(par['float32_mismatches'])} | {par['parity_passed']} | "
             f"{res['peak_rss_gb']} | {res['peak_uss_gb']} | {res['seconds']} |"
@@ -305,6 +395,8 @@ def main() -> None:
     ]
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Written {OUT_JSON} and {OUT_MD}")
+    if acceptance_failures:
+        raise RuntimeError("P1.1 acceptance checks failed:\n- " + "\n- ".join(acceptance_failures))
 
 
 if __name__ == "__main__":

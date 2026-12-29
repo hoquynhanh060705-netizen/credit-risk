@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from typing import Mapping, Sequence
 
 import duckdb
@@ -30,6 +30,7 @@ class SourceDQReport:
     base_cases_without_record: int
     quarantined_rows_computed: int
     passed: bool
+    raw_nonfinite_counts_before_safe_null: dict[str, int] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
@@ -41,6 +42,7 @@ def run_source_dq_gate(
     relation_name: str,
     *,
     try_cast_errors: Mapping[str, int] | None = None,
+    raw_nonfinite_counts_before_safe_null: Mapping[str, int] | None = None,
     base_relation_name: str | None = None,
     require_1_to_1_with_base: bool = False,
     allow_duplicate_grain: bool = False,
@@ -150,4 +152,5 @@ def run_source_dq_gate(
         base_cases_without_record=base_missing,
         quarantined_rows_computed=quarantined_rows,
         passed=passed,
+        raw_nonfinite_counts_before_safe_null=dict(raw_nonfinite_counts_before_safe_null or {}),
     )
