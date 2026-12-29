@@ -2,6 +2,19 @@
 
 Record completed changes only: date, task, agent, files, change, checks and handoff. Pending portions stay explicitly pending; no-op tasks need only a handoff. Domain-specific remediation logs remain intact and authoritative in their own scope.
 
+## 2026-12-29 - PHASE2 B1-B3 AND P0 (DEC-ARCH-001, PENDING_REVIEW)
+
+- Agent: Lead Coder (`claude-code`). Reviewer: Antigravity (not yet run).
+- Files: `src/credit_risk/mlops/{config.py,tracker.py,bundle.py}`, `conftest.py`, `scripts/benchmark_phase2.py`, `tests/unit/mlops/{test_mlflow_isolation.py,test_bundle.py}`, `tests/unit/test_benchmark_phase2.py`, `reports/benchmarks/phase2/`, Phase 1 architecture note, `DECISIONS.md`, `PROJECT_STATE.md`, `CODEMAP.md`.
+- Change: pytest uses a throwaway MLflow store and refuses the project store; no-pickle SHA-256 model bundle; B1-B3 benchmarks.
+- Checks: `fast_check` PASS; `fast_verify --scope training` PASS (79); `--scope all-fast` PASS (232); MLflow-related tests 185 PASS, 2 FAIL (`test_g1_5_challenger_v5.py` still expects the 134-feature serving model; not touched); project MLflow store 312/312 files unchanged by SHA-256 (306 under `05_artifacts/mlflow` + 5 under `mlruns` + root `mlflow.db`). No TEST access, no retraining, no serving change.
+
+## 2026-12-29 - PHASE2 P0 REVIEW ROUND 1 FIXES (MAJ-01..03, PENDING_REVIEW)
+
+- Agent: `claude-code`. Reviewer: Antigravity Round 1 `APPROVED WITH NOTES` (0 BLOCKER, 3 MAJOR, 3 MINOR), as relayed by Human; MINOR items not addressed.
+- Files: `mlops/bundle.py`, `tests/unit/mlops/test_bundle.py`, `scripts/benchmark_phase2.py`, `tests/unit/test_benchmark_phase2.py`, `reports/benchmarks/phase2/{results.json,bundle_parity.json,README.md}`, `PROJECT_STATE.md`.
+- Change: float32 d01 parity and bundle parity produced by the script; `load_model_bundle` re-checks feature order and vocabulary; `PROJECT_STATE.md` condensed under 12 KiB.
+
 ## 2026-12-24 - PIT1 COMPLETION FINAL SUITE (DEC-EXP-023)
 
 - Agent: temporary Lead Coder & Self-Reviewer (`antigravity`), executed on Kaggle GPU T4 (`test_rows = 0`, `POST-LOCKBOX EXPLORATORY`, `promotion: NONE`).

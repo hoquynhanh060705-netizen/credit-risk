@@ -7,6 +7,7 @@ multi-model registration, and Champion vs Challenger evaluation.
 from __future__ import annotations
 
 import subprocess
+import tempfile
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -18,6 +19,7 @@ import mlflow.sklearn
 from mlflow.entities.model_registry import ModelVersion
 from mlflow.tracking import MlflowClient
 
+from credit_risk.mlops.bundle import ModelBundle, load_model_bundle
 from credit_risk.mlops.config import MLflowConfig
 from credit_risk.mlops.metrics import compute_credit_risk_metrics
 
@@ -178,6 +180,17 @@ class CreditRiskTracker:
             input_example=input_example,
             serialization_format=serialization_format,
         )
+
+    def log_model_bundle(self, bundle_dir: Any, artifact_path: str = "model_bundle") -> None:
+        """Attach a verified no-pickle bundle (see mlops.bundle) to the active run."""
+        load_model_bundle(bundle_dir)  # refuse to log a broken bundle
+        mlflow.log_artifacts(str(bundle_dir), artifact_path=artifact_path)
+
+    def load_model_bundle(self, run_id: str, artifact_path: str = "model_bundle") -> ModelBundle:
+        """Download a run's bundle and verify its SHA-256 manifest before loading."""
+        with tempfile.TemporaryDirectory() as tmp:
+            local = mlflow.artifacts.download_artifacts(run_id=run_id, artifact_path=artifact_path, dst_path=tmp)
+            return load_model_bundle(local)
 
     def register_model_version(
         self,

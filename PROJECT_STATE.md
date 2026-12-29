@@ -20,20 +20,21 @@ Các kết quả lịch sử khác giữ nguyên phạm vi: [memory setup v1](do
 
 ## Thay đổi từ lần cập nhật trước
 
-- **TASK 03B, 03B-EXT — CLOSED_WITH_DOCUMENTED_LIMITATIONS** (`DEC-EXP-011/012`, R37–R38): 03B AC-6, AC-8 PARTIALLY_VERIFIED, Platt `STATIONARITY_REFERENCE_NOT_MET`; EXT AC-0, AC-5, AC-7 PARTIALLY_VERIFIED, **AC-8 lịch sử FAIL**.
-- **TASK 03D — CLOSED_WITH_DOCUMENTED_LIMITATIONS** (`DEC-EXP-013/014`, R40; [closeout](docs/handoffs/TASK03D_CLOSEOUT.md), `promotion: NONE`): 16,4352% hồ sơ VALIDATION đổi tier giữa 5 seed (V5-134); ΔAUC +0,0007…+0,0014 khi đổi trần cây. AC-3, 4, 7 VERIFIED; AC-0, 1, 2, 6, 8 PARTIALLY_VERIFIED. **F2 (LR) UNVERIFIED toàn bộ.**
-- **TASK 04 — CLOSED_WITH_DOCUMENTED_LIMITATIONS** (`DEC-EXP-015`, R43–R44; [report](reports/experiments/task04_decision_analysis/report.md), `promotion: NONE`, `policy_change: NONE`): ngưỡng 3%/15% không có cơ sở tài liệu; chính sách hiện tại thẩm định 35,94% VALIDATION. Kịch bản và so sánh pipeline là REPORTED (phụ thuộc giả định chi phí); AC-1, 6, 11, 12 PARTIALLY_VERIFIED; λ không phải giá trị biên.
-- **Gold `pit1` lịch sử — CLOSED_WITH_DOCUMENTED_LIMITATIONS** (DEC-EXP-019, R45–R48): 126 cột, loại 9 cột R-P0-01/02; C125/D126/E108 đã fit, không chứng nhận PIT. [Handoff](docs/handoffs/GOLD_PIT1_IMPLEMENTATION_HANDOFF.md).
-- **Gold PIT1 Completion — COMPLETED** (DEC-EXP-022, 23/12): release/ma trận riêng 124 cột, 57 tái tính, 18 R-P0-02 vẫn gắn cờ, 0 TEST/fit, PIT certification NONE. [Handoff](docs/handoffs/GOLD_PIT1_COMPLETION.md).
-- **PIT1 Completion Suite — COMPLETED_WITH_DOCUMENTED_LIMITATIONS** (DEC-EXP-023, 24/12, Kaggle GPU, `POST-LOCKBOX EXPLORATORY`, `test_rows=0`): trên `Comp106` VALIDATION (`226.794` ca): `lr_106` `0.728777`, `lgbm_106` `0.765428`, `tabm_106` (3 seed) `0.768674`, `blend_106` `0.770554` (DeLong+Holm `p_adj < 3e-4`); độ nhạy `lgbm_38` `0.703865`, `lgbm_124` `0.777283`; `LGBM-106` 5-seed `tier_flip=17.2072%`, `action_flip=12.1229%`. [Report](reports/experiments/pit1_completion_suite/report.md).
-- **D126 Decision Stability — CLOSED_WITH_DOCUMENTED_LIMITATIONS** (DEC-EXP-020): ΔAUC 0,000913; 17,0503% đổi tầng và 11,8583% đổi hành động PD-only. Human chấp nhận regression test cuối. [Artifact](reports/experiments/d126_decision_stability/report.md).
-- **D126 Threshold Analysis — CLOSED_WITH_DOCUMENTED_LIMITATIONS** (DEC-EXP-021, R51–R52): 81.249 hồ sơ thẩm định (35,83%); phần B chỉ seed 42, giả định chi phí chưa xác nhận. [Artifact](reports/experiments/d126_threshold_analysis/report.md).
+Chi tiết và số liệu: [CHANGELOG](CHANGELOG.md), [DECISIONS](DECISIONS.md). Tất cả `promotion: NONE`.
+
+- **TASK 03B, 03B-EXT — CLOSED_WITH_DOCUMENTED_LIMITATIONS** (`DEC-EXP-011/012`): còn AC PARTIALLY_VERIFIED, Platt `STATIONARITY_REFERENCE_NOT_MET`; EXT **AC-8 lịch sử FAIL**.
+- **TASK 03D — CLOSED_WITH_DOCUMENTED_LIMITATIONS** (`DEC-EXP-013/014`; [closeout](docs/handoffs/TASK03D_CLOSEOUT.md)): **F2 (LR) UNVERIFIED toàn bộ.**
+- **TASK 04 — CLOSED_WITH_DOCUMENTED_LIMITATIONS** (`DEC-EXP-015`; [report](reports/experiments/task04_decision_analysis/report.md)): ngưỡng 3%/15% không có cơ sở tài liệu; `policy_change: NONE`.
+- **Gold `pit1` (`DEC-EXP-019`) CLOSED_WITH_DOCUMENTED_LIMITATIONS; PIT1 Completion (`DEC-EXP-022`) COMPLETED** — PIT certification NONE; [handoff](docs/handoffs/GOLD_PIT1_COMPLETION.md).
+- **PIT1 Completion Suite (`DEC-EXP-023`)** — COMPLETED_WITH_DOCUMENTED_LIMITATIONS, `POST-LOCKBOX EXPLORATORY`: [report](reports/experiments/pit1_completion_suite/report.md).
+- **D126 Stability / Threshold (`DEC-EXP-020/021`)** — CLOSED_WITH_DOCUMENTED_LIMITATIONS: [stability](reports/experiments/d126_decision_stability/report.md), [threshold](reports/experiments/d126_threshold_analysis/report.md).
+- **Phase 2 B1–B3 + P0 — PENDING_REVIEW** (`DEC-ARCH-001`, 29/12): review Round 1 APPROVED WITH NOTES, 3 MAJOR đã sửa, chờ Human nghiệm thu; P1 chưa mở. MLflow pytest đã cô lập; [benchmark](reports/benchmarks/phase2/README.md). 2 test cũ trong `test_g1_5_challenger_v5.py` FAIL (đòi 134 biến).
 
 ## Blocker và ưu tiên
 
 1. **Lộ trình:** Evidence Reconciliation (`DEC-GOV-002`, AC-10 PARTIALLY_VERIFIED) và TASK 04 (`DEC-EXP-015`) đã đóng kèm giới hạn → Parameter Error Analysis nếu cần (mỗi fit mới cần DEC) → TASK 05 Model Selection (**NOT_STARTED**; khách quan, không mặc định V5; đổi mô hình phục vụ cần DEC riêng) → Web UI Finalization → TASK 03C (báo cáo tổng hợp gồm DI-01/DI-02, slide, kịch bản bảo vệ).
 2. **Đóng gói kịch bản demo Web UI** theo profile ở [CODEMAP](CODEMAP.md) §5 (auth + guardrails + decision package); demo ghi vào audit DB cấu hình, dùng DB riêng khi cần bảo toàn `05_artifacts/audit`.
-3. **Backlog:** tối ưu RAM test runner (R34: `fast_verify --scope api` 5,1 GB RSS); test của scope `training` ghi model giả và alias `Challenger` vào MLflow dự án (`DEC-EXP-015`). **PIT-API-01**: `api/repository.py` còn đọc `static_rejected_applications_9m`.
+3. **Backlog:** tối ưu RAM test runner (R34: `fast_verify --scope api` 5,1 GB RSS); **PIT-API-01**: `api/repository.py` còn đọc `static_rejected_applications_9m`.
 4. **DI-03 NOT_STARTED**, cần plan và Human Approval riêng.
 5. **Khóa sổ vĩnh viễn:** không huấn luyện lại, không tinh chỉnh ngưỡng hay đổi champion sau Pha 5B (`DEC-FINAL-TEST-001`); giữ khóa V2 và E4.
 

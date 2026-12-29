@@ -693,6 +693,16 @@ Use ID, date, problem, alternatives, choice, reason, consequences/limits, status
 - Status: ACCEPTED (Human approved Method 2 on 2026-12-23; Lead Coder + Self-Reviewer mode, max 2 self-review rounds, no TEST access, no MLflow writes).
 - Consequences: POST-LOCKBOX EXPLORATORY, `pit_certification: NONE`, `promotion: NONE`. All results serve as descriptive post-remediation evidence for the thesis report.
 
+## DEC-ARCH-001 - Phase 2 target architecture: Batch FTI with selective materialization (option C)
+
+- Date: 2026-12-29; task: PHASE2-B1-B3-P0.
+- Problem: Phase 1 design (`docs/architecture/PHASE1_ML_SYSTEM_ARCHITECTURE.md`) recommended option A (keep physical Bronze and Silver, materialize feature tables).
+- Alternatives: A; B (drop Silver, no materialization); C (selective materialization with DuckDB direct-on-source).
+- Choice: Batch FTI; Research/Application split; option C, subject to benchmark confirmation; versioned feature tables (no Feast/Hopsworks); MLflow Tracking and Model Registry; Python CLI as the main execution path, Airflow optional.
+- Consequences/limits: supersedes only the option-A physical data recommendation of Phase 1. Nothing is deleted; Silver stays the authoritative release. Benchmarks (`reports/benchmarks/phase2/README.md`) cover 4 of 17 tables; moving any pipeline to Bronze needs a later decision.
+- Status: ACCEPTED (architecture choice); feasibility PENDING_REVIEW.
+- Approval evidence: Human Phase 2 instruction of 2026-12-29 (scope B1-B3 and P0 only).
+
 ## Existing authoritative decision routes - no new approval
 
 - [Research versus production PIT policy](reports/pit_governance_review/pit_governance_run_20261013T071000Z/research_vs_production_pit_policy.md): retain its original approved scope and unresolved production/eligibility gates.

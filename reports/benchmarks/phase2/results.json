@@ -1,0 +1,1606 @@
+{
+  "smoke": 0,
+  "duckdb": "1.5.6",
+  "config": {
+    "memory_limit": "1500MB",
+    "threads": 2,
+    "preserve_insertion_order": false,
+    "max_temp_directory_size": "20GB"
+  },
+  "preflight": {
+    "silver_source_rows": {
+      "applprev_1": {
+        "source": 6525979,
+        "accepted": 6525979,
+        "quarantined": 0
+      },
+      "credit_bureau_a_1": {
+        "source": 15940537,
+        "accepted": 15940537,
+        "quarantined": 0
+      },
+      "credit_bureau_a_2": {
+        "source": 188298452,
+        "accepted": 188298452,
+        "quarantined": 0
+      },
+      "credit_bureau_b_2": {
+        "source": 1286755,
+        "accepted": 1286755,
+        "quarantined": 0
+      }
+    },
+    "bronze_input_mb": 908.6,
+    "silver_input_mb": 1030.7,
+    "silver_release_total_mb": 1374.2,
+    "bronze_total_mb": 2268.4
+  },
+  "arms": {
+    "fingerprint_silver": {
+      "applprev_1": {
+        "rows": 5271142,
+        "hash_sum": "48624584547320548096413822",
+        "schema": {
+          "case_id": "BIGINT",
+          "actualdpd_943P": "DOUBLE",
+          "annuity_853A": "DOUBLE",
+          "approvaldate_319D": "VARCHAR",
+          "byoccupationinc_3656910L": "DOUBLE",
+          "cancelreason_3545846M": "VARCHAR",
+          "childnum_21L": "DOUBLE",
+          "creationdate_885D": "VARCHAR",
+          "credacc_actualbalance_314A": "DOUBLE",
+          "credacc_credlmt_575A": "DOUBLE",
+          "credacc_maxhisbal_375A": "DOUBLE",
+          "credacc_minhisbal_90A": "DOUBLE",
+          "credacc_status_367L": "VARCHAR",
+          "credacc_transactions_402L": "DOUBLE",
+          "credamount_590A": "DOUBLE",
+          "credtype_587L": "VARCHAR",
+          "currdebt_94A": "DOUBLE",
+          "dateactivated_425D": "VARCHAR",
+          "district_544M": "VARCHAR",
+          "downpmt_134A": "DOUBLE",
+          "dtlastpmt_581D": "VARCHAR",
+          "dtlastpmtallstes_3545839D": "VARCHAR",
+          "education_1138M": "VARCHAR",
+          "employedfrom_700D": "VARCHAR",
+          "familystate_726L": "VARCHAR",
+          "firstnonzeroinstldate_307D": "VARCHAR",
+          "inittransactioncode_279L": "VARCHAR",
+          "isbidproduct_390L": "BOOLEAN",
+          "isdebitcard_527L": "BOOLEAN",
+          "mainoccupationinc_437A": "DOUBLE",
+          "maxdpdtolerance_577P": "DOUBLE",
+          "num_group1": "BIGINT",
+          "outstandingdebt_522A": "DOUBLE",
+          "pmtnum_8L": "DOUBLE",
+          "postype_4733339M": "VARCHAR",
+          "profession_152M": "VARCHAR",
+          "rejectreason_755M": "VARCHAR",
+          "rejectreasonclient_4145042M": "VARCHAR",
+          "revolvingaccount_394A": "DOUBLE",
+          "status_219L": "VARCHAR",
+          "tenor_203L": "DOUBLE"
+        },
+        "null_counts": {
+          "case_id": 0,
+          "actualdpd_943P": 2458,
+          "annuity_853A": 207139,
+          "approvaldate_319D": 2427118,
+          "byoccupationinc_3656910L": 3991177,
+          "cancelreason_3545846M": 0,
+          "childnum_21L": 2778304,
+          "creationdate_885D": 65,
+          "credacc_actualbalance_314A": 5026081,
+          "credacc_credlmt_575A": 159144,
+          "credacc_maxhisbal_375A": 5026081,
+          "credacc_minhisbal_90A": 5026081,
+          "credacc_status_367L": 5026081,
+          "credacc_transactions_402L": 5026081,
+          "credamount_590A": 165387,
+          "credtype_587L": 165387,
+          "currdebt_94A": 1784660,
+          "dateactivated_425D": 2533658,
+          "district_544M": 0,
+          "downpmt_134A": 165387,
+          "dtlastpmt_581D": 3867295,
+          "dtlastpmtallstes_3545839D": 3290491,
+          "education_1138M": 0,
+          "employedfrom_700D": 3030081,
+          "familystate_726L": 1827262,
+          "firstnonzeroinstldate_307D": 515153,
+          "inittransactioncode_279L": 165387,
+          "isbidproduct_390L": 65,
+          "isdebitcard_527L": 4910667,
+          "mainoccupationinc_437A": 64019,
+          "maxdpdtolerance_577P": 2496654,
+          "num_group1": 0,
+          "outstandingdebt_522A": 1794576,
+          "pmtnum_8L": 435905,
+          "postype_4733339M": 0,
+          "profession_152M": 0,
+          "rejectreason_755M": 0,
+          "rejectreasonclient_4145042M": 0,
+          "revolvingaccount_394A": 5044430,
+          "status_219L": 65,
+          "tenor_203L": 435905
+        }
+      },
+      "credit_bureau_a_1": {
+        "rows": 13347902,
+        "hash_sum": "123113300779496982778801216",
+        "schema": {
+          "case_id": "BIGINT",
+          "annualeffectiverate_199L": "DOUBLE",
+          "annualeffectiverate_63L": "DOUBLE",
+          "classificationofcontr_13M": "VARCHAR",
+          "classificationofcontr_400M": "VARCHAR",
+          "contractst_545M": "VARCHAR",
+          "contractst_964M": "VARCHAR",
+          "contractsum_5085717L": "DOUBLE",
+          "credlmt_230A": "DOUBLE",
+          "credlmt_935A": "DOUBLE",
+          "dateofcredend_289D": "VARCHAR",
+          "dateofcredend_353D": "VARCHAR",
+          "dateofcredstart_181D": "VARCHAR",
+          "dateofcredstart_739D": "VARCHAR",
+          "dateofrealrepmt_138D": "VARCHAR",
+          "debtoutstand_525A": "DOUBLE",
+          "debtoverdue_47A": "DOUBLE",
+          "description_351M": "VARCHAR",
+          "dpdmax_139P": "DOUBLE",
+          "dpdmax_757P": "DOUBLE",
+          "dpdmaxdatemonth_442T": "DOUBLE",
+          "dpdmaxdatemonth_89T": "DOUBLE",
+          "dpdmaxdateyear_596T": "DOUBLE",
+          "dpdmaxdateyear_896T": "DOUBLE",
+          "financialinstitution_382M": "VARCHAR",
+          "financialinstitution_591M": "VARCHAR",
+          "instlamount_768A": "DOUBLE",
+          "instlamount_852A": "DOUBLE",
+          "interestrate_508L": "DOUBLE",
+          "lastupdate_1112D": "VARCHAR",
+          "lastupdate_388D": "VARCHAR",
+          "monthlyinstlamount_332A": "DOUBLE",
+          "monthlyinstlamount_674A": "DOUBLE",
+          "nominalrate_281L": "DOUBLE",
+          "nominalrate_498L": "DOUBLE",
+          "num_group1": "BIGINT",
+          "numberofcontrsvalue_258L": "DOUBLE",
+          "numberofcontrsvalue_358L": "DOUBLE",
+          "numberofinstls_229L": "DOUBLE",
+          "numberofinstls_320L": "DOUBLE",
+          "numberofoutstandinstls_520L": "DOUBLE",
+          "numberofoutstandinstls_59L": "DOUBLE",
+          "numberofoverdueinstlmax_1039L": "DOUBLE",
+          "numberofoverdueinstlmax_1151L": "DOUBLE",
+          "numberofoverdueinstlmaxdat_148D": "VARCHAR",
+          "numberofoverdueinstlmaxdat_641D": "VARCHAR",
+          "numberofoverdueinstls_725L": "DOUBLE",
+          "numberofoverdueinstls_834L": "DOUBLE",
+          "outstandingamount_354A": "DOUBLE",
+          "outstandingamount_362A": "DOUBLE",
+          "overdueamount_31A": "DOUBLE",
+          "overdueamount_659A": "DOUBLE",
+          "overdueamountmax2_14A": "DOUBLE",
+          "overdueamountmax2_398A": "DOUBLE",
+          "overdueamountmax2date_1002D": "VARCHAR",
+          "overdueamountmax2date_1142D": "VARCHAR",
+          "overdueamountmax_155A": "DOUBLE",
+          "overdueamountmax_35A": "DOUBLE",
+          "overdueamountmaxdatemonth_284T": "DOUBLE",
+          "overdueamountmaxdatemonth_365T": "DOUBLE",
+          "overdueamountmaxdateyear_2T": "DOUBLE",
+          "overdueamountmaxdateyear_994T": "DOUBLE",
+          "periodicityofpmts_1102L": "DOUBLE",
+          "periodicityofpmts_837L": "DOUBLE",
+          "prolongationcount_1120L": "DOUBLE",
+          "prolongationcount_599L": "DOUBLE",
+          "purposeofcred_426M": "VARCHAR",
+          "purposeofcred_874M": "VARCHAR",
+          "refreshdate_3813885D": "VARCHAR",
+          "residualamount_488A": "DOUBLE",
+          "residualamount_856A": "DOUBLE",
+          "subjectrole_182M": "VARCHAR",
+          "subjectrole_93M": "VARCHAR",
+          "totalamount_6A": "DOUBLE",
+          "totalamount_996A": "DOUBLE",
+          "totaldebtoverduevalue_178A": "DOUBLE",
+          "totaldebtoverduevalue_718A": "DOUBLE",
+          "totaloutstanddebtvalue_39A": "DOUBLE",
+          "totaloutstanddebtvalue_668A": "DOUBLE"
+        },
+        "null_counts": {
+          "case_id": 0,
+          "annualeffectiverate_199L": 12819565,
+          "annualeffectiverate_63L": 13085519,
+          "classificationofcontr_13M": 0,
+          "classificationofcontr_400M": 0,
+          "contractst_545M": 0,
+          "contractst_964M": 0,
+          "contractsum_5085717L": 13347902,
+          "credlmt_230A": 12641023,
+          "credlmt_935A": 12284403,
+          "dateofcredend_289D": 11099313,
+          "dateofcredend_353D": 8169713,
+          "dateofcredstart_181D": 8169703,
+          "dateofcredstart_739D": 11099313,
+          "dateofrealrepmt_138D": 8200082,
+          "debtoutstand_525A": 12182649,
+          "debtoverdue_47A": 12182649,
+          "description_351M": 0,
+          "dpdmax_139P": 11112162,
+          "dpdmax_757P": 8345217,
+          "dpdmaxdatemonth_442T": 8345217,
+          "dpdmaxdatemonth_89T": 11112162,
+          "dpdmaxdateyear_596T": 11112162,
+          "dpdmaxdateyear_896T": 8345217,
+          "financialinstitution_382M": 0,
+          "financialinstitution_591M": 0,
+          "instlamount_768A": 12297649,
+          "instlamount_852A": 12880881,
+          "interestrate_508L": 13294896,
+          "lastupdate_1112D": 11099313,
+          "lastupdate_388D": 8169858,
+          "monthlyinstlamount_332A": 11113284,
+          "monthlyinstlamount_674A": 8536109,
+          "nominalrate_281L": 12527127,
+          "nominalrate_498L": 11635283,
+          "num_group1": 0,
+          "numberofcontrsvalue_258L": 12240561,
+          "numberofcontrsvalue_358L": 12289321,
+          "numberofinstls_229L": 8879060,
+          "numberofinstls_320L": 12163185,
+          "numberofoutstandinstls_520L": 8875643,
+          "numberofoutstandinstls_59L": 12163236,
+          "numberofoverdueinstlmax_1039L": 11099313,
+          "numberofoverdueinstlmax_1151L": 8169703,
+          "numberofoverdueinstlmaxdat_148D": 11792453,
+          "numberofoverdueinstlmaxdat_641D": 12777336,
+          "numberofoverdueinstls_725L": 11112380,
+          "numberofoverdueinstls_834L": 8176600,
+          "outstandingamount_354A": 8874151,
+          "outstandingamount_362A": 12162872,
+          "overdueamount_31A": 8175332,
+          "overdueamount_659A": 11112370,
+          "overdueamountmax2_14A": 11099313,
+          "overdueamountmax2_398A": 8169703,
+          "overdueamountmax2date_1002D": 11807596,
+          "overdueamountmax2date_1142D": 12772246,
+          "overdueamountmax_155A": 11099313,
+          "overdueamountmax_35A": 8338889,
+          "overdueamountmaxdatemonth_284T": 8338889,
+          "overdueamountmaxdatemonth_365T": 11099313,
+          "overdueamountmaxdateyear_2T": 11099313,
+          "overdueamountmaxdateyear_994T": 8338889,
+          "periodicityofpmts_1102L": 9321800,
+          "periodicityofpmts_837L": 12195183,
+          "prolongationcount_1120L": 12992721,
+          "prolongationcount_599L": 13320809,
+          "purposeofcred_426M": 0,
+          "purposeofcred_874M": 0,
+          "refreshdate_3813885D": 4027213,
+          "residualamount_488A": 12647606,
+          "residualamount_856A": 12297637,
+          "subjectrole_182M": 0,
+          "subjectrole_93M": 0,
+          "totalamount_6A": 8872744,
+          "totalamount_996A": 12162812,
+          "totaldebtoverduevalue_178A": 12240561,
+          "totaldebtoverduevalue_718A": 12289321,
+          "totaloutstanddebtvalue_39A": 12240561,
+          "totaloutstanddebtvalue_668A": 12289321
+        }
+      },
+      "credit_bureau_a_2": {
+        "rows": 148356208,
+        "hash_sum": "1368419840551437428089674660",
+        "schema": {
+          "case_id": "BIGINT",
+          "collater_typofvalofguarant_298M": "VARCHAR",
+          "collater_typofvalofguarant_407M": "VARCHAR",
+          "collater_valueofguarantee_1124L": "DOUBLE",
+          "collater_valueofguarantee_876L": "DOUBLE",
+          "collaterals_typeofguarante_359M": "VARCHAR",
+          "collaterals_typeofguarante_669M": "VARCHAR",
+          "num_group1": "BIGINT",
+          "num_group2": "BIGINT",
+          "pmts_dpd_1073P": "DOUBLE",
+          "pmts_dpd_303P": "DOUBLE",
+          "pmts_month_158T": "DOUBLE",
+          "pmts_month_706T": "DOUBLE",
+          "pmts_overdue_1140A": "DOUBLE",
+          "pmts_overdue_1152A": "DOUBLE",
+          "pmts_year_1139T": "DOUBLE",
+          "pmts_year_507T": "DOUBLE",
+          "subjectroles_name_541M": "VARCHAR",
+          "subjectroles_name_838M": "VARCHAR"
+        },
+        "null_counts": {
+          "case_id": 0,
+          "collater_typofvalofguarant_298M": 0,
+          "collater_typofvalofguarant_407M": 0,
+          "collater_valueofguarantee_1124L": 146032045,
+          "collater_valueofguarantee_876L": 143076365,
+          "collaterals_typeofguarante_359M": 0,
+          "collaterals_typeofguarante_669M": 0,
+          "num_group1": 0,
+          "num_group2": 0,
+          "pmts_dpd_1073P": 118956842,
+          "pmts_dpd_303P": 91148960,
+          "pmts_month_158T": 92854396,
+          "pmts_month_706T": 26754580,
+          "pmts_overdue_1140A": 118849432,
+          "pmts_overdue_1152A": 91083014,
+          "pmts_year_1139T": 92854396,
+          "pmts_year_507T": 26754580,
+          "subjectroles_name_541M": 0,
+          "subjectroles_name_838M": 0
+        }
+      },
+      "credit_bureau_b_2": {
+        "rows": 956328,
+        "hash_sum": "8816735516381207040531192",
+        "schema": {
+          "case_id": "BIGINT",
+          "num_group1": "BIGINT",
+          "num_group2": "BIGINT",
+          "pmts_date_1107D": "VARCHAR",
+          "pmts_dpdvalue_108P": "DOUBLE",
+          "pmts_pmtsoverdue_635A": "DOUBLE"
+        },
+        "null_counts": {
+          "case_id": 0,
+          "num_group1": 0,
+          "num_group2": 0,
+          "pmts_date_1107D": 0,
+          "pmts_dpdvalue_108P": 3449,
+          "pmts_pmtsoverdue_635A": 3449
+        }
+      },
+      "seconds": 25.5,
+      "peak_uss_gb": 0.696,
+      "peak_spill_mb": 0.0
+    },
+    "fingerprint_bronze": {
+      "applprev_1": {
+        "rows": 5271142,
+        "hash_sum": "48624584547320548096413822",
+        "schema": {
+          "case_id": "BIGINT",
+          "actualdpd_943P": "DOUBLE",
+          "annuity_853A": "DOUBLE",
+          "approvaldate_319D": "VARCHAR",
+          "byoccupationinc_3656910L": "DOUBLE",
+          "cancelreason_3545846M": "VARCHAR",
+          "childnum_21L": "DOUBLE",
+          "creationdate_885D": "VARCHAR",
+          "credacc_actualbalance_314A": "DOUBLE",
+          "credacc_credlmt_575A": "DOUBLE",
+          "credacc_maxhisbal_375A": "DOUBLE",
+          "credacc_minhisbal_90A": "DOUBLE",
+          "credacc_status_367L": "VARCHAR",
+          "credacc_transactions_402L": "DOUBLE",
+          "credamount_590A": "DOUBLE",
+          "credtype_587L": "VARCHAR",
+          "currdebt_94A": "DOUBLE",
+          "dateactivated_425D": "VARCHAR",
+          "district_544M": "VARCHAR",
+          "downpmt_134A": "DOUBLE",
+          "dtlastpmt_581D": "VARCHAR",
+          "dtlastpmtallstes_3545839D": "VARCHAR",
+          "education_1138M": "VARCHAR",
+          "employedfrom_700D": "VARCHAR",
+          "familystate_726L": "VARCHAR",
+          "firstnonzeroinstldate_307D": "VARCHAR",
+          "inittransactioncode_279L": "VARCHAR",
+          "isbidproduct_390L": "BOOLEAN",
+          "isdebitcard_527L": "BOOLEAN",
+          "mainoccupationinc_437A": "DOUBLE",
+          "maxdpdtolerance_577P": "DOUBLE",
+          "num_group1": "BIGINT",
+          "outstandingdebt_522A": "DOUBLE",
+          "pmtnum_8L": "DOUBLE",
+          "postype_4733339M": "VARCHAR",
+          "profession_152M": "VARCHAR",
+          "rejectreason_755M": "VARCHAR",
+          "rejectreasonclient_4145042M": "VARCHAR",
+          "revolvingaccount_394A": "DOUBLE",
+          "status_219L": "VARCHAR",
+          "tenor_203L": "DOUBLE"
+        },
+        "null_counts": {
+          "case_id": 0,
+          "actualdpd_943P": 2458,
+          "annuity_853A": 207139,
+          "approvaldate_319D": 2427118,
+          "byoccupationinc_3656910L": 3991177,
+          "cancelreason_3545846M": 0,
+          "childnum_21L": 2778304,
+          "creationdate_885D": 65,
+          "credacc_actualbalance_314A": 5026081,
+          "credacc_credlmt_575A": 159144,
+          "credacc_maxhisbal_375A": 5026081,
+          "credacc_minhisbal_90A": 5026081,
+          "credacc_status_367L": 5026081,
+          "credacc_transactions_402L": 5026081,
+          "credamount_590A": 165387,
+          "credtype_587L": 165387,
+          "currdebt_94A": 1784660,
+          "dateactivated_425D": 2533658,
+          "district_544M": 0,
+          "downpmt_134A": 165387,
+          "dtlastpmt_581D": 3867295,
+          "dtlastpmtallstes_3545839D": 3290491,
+          "education_1138M": 0,
+          "employedfrom_700D": 3030081,
+          "familystate_726L": 1827262,
+          "firstnonzeroinstldate_307D": 515153,
+          "inittransactioncode_279L": 165387,
+          "isbidproduct_390L": 65,
+          "isdebitcard_527L": 4910667,
+          "mainoccupationinc_437A": 64019,
+          "maxdpdtolerance_577P": 2496654,
+          "num_group1": 0,
+          "outstandingdebt_522A": 1794576,
+          "pmtnum_8L": 435905,
+          "postype_4733339M": 0,
+          "profession_152M": 0,
+          "rejectreason_755M": 0,
+          "rejectreasonclient_4145042M": 0,
+          "revolvingaccount_394A": 5044430,
+          "status_219L": 65,
+          "tenor_203L": 435905
+        }
+      },
+      "credit_bureau_a_1": {
+        "rows": 13347902,
+        "hash_sum": "123113300779496982778801216",
+        "schema": {
+          "case_id": "BIGINT",
+          "annualeffectiverate_199L": "DOUBLE",
+          "annualeffectiverate_63L": "DOUBLE",
+          "classificationofcontr_13M": "VARCHAR",
+          "classificationofcontr_400M": "VARCHAR",
+          "contractst_545M": "VARCHAR",
+          "contractst_964M": "VARCHAR",
+          "contractsum_5085717L": "DOUBLE",
+          "credlmt_230A": "DOUBLE",
+          "credlmt_935A": "DOUBLE",
+          "dateofcredend_289D": "VARCHAR",
+          "dateofcredend_353D": "VARCHAR",
+          "dateofcredstart_181D": "VARCHAR",
+          "dateofcredstart_739D": "VARCHAR",
+          "dateofrealrepmt_138D": "VARCHAR",
+          "debtoutstand_525A": "DOUBLE",
+          "debtoverdue_47A": "DOUBLE",
+          "description_351M": "VARCHAR",
+          "dpdmax_139P": "DOUBLE",
+          "dpdmax_757P": "DOUBLE",
+          "dpdmaxdatemonth_442T": "DOUBLE",
+          "dpdmaxdatemonth_89T": "DOUBLE",
+          "dpdmaxdateyear_596T": "DOUBLE",
+          "dpdmaxdateyear_896T": "DOUBLE",
+          "financialinstitution_382M": "VARCHAR",
+          "financialinstitution_591M": "VARCHAR",
+          "instlamount_768A": "DOUBLE",
+          "instlamount_852A": "DOUBLE",
+          "interestrate_508L": "DOUBLE",
+          "lastupdate_1112D": "VARCHAR",
+          "lastupdate_388D": "VARCHAR",
+          "monthlyinstlamount_332A": "DOUBLE",
+          "monthlyinstlamount_674A": "DOUBLE",
+          "nominalrate_281L": "DOUBLE",
+          "nominalrate_498L": "DOUBLE",
+          "num_group1": "BIGINT",
+          "numberofcontrsvalue_258L": "DOUBLE",
+          "numberofcontrsvalue_358L": "DOUBLE",
+          "numberofinstls_229L": "DOUBLE",
+          "numberofinstls_320L": "DOUBLE",
+          "numberofoutstandinstls_520L": "DOUBLE",
+          "numberofoutstandinstls_59L": "DOUBLE",
+          "numberofoverdueinstlmax_1039L": "DOUBLE",
+          "numberofoverdueinstlmax_1151L": "DOUBLE",
+          "numberofoverdueinstlmaxdat_148D": "VARCHAR",
+          "numberofoverdueinstlmaxdat_641D": "VARCHAR",
+          "numberofoverdueinstls_725L": "DOUBLE",
+          "numberofoverdueinstls_834L": "DOUBLE",
+          "outstandingamount_354A": "DOUBLE",
+          "outstandingamount_362A": "DOUBLE",
+          "overdueamount_31A": "DOUBLE",
+          "overdueamount_659A": "DOUBLE",
+          "overdueamountmax2_14A": "DOUBLE",
+          "overdueamountmax2_398A": "DOUBLE",
+          "overdueamountmax2date_1002D": "VARCHAR",
+          "overdueamountmax2date_1142D": "VARCHAR",
+          "overdueamountmax_155A": "DOUBLE",
+          "overdueamountmax_35A": "DOUBLE",
+          "overdueamountmaxdatemonth_284T": "DOUBLE",
+          "overdueamountmaxdatemonth_365T": "DOUBLE",
+          "overdueamountmaxdateyear_2T": "DOUBLE",
+          "overdueamountmaxdateyear_994T": "DOUBLE",
+          "periodicityofpmts_1102L": "DOUBLE",
+          "periodicityofpmts_837L": "DOUBLE",
+          "prolongationcount_1120L": "DOUBLE",
+          "prolongationcount_599L": "DOUBLE",
+          "purposeofcred_426M": "VARCHAR",
+          "purposeofcred_874M": "VARCHAR",
+          "refreshdate_3813885D": "VARCHAR",
+          "residualamount_488A": "DOUBLE",
+          "residualamount_856A": "DOUBLE",
+          "subjectrole_182M": "VARCHAR",
+          "subjectrole_93M": "VARCHAR",
+          "totalamount_6A": "DOUBLE",
+          "totalamount_996A": "DOUBLE",
+          "totaldebtoverduevalue_178A": "DOUBLE",
+          "totaldebtoverduevalue_718A": "DOUBLE",
+          "totaloutstanddebtvalue_39A": "DOUBLE",
+          "totaloutstanddebtvalue_668A": "DOUBLE"
+        },
+        "null_counts": {
+          "case_id": 0,
+          "annualeffectiverate_199L": 12819565,
+          "annualeffectiverate_63L": 13085519,
+          "classificationofcontr_13M": 0,
+          "classificationofcontr_400M": 0,
+          "contractst_545M": 0,
+          "contractst_964M": 0,
+          "contractsum_5085717L": 13347902,
+          "credlmt_230A": 12641023,
+          "credlmt_935A": 12284403,
+          "dateofcredend_289D": 11099313,
+          "dateofcredend_353D": 8169713,
+          "dateofcredstart_181D": 8169703,
+          "dateofcredstart_739D": 11099313,
+          "dateofrealrepmt_138D": 8200082,
+          "debtoutstand_525A": 12182649,
+          "debtoverdue_47A": 12182649,
+          "description_351M": 0,
+          "dpdmax_139P": 11112162,
+          "dpdmax_757P": 8345217,
+          "dpdmaxdatemonth_442T": 8345217,
+          "dpdmaxdatemonth_89T": 11112162,
+          "dpdmaxdateyear_596T": 11112162,
+          "dpdmaxdateyear_896T": 8345217,
+          "financialinstitution_382M": 0,
+          "financialinstitution_591M": 0,
+          "instlamount_768A": 12297649,
+          "instlamount_852A": 12880881,
+          "interestrate_508L": 13294896,
+          "lastupdate_1112D": 11099313,
+          "lastupdate_388D": 8169858,
+          "monthlyinstlamount_332A": 11113284,
+          "monthlyinstlamount_674A": 8536109,
+          "nominalrate_281L": 12527127,
+          "nominalrate_498L": 11635283,
+          "num_group1": 0,
+          "numberofcontrsvalue_258L": 12240561,
+          "numberofcontrsvalue_358L": 12289321,
+          "numberofinstls_229L": 8879060,
+          "numberofinstls_320L": 12163185,
+          "numberofoutstandinstls_520L": 8875643,
+          "numberofoutstandinstls_59L": 12163236,
+          "numberofoverdueinstlmax_1039L": 11099313,
+          "numberofoverdueinstlmax_1151L": 8169703,
+          "numberofoverdueinstlmaxdat_148D": 11792453,
+          "numberofoverdueinstlmaxdat_641D": 12777336,
+          "numberofoverdueinstls_725L": 11112380,
+          "numberofoverdueinstls_834L": 8176600,
+          "outstandingamount_354A": 8874151,
+          "outstandingamount_362A": 12162872,
+          "overdueamount_31A": 8175332,
+          "overdueamount_659A": 11112370,
+          "overdueamountmax2_14A": 11099313,
+          "overdueamountmax2_398A": 8169703,
+          "overdueamountmax2date_1002D": 11807596,
+          "overdueamountmax2date_1142D": 12772246,
+          "overdueamountmax_155A": 11099313,
+          "overdueamountmax_35A": 8338889,
+          "overdueamountmaxdatemonth_284T": 8338889,
+          "overdueamountmaxdatemonth_365T": 11099313,
+          "overdueamountmaxdateyear_2T": 11099313,
+          "overdueamountmaxdateyear_994T": 8338889,
+          "periodicityofpmts_1102L": 9321800,
+          "periodicityofpmts_837L": 12195183,
+          "prolongationcount_1120L": 12992721,
+          "prolongationcount_599L": 13320809,
+          "purposeofcred_426M": 0,
+          "purposeofcred_874M": 0,
+          "refreshdate_3813885D": 4027213,
+          "residualamount_488A": 12647606,
+          "residualamount_856A": 12297637,
+          "subjectrole_182M": 0,
+          "subjectrole_93M": 0,
+          "totalamount_6A": 8872744,
+          "totalamount_996A": 12162812,
+          "totaldebtoverduevalue_178A": 12240561,
+          "totaldebtoverduevalue_718A": 12289321,
+          "totaloutstanddebtvalue_39A": 12240561,
+          "totaloutstanddebtvalue_668A": 12289321
+        }
+      },
+      "credit_bureau_a_2": {
+        "rows": 148356208,
+        "hash_sum": "1368419840551437428089674660",
+        "schema": {
+          "case_id": "BIGINT",
+          "collater_typofvalofguarant_298M": "VARCHAR",
+          "collater_typofvalofguarant_407M": "VARCHAR",
+          "collater_valueofguarantee_1124L": "DOUBLE",
+          "collater_valueofguarantee_876L": "DOUBLE",
+          "collaterals_typeofguarante_359M": "VARCHAR",
+          "collaterals_typeofguarante_669M": "VARCHAR",
+          "num_group1": "BIGINT",
+          "num_group2": "BIGINT",
+          "pmts_dpd_1073P": "DOUBLE",
+          "pmts_dpd_303P": "DOUBLE",
+          "pmts_month_158T": "DOUBLE",
+          "pmts_month_706T": "DOUBLE",
+          "pmts_overdue_1140A": "DOUBLE",
+          "pmts_overdue_1152A": "DOUBLE",
+          "pmts_year_1139T": "DOUBLE",
+          "pmts_year_507T": "DOUBLE",
+          "subjectroles_name_541M": "VARCHAR",
+          "subjectroles_name_838M": "VARCHAR"
+        },
+        "null_counts": {
+          "case_id": 0,
+          "collater_typofvalofguarant_298M": 0,
+          "collater_typofvalofguarant_407M": 0,
+          "collater_valueofguarantee_1124L": 146032045,
+          "collater_valueofguarantee_876L": 143076365,
+          "collaterals_typeofguarante_359M": 0,
+          "collaterals_typeofguarante_669M": 0,
+          "num_group1": 0,
+          "num_group2": 0,
+          "pmts_dpd_1073P": 118956842,
+          "pmts_dpd_303P": 91148960,
+          "pmts_month_158T": 92854396,
+          "pmts_month_706T": 26754580,
+          "pmts_overdue_1140A": 118849432,
+          "pmts_overdue_1152A": 91083014,
+          "pmts_year_1139T": 92854396,
+          "pmts_year_507T": 26754580,
+          "subjectroles_name_541M": 0,
+          "subjectroles_name_838M": 0
+        }
+      },
+      "credit_bureau_b_2": {
+        "rows": 956328,
+        "hash_sum": "8816735516381207040531192",
+        "schema": {
+          "case_id": "BIGINT",
+          "num_group1": "BIGINT",
+          "num_group2": "BIGINT",
+          "pmts_date_1107D": "VARCHAR",
+          "pmts_dpdvalue_108P": "DOUBLE",
+          "pmts_pmtsoverdue_635A": "DOUBLE"
+        },
+        "null_counts": {
+          "case_id": 0,
+          "num_group1": 0,
+          "num_group2": 0,
+          "pmts_date_1107D": 0,
+          "pmts_dpdvalue_108P": 3449,
+          "pmts_pmtsoverdue_635A": 3449
+        }
+      },
+      "seconds": 20.0,
+      "peak_uss_gb": 0.457,
+      "peak_spill_mb": 0.0
+    },
+    "p2_silver_r1": {
+      "rows": 1297556,
+      "seconds": 124.0,
+      "peak_uss_gb": 1.289,
+      "peak_spill_mb": 0.0
+    },
+    "p2_bronze_r1": {
+      "rows": 1297556,
+      "seconds": 122.3,
+      "peak_uss_gb": 1.092,
+      "peak_spill_mb": 0.0
+    },
+    "p2_silver_r2": {
+      "rows": 1297556,
+      "seconds": 123.8,
+      "peak_uss_gb": 1.302,
+      "peak_spill_mb": 0.0
+    },
+    "p2_bronze_r2": {
+      "rows": 1297556,
+      "seconds": 116.4,
+      "peak_uss_gb": 1.11,
+      "peak_spill_mb": 0.0
+    },
+    "d01_silver_r1": {
+      "rows": 1297556,
+      "seconds": 13.4,
+      "peak_uss_gb": 1.768,
+      "peak_spill_mb": 924.0
+    },
+    "d01_bronze_r1": {
+      "rows": 1297556,
+      "seconds": 11.9,
+      "peak_uss_gb": 1.731,
+      "peak_spill_mb": 677.4
+    },
+    "d01_silver_r2": {
+      "rows": 1297556,
+      "seconds": 14.6,
+      "peak_uss_gb": 1.761,
+      "peak_spill_mb": 915.0
+    },
+    "d01_bronze_r2": {
+      "rows": 1297556,
+      "seconds": 11.5,
+      "peak_uss_gb": 1.742,
+      "peak_spill_mb": 703.0
+    },
+    "comp106_matrix_r1": {
+      "columns": 106,
+      "read_seconds": {
+        "train_fit": 2.35,
+        "train_stop": 0.7,
+        "validation": 0.8
+      },
+      "total_read_seconds": 3.85,
+      "casts": {},
+      "seconds": 30.9,
+      "peak_uss_gb": 1.192,
+      "peak_spill_mb": 0.0
+    },
+    "comp106_view_r1": {
+      "columns": 106,
+      "read_seconds": {
+        "train_fit": 11.29,
+        "train_stop": 2.04,
+        "validation": 1.82
+      },
+      "total_read_seconds": 15.15,
+      "casts": {
+        "d01_applprev_record_count": "BIGINT->FLOAT",
+        "d01_applprev_annuity_853A_nonnull_count": "BIGINT->FLOAT",
+        "d01_applprev_annuity_853A_sum": "DOUBLE->FLOAT",
+        "d01_applprev_annuity_853A_avg": "DOUBLE->FLOAT",
+        "d01_applprev_annuity_853A_min": "DOUBLE->FLOAT",
+        "d01_applprev_annuity_853A_max": "DOUBLE->FLOAT",
+        "d01_applprev_credamount_590A_nonnull_count": "BIGINT->FLOAT",
+        "d01_applprev_credamount_590A_sum": "DOUBLE->FLOAT",
+        "d01_applprev_credamount_590A_avg": "DOUBLE->FLOAT",
+        "d01_applprev_credamount_590A_min": "DOUBLE->FLOAT",
+        "d01_applprev_credamount_590A_max": "DOUBLE->FLOAT",
+        "d01_applprev_currdebt_94A_nonnull_count": "BIGINT->FLOAT",
+        "d01_applprev_currdebt_94A_sum": "DOUBLE->FLOAT",
+        "d01_applprev_currdebt_94A_avg": "DOUBLE->FLOAT",
+        "d01_applprev_currdebt_94A_min": "DOUBLE->FLOAT",
+        "d01_applprev_currdebt_94A_max": "DOUBLE->FLOAT",
+        "d01_applprev_actualdpd_943P_nonnull_count": "BIGINT->FLOAT",
+        "d01_applprev_actualdpd_943P_sum": "DOUBLE->FLOAT",
+        "d01_applprev_actualdpd_943P_avg": "DOUBLE->FLOAT",
+        "d01_applprev_actualdpd_943P_min": "DOUBLE->FLOAT",
+        "d01_applprev_actualdpd_943P_max": "DOUBLE->FLOAT",
+        "bureau_total_queries": "DOUBLE->FLOAT",
+        "bureau_queries_past_30d": "DOUBLE->FLOAT",
+        "bureau_risk_score": "DOUBLE->FLOAT",
+        "applicant_age": "BIGINT->FLOAT",
+        "main_monthly_income": "DOUBLE->FLOAT",
+        "requested_credit_amount": "DOUBLE->FLOAT",
+        "requested_annuity": "DOUBLE->FLOAT",
+        "debt_service_ratio": "DOUBLE->FLOAT",
+        "credit_to_income_ratio": "DOUBLE->FLOAT",
+        "cbb_record_count": "BIGINT->FLOAT",
+        "cbb_active_credit_amount_max": "DOUBLE->FLOAT",
+        "cbb_active_limit_observed_count": "BIGINT->FLOAT",
+        "cbb_active_credit_limit_max": "DOUBLE->FLOAT",
+        "cbb_closed_credit_limit_max": "DOUBLE->FLOAT",
+        "cbb_outstanding_debt_max": "DOUBLE->FLOAT",
+        "cbb_unpaid_debt_max": "DOUBLE->FLOAT",
+        "cbb_active_residual_amount_max": "DOUBLE->FLOAT",
+        "cbb_active_guaranteed_residual_max": "DOUBLE->FLOAT",
+        "cbb_active_instalment_mean": "DOUBLE->FLOAT",
+        "cbb_active_instalment_max": "DOUBLE->FLOAT",
+        "cbb_closed_secured_instalment_mean": "DOUBLE->FLOAT",
+        "cbb_active_secured_total_amount_max": "DOUBLE->FLOAT",
+        "cbb_closed_secured_total_amount_max": "DOUBLE->FLOAT",
+        "cbb_active_overdue_amount_max": "DOUBLE->FLOAT",
+        "cbb_reported_credit_quantity_max": "DOUBLE->FLOAT",
+        "cbb_reported_closed_credit_quantity_max": "DOUBLE->FLOAT",
+        "cbb_contract_status_distinct_count": "BIGINT->FLOAT",
+        "cbb_active_credit_purpose_distinct_count": "BIGINT->FLOAT",
+        "cba_record_count": "BIGINT->FLOAT",
+        "cba_active_limit_observed_count": "BIGINT->FLOAT",
+        "cba_closed_limit_observed_count": "BIGINT->FLOAT",
+        "cba_active_credit_limit_max": "DOUBLE->FLOAT",
+        "cba_closed_credit_limit_max": "DOUBLE->FLOAT",
+        "cba_active_total_amount_max": "DOUBLE->FLOAT",
+        "cba_closed_total_amount_max": "DOUBLE->FLOAT",
+        "cba_active_outstanding_max": "DOUBLE->FLOAT",
+        "cba_closed_outstanding_max": "DOUBLE->FLOAT",
+        "cba_active_overdue_max": "DOUBLE->FLOAT",
+        "cba_closed_overdue_max": "DOUBLE->FLOAT",
+        "cba_active_monthly_instalment_mean": "DOUBLE->FLOAT",
+        "cba_active_monthly_instalment_max": "DOUBLE->FLOAT",
+        "cba_closed_monthly_instalment_mean": "DOUBLE->FLOAT",
+        "cba_contract_status_distinct_count": "BIGINT->FLOAT",
+        "cba_closed_status_distinct_count": "BIGINT->FLOAT",
+        "cba_active_credit_purpose_distinct_count": "BIGINT->FLOAT",
+        "cba_closed_credit_purpose_distinct_count": "BIGINT->FLOAT",
+        "person_record_count": "BIGINT->FLOAT",
+        "person_main_income_mean": "DOUBLE->FLOAT",
+        "person_applicant_children_max": "DOUBLE->FLOAT",
+        "person_contact_role_nunique": "BIGINT->FLOAT",
+        "person_relationship_415_nunique": "BIGINT->FLOAT",
+        "person_education_nunique": "BIGINT->FLOAT",
+        "person_reference_contact_observed_count": "BIGINT->FLOAT",
+        "person_remitter_observed_count": "BIGINT->FLOAT",
+        "person_main_income_missing_ratio": "DOUBLE->FLOAT",
+        "static_cross_sell_flag": "DOUBLE->FLOAT",
+        "debitcard_record_count": "BIGINT->FLOAT",
+        "debitcard_avg_balance_180d_mean": "DOUBLE->FLOAT",
+        "debitcard_avg_balance_180d_max": "DOUBLE->FLOAT",
+        "debitcard_turnover_30d_mean": "DOUBLE->FLOAT",
+        "debitcard_turnover_30d_max": "DOUBLE->FLOAT",
+        "debitcard_turnover_180d_mean": "DOUBLE->FLOAT",
+        "debitcard_turnover_180d_max": "DOUBLE->FLOAT",
+        "deposit_record_count": "BIGINT->FLOAT",
+        "deposit_amount_sum": "DOUBLE->FLOAT",
+        "deposit_amount_max": "DOUBLE->FLOAT",
+        "ratio_overdue_to_credit_limit": "DOUBLE->FLOAT",
+        "ratio_query_intensity_30d": "DOUBLE->FLOAT",
+        "ratio_avg_balance_to_annuity": "DOUBLE->FLOAT",
+        "pit_applprev_applications_30d": "BIGINT->FLOAT"
+      },
+      "seconds": 27.4,
+      "peak_uss_gb": 1.878,
+      "peak_spill_mb": 104.8
+    },
+    "comp106_view_r2": {
+      "columns": 106,
+      "read_seconds": {
+        "train_fit": 8.23,
+        "train_stop": 2.63,
+        "validation": 2.04
+      },
+      "total_read_seconds": 12.9,
+      "casts": {
+        "d01_applprev_record_count": "BIGINT->FLOAT",
+        "d01_applprev_annuity_853A_nonnull_count": "BIGINT->FLOAT",
+        "d01_applprev_annuity_853A_sum": "DOUBLE->FLOAT",
+        "d01_applprev_annuity_853A_avg": "DOUBLE->FLOAT",
+        "d01_applprev_annuity_853A_min": "DOUBLE->FLOAT",
+        "d01_applprev_annuity_853A_max": "DOUBLE->FLOAT",
+        "d01_applprev_credamount_590A_nonnull_count": "BIGINT->FLOAT",
+        "d01_applprev_credamount_590A_sum": "DOUBLE->FLOAT",
+        "d01_applprev_credamount_590A_avg": "DOUBLE->FLOAT",
+        "d01_applprev_credamount_590A_min": "DOUBLE->FLOAT",
+        "d01_applprev_credamount_590A_max": "DOUBLE->FLOAT",
+        "d01_applprev_currdebt_94A_nonnull_count": "BIGINT->FLOAT",
+        "d01_applprev_currdebt_94A_sum": "DOUBLE->FLOAT",
+        "d01_applprev_currdebt_94A_avg": "DOUBLE->FLOAT",
+        "d01_applprev_currdebt_94A_min": "DOUBLE->FLOAT",
+        "d01_applprev_currdebt_94A_max": "DOUBLE->FLOAT",
+        "d01_applprev_actualdpd_943P_nonnull_count": "BIGINT->FLOAT",
+        "d01_applprev_actualdpd_943P_sum": "DOUBLE->FLOAT",
+        "d01_applprev_actualdpd_943P_avg": "DOUBLE->FLOAT",
+        "d01_applprev_actualdpd_943P_min": "DOUBLE->FLOAT",
+        "d01_applprev_actualdpd_943P_max": "DOUBLE->FLOAT",
+        "bureau_total_queries": "DOUBLE->FLOAT",
+        "bureau_queries_past_30d": "DOUBLE->FLOAT",
+        "bureau_risk_score": "DOUBLE->FLOAT",
+        "applicant_age": "BIGINT->FLOAT",
+        "main_monthly_income": "DOUBLE->FLOAT",
+        "requested_credit_amount": "DOUBLE->FLOAT",
+        "requested_annuity": "DOUBLE->FLOAT",
+        "debt_service_ratio": "DOUBLE->FLOAT",
+        "credit_to_income_ratio": "DOUBLE->FLOAT",
+        "cbb_record_count": "BIGINT->FLOAT",
+        "cbb_active_credit_amount_max": "DOUBLE->FLOAT",
+        "cbb_active_limit_observed_count": "BIGINT->FLOAT",
+        "cbb_active_credit_limit_max": "DOUBLE->FLOAT",
+        "cbb_closed_credit_limit_max": "DOUBLE->FLOAT",
+        "cbb_outstanding_debt_max": "DOUBLE->FLOAT",
+        "cbb_unpaid_debt_max": "DOUBLE->FLOAT",
+        "cbb_active_residual_amount_max": "DOUBLE->FLOAT",
+        "cbb_active_guaranteed_residual_max": "DOUBLE->FLOAT",
+        "cbb_active_instalment_mean": "DOUBLE->FLOAT",
+        "cbb_active_instalment_max": "DOUBLE->FLOAT",
+        "cbb_closed_secured_instalment_mean": "DOUBLE->FLOAT",
+        "cbb_active_secured_total_amount_max": "DOUBLE->FLOAT",
+        "cbb_closed_secured_total_amount_max": "DOUBLE->FLOAT",
+        "cbb_active_overdue_amount_max": "DOUBLE->FLOAT",
+        "cbb_reported_credit_quantity_max": "DOUBLE->FLOAT",
+        "cbb_reported_closed_credit_quantity_max": "DOUBLE->FLOAT",
+        "cbb_contract_status_distinct_count": "BIGINT->FLOAT",
+        "cbb_active_credit_purpose_distinct_count": "BIGINT->FLOAT",
+        "cba_record_count": "BIGINT->FLOAT",
+        "cba_active_limit_observed_count": "BIGINT->FLOAT",
+        "cba_closed_limit_observed_count": "BIGINT->FLOAT",
+        "cba_active_credit_limit_max": "DOUBLE->FLOAT",
+        "cba_closed_credit_limit_max": "DOUBLE->FLOAT",
+        "cba_active_total_amount_max": "DOUBLE->FLOAT",
+        "cba_closed_total_amount_max": "DOUBLE->FLOAT",
+        "cba_active_outstanding_max": "DOUBLE->FLOAT",
+        "cba_closed_outstanding_max": "DOUBLE->FLOAT",
+        "cba_active_overdue_max": "DOUBLE->FLOAT",
+        "cba_closed_overdue_max": "DOUBLE->FLOAT",
+        "cba_active_monthly_instalment_mean": "DOUBLE->FLOAT",
+        "cba_active_monthly_instalment_max": "DOUBLE->FLOAT",
+        "cba_closed_monthly_instalment_mean": "DOUBLE->FLOAT",
+        "cba_contract_status_distinct_count": "BIGINT->FLOAT",
+        "cba_closed_status_distinct_count": "BIGINT->FLOAT",
+        "cba_active_credit_purpose_distinct_count": "BIGINT->FLOAT",
+        "cba_closed_credit_purpose_distinct_count": "BIGINT->FLOAT",
+        "person_record_count": "BIGINT->FLOAT",
+        "person_main_income_mean": "DOUBLE->FLOAT",
+        "person_applicant_children_max": "DOUBLE->FLOAT",
+        "person_contact_role_nunique": "BIGINT->FLOAT",
+        "person_relationship_415_nunique": "BIGINT->FLOAT",
+        "person_education_nunique": "BIGINT->FLOAT",
+        "person_reference_contact_observed_count": "BIGINT->FLOAT",
+        "person_remitter_observed_count": "BIGINT->FLOAT",
+        "person_main_income_missing_ratio": "DOUBLE->FLOAT",
+        "static_cross_sell_flag": "DOUBLE->FLOAT",
+        "debitcard_record_count": "BIGINT->FLOAT",
+        "debitcard_avg_balance_180d_mean": "DOUBLE->FLOAT",
+        "debitcard_avg_balance_180d_max": "DOUBLE->FLOAT",
+        "debitcard_turnover_30d_mean": "DOUBLE->FLOAT",
+        "debitcard_turnover_30d_max": "DOUBLE->FLOAT",
+        "debitcard_turnover_180d_mean": "DOUBLE->FLOAT",
+        "debitcard_turnover_180d_max": "DOUBLE->FLOAT",
+        "deposit_record_count": "BIGINT->FLOAT",
+        "deposit_amount_sum": "DOUBLE->FLOAT",
+        "deposit_amount_max": "DOUBLE->FLOAT",
+        "ratio_overdue_to_credit_limit": "DOUBLE->FLOAT",
+        "ratio_query_intensity_30d": "DOUBLE->FLOAT",
+        "ratio_avg_balance_to_annuity": "DOUBLE->FLOAT",
+        "pit_applprev_applications_30d": "BIGINT->FLOAT"
+      },
+      "seconds": 29.3,
+      "peak_uss_gb": 1.874,
+      "peak_spill_mb": 56.7
+    },
+    "comp106_matrix_r2": {
+      "columns": 106,
+      "read_seconds": {
+        "train_fit": 1.46,
+        "train_stop": 0.45,
+        "validation": 0.41
+      },
+      "total_read_seconds": 2.32,
+      "casts": {},
+      "seconds": 8.6,
+      "peak_uss_gb": 1.154,
+      "peak_spill_mb": 0.0
+    },
+    "applprev_silver": {
+      "rows": 5153192,
+      "extract_seconds": 4.1,
+      "write_seconds": 2.8,
+      "artifact_mb": 51.8,
+      "seconds": 9.4,
+      "peak_uss_gb": 1.767,
+      "peak_spill_mb": 0.0
+    },
+    "applprev_bronze": {
+      "rows": 5153192,
+      "extract_seconds": 4.4,
+      "write_seconds": 2.9,
+      "artifact_mb": 51.8,
+      "seconds": 9.7,
+      "peak_uss_gb": 1.795,
+      "peak_spill_mb": 0.0
+    },
+    "read_applprev": {
+      "first_read_seconds": 0.16,
+      "second_read_seconds": 0.21,
+      "rows": 5153192,
+      "seconds": 0.4,
+      "peak_uss_gb": 1.105,
+      "peak_spill_mb": 0.0
+    },
+    "cba_silver": {
+      "rows": 7377269,
+      "static_rows": 1297556,
+      "audit": {
+        "nodes_total": 7690830,
+        "nodes_active": 2319097,
+        "nodes_closed": 5371733,
+        "closed_nodes_with_post_t0_repayment": 0,
+        "nodes_with_start_ge_t0": 0,
+        "nodes_d2_not_before_t0": 0,
+        "nodes_matched_d1_d2": 7360796,
+        "d1_rows_raw": 13347902,
+        "d1_duplicate_rows": 0,
+        "closed_slots_post_t0_repayment_dropped": 29526,
+        "closed_slots_post_t0_start_dropped": 2434
+      },
+      "extract_seconds": 122.0,
+      "write_seconds": 4.5,
+      "artifact_mb": 103.8,
+      "seconds": 129.7,
+      "peak_uss_gb": 1.667,
+      "peak_spill_mb": 0.0
+    },
+    "cba_bronze": {
+      "rows": 7377269,
+      "static_rows": 1297556,
+      "audit": {
+        "nodes_total": 7690830,
+        "nodes_active": 2319097,
+        "nodes_closed": 5371733,
+        "closed_nodes_with_post_t0_repayment": 0,
+        "nodes_with_start_ge_t0": 0,
+        "nodes_d2_not_before_t0": 0,
+        "nodes_matched_d1_d2": 7360796,
+        "d1_rows_raw": 13347902,
+        "d1_duplicate_rows": 0,
+        "closed_slots_post_t0_repayment_dropped": 29526,
+        "closed_slots_post_t0_start_dropped": 2434
+      },
+      "extract_seconds": 107.1,
+      "write_seconds": 4.3,
+      "artifact_mb": 103.7,
+      "seconds": 114.2,
+      "peak_uss_gb": 1.517,
+      "peak_spill_mb": 0.0
+    },
+    "read_cba": {
+      "first_read_seconds": 0.44,
+      "second_read_seconds": 0.53,
+      "rows": 7377269,
+      "seconds": 1.0,
+      "peak_uss_gb": 1.89,
+      "peak_spill_mb": 0.0
+    },
+    "d01_silver_t1": {
+      "rows": 1297556,
+      "seconds": 22.8,
+      "peak_uss_gb": 1.723,
+      "peak_spill_mb": 850.4
+    },
+    "d01_bronze_t1": {
+      "rows": 1297556,
+      "seconds": 19.7,
+      "peak_uss_gb": 1.747,
+      "peak_spill_mb": 637.6
+    },
+    "bundle_web_proto_b": {
+      "rows": 226794,
+      "features": 130,
+      "categorical_features": 9,
+      "max_abs_diff": {
+        "raw": 0.0,
+        "calibrated": 0.0
+      },
+      "bundle_manifest_sha256": "d38be9e923d2af1f7d6db9d14ee03348adfe355ca82593ef9efa6d4d00bfc9ed",
+      "input_sha256": {
+        "model": "9bfdf79830cf1430193b277c90830ad61ea7082e02e9be7cf1448876b0b0b9ec",
+        "calibrator": "005fbfbb830719c66ad7ae55fda9130a4235d61bc1a8e4d9f7f617cba1c610c1",
+        "predictions": "df2a837cd8f7e311f20d9a5e2aeca2ef2657b252dc2da7816d6bc89014de6298",
+        "vocabulary": "03c1387519bcbc9cb7f3ad87412fe5bc4f79ef32bcfdc5480b0f0bed94309fc1",
+        "matrix": "af89a3da68455aaa3ddc64091e4763caf5346307335a1e29dc7396447c85db7f"
+      },
+      "seconds": 19.9,
+      "peak_uss_gb": 0.86,
+      "peak_spill_mb": 0.0
+    }
+  },
+  "source_rows_identical": {
+    "applprev_1": {
+      "rows": true,
+      "hash_sum": true,
+      "schema": true,
+      "null_counts": true
+    },
+    "credit_bureau_a_1": {
+      "rows": true,
+      "hash_sum": true,
+      "schema": true,
+      "null_counts": true
+    },
+    "credit_bureau_a_2": {
+      "rows": true,
+      "hash_sum": true,
+      "schema": true,
+      "null_counts": true
+    },
+    "credit_bureau_b_2": {
+      "rows": true,
+      "hash_sum": true,
+      "schema": true,
+      "null_counts": true
+    }
+  },
+  "equivalence": {
+    "p2_bronze_vs_silver": {
+      "rows": [
+        1297556,
+        1297556
+      ],
+      "columns": 35,
+      "schema_equal": true,
+      "identical": true,
+      "null_total": [
+        14227446,
+        14227446
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {}
+    },
+    "p2_silver_repeat_control": {
+      "rows": [
+        1297556,
+        1297556
+      ],
+      "columns": 35,
+      "schema_equal": true,
+      "identical": true,
+      "null_total": [
+        14227446,
+        14227446
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {}
+    },
+    "p2_bronze_repeat_control": {
+      "rows": [
+        1297556,
+        1297556
+      ],
+      "columns": 35,
+      "schema_equal": true,
+      "identical": true,
+      "null_total": [
+        14227446,
+        14227446
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {}
+    },
+    "applprev_t0_bronze_vs_silver": {
+      "rows": [
+        5153192,
+        5153192
+      ],
+      "columns": 18,
+      "schema_equal": true,
+      "identical": true,
+      "null_total": [
+        7780868,
+        7780868
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {}
+    },
+    "cba_contract_t0_bronze_vs_silver": {
+      "rows": [
+        7377269,
+        7377269
+      ],
+      "columns": 18,
+      "schema_equal": true,
+      "identical": true,
+      "null_total": [
+        17480665,
+        17480665
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {}
+    },
+    "cba_static_t0_bronze_vs_silver": {
+      "rows": [
+        1297556,
+        1297556
+      ],
+      "columns": 10,
+      "schema_equal": true,
+      "identical": true,
+      "null_total": [
+        2589299,
+        2589299
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {}
+    },
+    "d01_train_fit_bronze_vs_silver": {
+      "rows": [
+        828906,
+        828906
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": false,
+      "null_total": [
+        3275792,
+        3275792
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {
+        "d01_applprev_annuity_853A_sum": 15,
+        "d01_applprev_annuity_853A_avg": 14,
+        "d01_applprev_credamount_590A_sum": 1,
+        "d01_applprev_credamount_590A_avg": 1
+      },
+      "max_rel_diff": {
+        "d01_applprev_annuity_853A_sum": 2.2627623570008663e-16,
+        "d01_applprev_annuity_853A_avg": 2.379414006845608e-16,
+        "d01_applprev_credamount_590A_sum": 1.1790450285985592e-16,
+        "d01_applprev_credamount_590A_avg": 2.0633288000474787e-16
+      }
+    },
+    "comp106_train_fit_view_vs_matrix": {
+      "rows": [
+        828906,
+        828906
+      ],
+      "columns": 107,
+      "schema_equal": true,
+      "identical": true,
+      "null_total": [
+        32473127,
+        32473127
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {}
+    },
+    "d01_train_fit_float32_bronze_vs_silver": {
+      "rows": [
+        828906,
+        828906
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": true,
+      "null_total": [
+        3275792,
+        3275792
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {}
+    },
+    "d01_train_fit_1thread_bronze_vs_silver": {
+      "rows": [
+        828906,
+        828906
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": false,
+      "null_total": [
+        3275792,
+        3275792
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {
+        "d01_applprev_annuity_853A_sum": 8,
+        "d01_applprev_annuity_853A_avg": 7
+      },
+      "max_rel_diff": {
+        "d01_applprev_annuity_853A_sum": 2.917946362645347e-16,
+        "d01_applprev_annuity_853A_avg": 4.3769195439680215e-16
+      }
+    },
+    "d01_train_fit_silver_repeat_control": {
+      "rows": [
+        828906,
+        828906
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": false,
+      "null_total": [
+        3275792,
+        3275792
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {
+        "d01_applprev_annuity_853A_sum": 15,
+        "d01_applprev_annuity_853A_avg": 14,
+        "d01_applprev_credamount_590A_sum": 1,
+        "d01_applprev_credamount_590A_avg": 1
+      },
+      "max_rel_diff": {
+        "d01_applprev_annuity_853A_sum": 2.2627623570008663e-16,
+        "d01_applprev_annuity_853A_avg": 2.379414006845608e-16,
+        "d01_applprev_credamount_590A_sum": 1.1790450285985592e-16,
+        "d01_applprev_credamount_590A_avg": 2.0633288000474787e-16
+      }
+    },
+    "d01_train_fit_bronze_vs_gold_release": {
+      "rows": [
+        828906,
+        828906
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": false,
+      "null_total": [
+        3275792,
+        3275792
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {
+        "d01_applprev_annuity_853A_sum": 18,
+        "d01_applprev_annuity_853A_avg": 15
+      },
+      "max_rel_diff": {
+        "d01_applprev_annuity_853A_sum": 2.190972745285578e-16,
+        "d01_applprev_annuity_853A_avg": 2.9651105002081357e-16
+      }
+    },
+    "d01_train_stop_bronze_vs_silver": {
+      "rows": [
+        241856,
+        241856
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": false,
+      "null_total": [
+        941060,
+        941060
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {
+        "d01_applprev_annuity_853A_sum": 10,
+        "d01_applprev_annuity_853A_avg": 9
+      },
+      "max_rel_diff": {
+        "d01_applprev_annuity_853A_sum": 2.1870015805321729e-16,
+        "d01_applprev_annuity_853A_avg": 1.7710110902215911e-16
+      }
+    },
+    "comp106_train_stop_view_vs_matrix": {
+      "rows": [
+        241856,
+        241856
+      ],
+      "columns": 107,
+      "schema_equal": true,
+      "identical": true,
+      "null_total": [
+        8880331,
+        8880331
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {}
+    },
+    "d01_train_stop_float32_bronze_vs_silver": {
+      "rows": [
+        241856,
+        241856
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": true,
+      "null_total": [
+        941060,
+        941060
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {}
+    },
+    "d01_train_stop_1thread_bronze_vs_silver": {
+      "rows": [
+        241856,
+        241856
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": false,
+      "null_total": [
+        941060,
+        941060
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {
+        "d01_applprev_annuity_853A_sum": 4,
+        "d01_applprev_annuity_853A_avg": 4
+      },
+      "max_rel_diff": {
+        "d01_applprev_annuity_853A_sum": 1.7949992387203587e-16,
+        "d01_applprev_annuity_853A_avg": 1.5853362058426053e-16
+      }
+    },
+    "d01_train_stop_silver_repeat_control": {
+      "rows": [
+        241856,
+        241856
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": false,
+      "null_total": [
+        941060,
+        941060
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {
+        "d01_applprev_annuity_853A_sum": 4,
+        "d01_applprev_annuity_853A_avg": 3
+      },
+      "max_rel_diff": {
+        "d01_applprev_annuity_853A_sum": 3.242463094032381e-16,
+        "d01_applprev_annuity_853A_avg": 2.4318473205242855e-16
+      }
+    },
+    "d01_train_stop_bronze_vs_gold_release": {
+      "rows": [
+        241856,
+        241856
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": false,
+      "null_total": [
+        941060,
+        941060
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {
+        "d01_applprev_annuity_853A_sum": 10,
+        "d01_applprev_annuity_853A_avg": 10
+      },
+      "max_rel_diff": {
+        "d01_applprev_annuity_853A_sum": 2.1870015805321729e-16,
+        "d01_applprev_annuity_853A_avg": 1.7710110902215911e-16
+      }
+    },
+    "d01_validation_bronze_vs_silver": {
+      "rows": [
+        226794,
+        226794
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": false,
+      "null_total": [
+        702680,
+        702680
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {
+        "d01_applprev_annuity_853A_sum": 7,
+        "d01_applprev_annuity_853A_avg": 7,
+        "d01_applprev_credamount_590A_sum": 2,
+        "d01_applprev_credamount_590A_avg": 1
+      },
+      "max_rel_diff": {
+        "d01_applprev_annuity_853A_sum": 3.248398373871332e-16,
+        "d01_applprev_annuity_853A_avg": 3.8574730689722063e-16,
+        "d01_applprev_credamount_590A_sum": 1.5327510237657689e-16,
+        "d01_applprev_credamount_590A_avg": 1.4765093650492664e-16
+      }
+    },
+    "comp106_validation_view_vs_matrix": {
+      "rows": [
+        226794,
+        226794
+      ],
+      "columns": 107,
+      "schema_equal": true,
+      "identical": true,
+      "null_total": [
+        8105975,
+        8105975
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {}
+    },
+    "d01_validation_float32_bronze_vs_silver": {
+      "rows": [
+        226794,
+        226794
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": true,
+      "null_total": [
+        702680,
+        702680
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {}
+    },
+    "d01_validation_1thread_bronze_vs_silver": {
+      "rows": [
+        226794,
+        226794
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": false,
+      "null_total": [
+        702680,
+        702680
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {
+        "d01_applprev_annuity_853A_sum": 2,
+        "d01_applprev_annuity_853A_avg": 2,
+        "d01_applprev_credamount_590A_sum": 2,
+        "d01_applprev_credamount_590A_avg": 1
+      },
+      "max_rel_diff": {
+        "d01_applprev_annuity_853A_sum": 1.3751677605166975e-16,
+        "d01_applprev_annuity_853A_avg": 1.7239169271363388e-16,
+        "d01_applprev_credamount_590A_sum": 1.5327510237657689e-16,
+        "d01_applprev_credamount_590A_avg": 1.4765093650492664e-16
+      }
+    },
+    "d01_validation_silver_repeat_control": {
+      "rows": [
+        226794,
+        226794
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": false,
+      "null_total": [
+        702680,
+        702680
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {
+        "d01_applprev_annuity_853A_sum": 4,
+        "d01_applprev_annuity_853A_avg": 4
+      },
+      "max_rel_diff": {
+        "d01_applprev_annuity_853A_sum": 2.1091932134114031e-16,
+        "d01_applprev_annuity_853A_avg": 2.5319020733882964e-16
+      }
+    },
+    "d01_validation_bronze_vs_gold_release": {
+      "rows": [
+        226794,
+        226794
+      ],
+      "columns": 23,
+      "schema_equal": true,
+      "identical": false,
+      "null_total": [
+        702680,
+        702680
+      ],
+      "null_counts_differ": {},
+      "unmatched_keys": 0,
+      "mismatched_values": {
+        "d01_applprev_annuity_853A_sum": 5,
+        "d01_applprev_annuity_853A_avg": 5,
+        "d01_applprev_credamount_590A_sum": 2,
+        "d01_applprev_credamount_590A_avg": 1
+      },
+      "max_rel_diff": {
+        "d01_applprev_annuity_853A_sum": 2.1091932134114031e-16,
+        "d01_applprev_annuity_853A_avg": 2.531902073388296e-16,
+        "d01_applprev_credamount_590A_sum": 1.5327510237657689e-16,
+        "d01_applprev_credamount_590A_avg": 1.4765093650492664e-16
+      }
+    }
+  }
+}

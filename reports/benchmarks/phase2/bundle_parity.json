@@ -1,0 +1,20 @@
+{
+  "rows": 226794,
+  "features": 130,
+  "categorical_features": 9,
+  "max_abs_diff": {
+    "raw": 0.0,
+    "calibrated": 0.0
+  },
+  "bundle_manifest_sha256": "d38be9e923d2af1f7d6db9d14ee03348adfe355ca82593ef9efa6d4d00bfc9ed",
+  "input_sha256": {
+    "model": "9bfdf79830cf1430193b277c90830ad61ea7082e02e9be7cf1448876b0b0b9ec",
+    "calibrator": "005fbfbb830719c66ad7ae55fda9130a4235d61bc1a8e4d9f7f617cba1c610c1",
+    "predictions": "df2a837cd8f7e311f20d9a5e2aeca2ef2657b252dc2da7816d6bc89014de6298",
+    "vocabulary": "03c1387519bcbc9cb7f3ad87412fe5bc4f79ef32bcfdc5480b0f0bed94309fc1",
+    "matrix": "af89a3da68455aaa3ddc64091e4763caf5346307335a1e29dc7396447c85db7f"
+  },
+  "seconds": 19.9,
+  "peak_uss_gb": 0.86,
+  "peak_spill_mb": 0.0
+}
