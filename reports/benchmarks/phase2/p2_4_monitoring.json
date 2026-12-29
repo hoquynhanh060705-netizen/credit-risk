@@ -1,0 +1,183 @@
+{
+  "schema_version": "P2.4-monitoring-v1",
+  "generated_at_utc": "2026-12-29T12:39:10.766736+00:00",
+  "test_rows": 0,
+  "scope": "NON_TEST_OFFLINE_BACKTEST",
+  "allowed_splits": [
+    "TRAIN_STOP",
+    "VALIDATION"
+  ],
+  "label_lag_policy": "CONTROLLED_HISTORICAL_RELEASE_NO_ASSUMED_DELAY",
+  "pit_caveat": "comp_106 excludes UNRESOLVED18; static historical snapshot caveats remain per R-P0-02",
+  "prediction_manifest_bundle_sha256": "9e1abaaa4097b74968e1ed7ea8bcf668c4b462276bebf5577681f3c4b83a392c",
+  "cohort_release_id": "FREL_20261229_p1_3",
+  "data_quality": {
+    "ref_rows": 241856,
+    "cur_rows": 226794,
+    "n_features": 106,
+    "cur_nonfinite_columns": {},
+    "max_abs_missing_rate_delta": 0.062731,
+    "worst_missing_delta_feature": "employment_length"
+  },
+  "feature_drift_summary": {
+    "severity_counts": {
+      "OK": 99,
+      "WARNING": 0,
+      "CRITICAL": 0,
+      "NOT_MONITORED": 7
+    },
+    "mean_psi": 0.010859,
+    "max_psi": 0.051959,
+    "top_10_drift": [
+      {
+        "feature": "static_credit_type",
+        "group": "d07_static_app",
+        "strategy": "CATEGORICAL",
+        "status": "MONITORED",
+        "psi": 0.051959001622123815,
+        "severity": "OK"
+      },
+      {
+        "feature": "d01_applprev_credamount_590A_sum",
+        "group": "d01_applprev",
+        "strategy": "NUMERIC",
+        "status": "MONITORED",
+        "psi": 0.03955803048763194,
+        "severity": "OK"
+      },
+      {
+        "feature": "d01_applprev_annuity_853A_nonnull_count",
+        "group": "d01_applprev",
+        "strategy": "NUMERIC",
+        "status": "MONITORED",
+        "psi": 0.03645436251735835,
+        "severity": "OK"
+      },
+      {
+        "feature": "d01_applprev_credamount_590A_nonnull_count",
+        "group": "d01_applprev",
+        "strategy": "NUMERIC",
+        "status": "MONITORED",
+        "psi": 0.03616004936966331,
+        "severity": "OK"
+      },
+      {
+        "feature": "d01_applprev_record_count",
+        "group": "d01_applprev",
+        "strategy": "NUMERIC",
+        "status": "MONITORED",
+        "psi": 0.035948779435848066,
+        "severity": "OK"
+      },
+      {
+        "feature": "d01_applprev_actualdpd_943P_nonnull_count",
+        "group": "d01_applprev",
+        "strategy": "NUMERIC",
+        "status": "MONITORED",
+        "psi": 0.03594845411070936,
+        "severity": "OK"
+      },
+      {
+        "feature": "d01_applprev_annuity_853A_sum",
+        "group": "d01_applprev",
+        "strategy": "NUMERIC",
+        "status": "MONITORED",
+        "psi": 0.03585807595444829,
+        "severity": "OK"
+      },
+      {
+        "feature": "debt_service_ratio",
+        "group": "d03_profile",
+        "strategy": "NUMERIC",
+        "status": "MONITORED",
+        "psi": 0.03359089684231039,
+        "severity": "OK"
+      },
+      {
+        "feature": "d01_applprev_credamount_590A_max",
+        "group": "d01_applprev",
+        "strategy": "NUMERIC",
+        "status": "MONITORED",
+        "psi": 0.031200909057536714,
+        "severity": "OK"
+      },
+      {
+        "feature": "cba_closed_monthly_instalment_mean",
+        "group": "d05_bureau_a",
+        "strategy": "NUMERIC",
+        "status": "MONITORED",
+        "psi": 0.02805484008010204,
+        "severity": "OK"
+      }
+    ]
+  },
+  "score_drift": {
+    "status": "MONITORED",
+    "psi": 0.007914541945949533,
+    "severity": "OK",
+    "reference_stats": {
+      "case_count": 241856,
+      "mean_score": 0.0351148477660315,
+      "median_score": 0.022147356017776083,
+      "std_score": 0.04054482714023949,
+      "p05": 0.005609773595987063,
+      "p25": 0.01210710787099116,
+      "p50": 0.022147356017776083,
+      "p75": 0.04198567580842032,
+      "p95": 0.10824463620491494
+    },
+    "current_stats": {
+      "case_count": 226794,
+      "mean_score": 0.03847625042747922,
+      "median_score": 0.023936109892168142,
+      "std_score": 0.04462678610687039,
+      "p05": 0.006058992054577857,
+      "p25": 0.013047051407151558,
+      "p50": 0.023936109892168142,
+      "p75": 0.046046271335083766,
+      "p95": 0.11960498688657308
+    }
+  },
+  "performance": {
+    "train_stop": {
+      "rows": 241856,
+      "default_rate": 0.035079,
+      "raw": {
+        "roc_auc": 0.761604,
+        "gini": 0.523208,
+        "brier_score": 0.03248,
+        "ks_statistic": 0.387034,
+        "log_loss": 0.136847,
+        "ece10": 0.007444
+      },
+      "calibrated": {
+        "roc_auc": 0.761604,
+        "gini": 0.523208,
+        "brier_score": 0.032401,
+        "ks_statistic": 0.387034,
+        "log_loss": 0.135907,
+        "ece10": 0.002209
+      }
+    },
+    "validation": {
+      "rows": 226794,
+      "default_rate": 0.043709,
+      "raw": {
+        "roc_auc": 0.765428,
+        "gini": 0.530856,
+        "brier_score": 0.039894,
+        "ks_statistic": 0.396148,
+        "log_loss": 0.161992,
+        "ece10": 0.013176
+      },
+      "calibrated": {
+        "roc_auc": 0.765428,
+        "gini": 0.530856,
+        "brier_score": 0.039636,
+        "ks_statistic": 0.396148,
+        "log_loss": 0.159648,
+        "ece10": 0.005869
+      }
+    }
+  }
+}

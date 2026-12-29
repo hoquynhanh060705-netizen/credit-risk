@@ -17,6 +17,7 @@ import numpy as np
 import mlflow
 import mlflow.sklearn
 from mlflow.entities.model_registry import ModelVersion
+from mlflow.exceptions import MlflowException
 from mlflow.tracking import MlflowClient
 
 from credit_risk.mlops.bundle import ModelBundle, load_model_bundle
@@ -190,6 +191,58 @@ class CreditRiskTracker:
         """Download a run's bundle and verify its SHA-256 manifest before loading."""
         with tempfile.TemporaryDirectory() as tmp:
             local = mlflow.artifacts.download_artifacts(run_id=run_id, artifact_path=artifact_path, dst_path=tmp)
+            return load_model_bundle(local)
+
+    def register_model_bundle(
+        self,
+        run_id: str,
+        model_name: str,
+        *,
+        alias: str | None = "Candidate",
+        artifact_path: str = "model_bundle",
+        description: str = "",
+        tags: dict[str, Any] | None = None,
+    ) -> ModelVersion:
+        """Register a pickle-free `ModelBundle` artifact cleanly on MLflow 3.x without sklearn/logged_model lookup."""
+        try:
+            self.client.get_registered_model(model_name)
+        except MlflowException:
+            self.client.create_registered_model(model_name)
+
+        run = self.client.get_run(run_id)
+        artifact_uri = str(run.info.artifact_uri).rstrip("/")
+        clean_path = artifact_path.strip("/")
+        source = f"{artifact_uri}/{clean_path}" if clean_path else artifact_uri
+
+        mv = self.client.create_model_version(
+            name=model_name,
+            source=source,
+            run_id=run_id,
+            description=description or None,
+        )
+        if tags:
+            for k, v in tags.items():
+                self.client.set_model_version_tag(
+                    name=model_name,
+                    version=str(mv.version),
+                    key=str(k),
+                    value=str(v),
+                )
+        if alias:
+            self.set_model_alias(model_name, alias, str(mv.version))
+        return mv
+
+    def load_registered_bundle(
+        self,
+        model_name: str,
+        alias: str = "Candidate",
+    ) -> ModelBundle:
+        """Download and verify a SHA-256 `ModelBundle` referenced by Registry alias (`models:/name@alias`)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            local = mlflow.artifacts.download_artifacts(
+                artifact_uri=f"models:/{model_name}@{alias}",
+                dst_path=tmp,
+            )
             return load_model_bundle(local)
 
     def register_model_version(

@@ -29,7 +29,7 @@ Chi tiết và số liệu: [CHANGELOG](CHANGELOG.md), [DECISIONS](DECISIONS.md)
 - **PIT1 Completion Suite (`DEC-EXP-023`)** — COMPLETED_WITH_DOCUMENTED_LIMITATIONS, `POST-LOCKBOX EXPLORATORY`: [report](reports/experiments/pit1_completion_suite/report.md).
 - **D126 Stability / Threshold (`DEC-EXP-020/021`)** — CLOSED_WITH_DOCUMENTED_LIMITATIONS: [stability](reports/experiments/d126_decision_stability/report.md), [threshold](reports/experiments/d126_threshold_analysis/report.md).
 - **Phase 2 B1–B3 + P0 (`DEC-ARCH-001`)** — Review Round 2 LGTM (3 MAJOR resolved); MLflow pytest isolated; [benchmark](reports/benchmarks/phase2/README.md). 2 test cũ `test_g1_5_challenger_v5.py` FAIL (đòi 134 biến).
-- **Phase 2 P1 (P1.1–P1.4) — ACCEPTED (`DEC-ARCH-002`, 29/12):** P1.3 (`FREL_20261229_p1_3`) & P1.4 (`EREL_20261229_p1_4`) đã nghiệm thu (`R53–R54`, 0 BLOCKER, 6/6 parity `0/0/0`, `integrity_and_ordering` PASS); `Silver` Read-Only. **P2 (`P2.1–P2.4`) đã mở** theo [plan](docs/architecture/PHASE2_P2_IMPLEMENTATION_PLAN.md).
+- **Phase 2 P1 (`P1.1–P1.4`) & P2 (`P2.1–P2.4`) — ACCEPTED (`DEC-ARCH-002`, `R53–R55`, 29/12):** Đóng gói `lgbm_106` (`ModelBundle` 0 `.pkl`, parity `0.0`), đăng ký vào MLflow riêng `05_artifacts/mlflow_p2` (`CreditRiskPIT1Comp106@Candidate`), `PRED_20261229_lgbm106_comp106` (`test_rows=0`, USS `1.772 GB`), adapter `pred_contrib=True` (`SIMULATION_ONLY`) & pure monitoring (`val_auc=0.765428`, `ece10=0.005869`, `score_psi=0.007915`). Đã vá `MINOR-1` & staging parity gate; `05_artifacts/mlflow`, `Silver`, `api/`, `TEST` bất biến (`promotion: NONE`).
 
 ## Blocker và ưu tiên
 

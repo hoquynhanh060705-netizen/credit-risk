@@ -102,11 +102,12 @@ def create_profile_feature_view(
         e08_path = e_dir / "e08_static.parquet"
         if not e08_path.is_file():
             raise FileNotFoundError(f"Required extract file '{e08_path}' missing for profile 'e08_8'.")
+        target_view = view_name or f"v_profile_{profile_name}"
         sm_view = load_authorized_split_map(
             con,
             split_map_path,
             allowed_splits=allowed_splits,
-            view_name=f"_vfv_sm_{profile_name}",
+            view_name=f"_vfv_sm_{target_view}",
             expected_sha256=expected_split_map_sha256,
             expected_cohort_counts=expected_cohort_counts,
             require_sha256=require_split_map_sha256,
@@ -115,7 +116,6 @@ def create_profile_feature_view(
             f'{_sql_cast_for_profile_dtype(f"e08.{col.name}", col.dtype)} AS "{col.name}"'
             for col in profile.columns
         ]
-        target_view = view_name or f"v_profile_{profile_name}"
         con.execute(
             f"CREATE OR REPLACE TEMP VIEW {target_view} AS "
             f"SELECT {', '.join(select_cols)} FROM {sm_view} sm "
@@ -136,11 +136,12 @@ def create_profile_feature_view(
             else None,
         )
 
+    target_view = view_name or f"v_profile_{profile_name}"
     sm_view = load_authorized_split_map(
         con,
         split_map_path,
         allowed_splits=allowed_splits,
-        view_name=f"_vfv_sm_{profile_name}",
+        view_name=f"_vfv_sm_{target_view}",
         expected_sha256=expected_split_map_sha256,
         expected_cohort_counts=expected_cohort_counts,
         require_sha256=require_split_map_sha256,
@@ -173,7 +174,6 @@ def create_profile_feature_view(
         cast_expr = _sql_cast_for_profile_dtype(f'{alias}."{col.name}"', col.dtype)
         select_cols.append(f'{cast_expr} AS "{col.name}"')
 
-    target_view = view_name or f"v_profile_{profile_name}"
     con.execute(
         f"CREATE OR REPLACE TEMP VIEW {target_view} AS "
         f"SELECT {', '.join(select_cols)} FROM {sm_view} sm {' '.join(joins)}"

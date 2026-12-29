@@ -1,0 +1,799 @@
+{
+  "schema_version": "P2.4-decision-adapter-v1",
+  "scope": "SIMULATION_ONLY",
+  "automated_approval": false,
+  "serving_bound": false,
+  "tier_policy_source": "credit_risk.api.policy_guardrails",
+  "thresholds": {
+    "approval_pd_max": 0.03,
+    "decline_pd_min": 0.15
+  },
+  "shap_method": "lightgbm_pred_contrib_native",
+  "test_rows": 0,
+  "split_name": "VALIDATION",
+  "cohort_release_id": "FREL_20261229_p1_3",
+  "bundle_manifest_sha256": "9e1abaaa4097b74968e1ed7ea8bcf668c4b462276bebf5577681f3c4b83a392c",
+  "n_cases": 20,
+  "cases": [
+    {
+      "case_id": 42347,
+      "raw_pd": 0.07107453866543618,
+      "calibrated_pd": 0.08948536430269355,
+      "simulation_tier": "SIMULATION_ONLY_MEDIUM_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "bureau_total_queries",
+          "value": 19.0,
+          "shap_log_odds": 0.421668,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "requested_credit_amount",
+          "value": 100000.0,
+          "shap_log_odds": 0.219238,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_active_outstanding_max",
+          "value": 325995.125,
+          "shap_log_odds": 0.209657,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "bureau_queries_past_30d",
+          "value": 2.0,
+          "shap_log_odds": 0.174167,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_active_total_amount_max",
+          "value": 242504.40625,
+          "shap_log_odds": -0.167689,
+          "direction": "RISK_DECREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42349,
+      "raw_pd": 0.01081790100854212,
+      "calibrated_pd": 0.013896424636597168,
+      "simulation_tier": "SIMULATION_ONLY_LOW_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "income_source_type",
+          "value": "SALARIED_GOVT",
+          "shap_log_odds": -0.221981,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "static_application_process_type",
+          "value": "BO",
+          "shap_log_odds": 0.189345,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_closed_limit_observed_count",
+          "value": 3.0,
+          "shap_log_odds": -0.168775,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "d01_applprev_annuity_853A_min",
+          "value": null,
+          "shap_log_odds": -0.163616,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "cba_closed_status_distinct_count",
+          "value": 2.0,
+          "shap_log_odds": 0.162967,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42358,
+      "raw_pd": 0.12129576277896288,
+      "calibrated_pd": 0.15048308132665222,
+      "simulation_tier": "SIMULATION_ONLY_HIGH_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "applicant_age",
+          "value": 28.0,
+          "shap_log_odds": 0.297778,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_closed_credit_limit_max",
+          "value": 0.0,
+          "shap_log_odds": 0.264811,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "bureau_queries_past_30d",
+          "value": 2.0,
+          "shap_log_odds": 0.255452,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "income_source_type",
+          "value": "PRIVATE_SECTOR_EMPLOYEE",
+          "shap_log_odds": 0.231432,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "education_level",
+          "value": "P97_36_170",
+          "shap_log_odds": 0.213933,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42392,
+      "raw_pd": 0.06775629789035349,
+      "calibrated_pd": 0.08539315337755127,
+      "simulation_tier": "SIMULATION_ONLY_MEDIUM_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "applicant_age",
+          "value": 25.0,
+          "shap_log_odds": 0.460051,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "bureau_queries_past_30d",
+          "value": 2.0,
+          "shap_log_odds": 0.304296,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "education_level",
+          "value": "P97_36_170",
+          "shap_log_odds": 0.18628,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "income_source_type",
+          "value": "EMPLOYED",
+          "shap_log_odds": 0.16409,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "static_application_process_type",
+          "value": "BO",
+          "shap_log_odds": 0.1398,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42437,
+      "raw_pd": 0.021422670097455868,
+      "calibrated_pd": 0.027405089908871538,
+      "simulation_tier": "SIMULATION_ONLY_LOW_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "bureau_total_queries",
+          "value": 18.0,
+          "shap_log_odds": 0.343981,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "income_source_type",
+          "value": "SALARIED_GOVT",
+          "shap_log_odds": -0.222636,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "static_application_process_type",
+          "value": "BO",
+          "shap_log_odds": 0.191925,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "applicant_age",
+          "value": 28.0,
+          "shap_log_odds": 0.190373,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "education_level",
+          "value": "P33_146_175",
+          "shap_log_odds": -0.187463,
+          "direction": "RISK_DECREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42442,
+      "raw_pd": 0.0583280055327601,
+      "calibrated_pd": 0.07372257987796674,
+      "simulation_tier": "SIMULATION_ONLY_MEDIUM_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "cba_active_total_amount_max",
+          "value": null,
+          "shap_log_odds": 0.193145,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_closed_status_distinct_count",
+          "value": 2.0,
+          "shap_log_odds": 0.189762,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "static_application_process_type",
+          "value": "BO",
+          "shap_log_odds": 0.172998,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "d01_applprev_annuity_853A_avg",
+          "value": 2120.199951171875,
+          "shap_log_odds": 0.165631,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "d01_applprev_annuity_853A_min",
+          "value": 1469.0,
+          "shap_log_odds": 0.163847,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42465,
+      "raw_pd": 0.08380820370032793,
+      "calibrated_pd": 0.10511666631417255,
+      "simulation_tier": "SIMULATION_ONLY_MEDIUM_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "bureau_queries_past_30d",
+          "value": 5.0,
+          "shap_log_odds": 0.53391,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "d01_applprev_annuity_853A_avg",
+          "value": 9719.400390625,
+          "shap_log_odds": -0.334583,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "requested_credit_amount",
+          "value": 100000.0,
+          "shap_log_odds": 0.189283,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_active_total_amount_max",
+          "value": null,
+          "shap_log_odds": 0.182514,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_closed_monthly_instalment_mean",
+          "value": 17785.30078125,
+          "shap_log_odds": 0.157871,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42469,
+      "raw_pd": 0.09892743243195698,
+      "calibrated_pd": 0.12352924564136603,
+      "simulation_tier": "SIMULATION_ONLY_MEDIUM_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "bureau_total_queries",
+          "value": 26.0,
+          "shap_log_odds": 0.556831,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "applicant_age",
+          "value": 27.0,
+          "shap_log_odds": 0.290124,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_active_outstanding_max",
+          "value": 334894.25,
+          "shap_log_odds": 0.233771,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "d01_applprev_credamount_590A_sum",
+          "value": 688368.0,
+          "shap_log_odds": 0.22828,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_record_count",
+          "value": 19.0,
+          "shap_log_odds": -0.224407,
+          "direction": "RISK_DECREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42492,
+      "raw_pd": 0.06835599915888722,
+      "calibrated_pd": 0.08613331559440836,
+      "simulation_tier": "SIMULATION_ONLY_MEDIUM_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "bureau_total_queries",
+          "value": 12.0,
+          "shap_log_odds": 0.224361,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "applicant_age",
+          "value": 52.0,
+          "shap_log_odds": -0.205469,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "d01_applprev_currdebt_94A_nonnull_count",
+          "value": 0.0,
+          "shap_log_odds": 0.174126,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "bureau_queries_past_30d",
+          "value": 2.0,
+          "shap_log_odds": 0.169467,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_active_credit_limit_max",
+          "value": null,
+          "shap_log_odds": 0.145411,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42494,
+      "raw_pd": 0.05811962148005516,
+      "calibrated_pd": 0.07346391057688839,
+      "simulation_tier": "SIMULATION_ONLY_MEDIUM_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "cba_active_overdue_max",
+          "value": 23880.634765625,
+          "shap_log_odds": 1.073725,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_closed_total_amount_max",
+          "value": 439521.21875,
+          "shap_log_odds": -0.403551,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "cba_active_total_amount_max",
+          "value": null,
+          "shap_log_odds": 0.219424,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "ratio_overdue_to_credit_limit",
+          "value": 0.9654983282089233,
+          "shap_log_odds": 0.196944,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_record_count",
+          "value": 8.0,
+          "shap_log_odds": -0.161499,
+          "direction": "RISK_DECREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42495,
+      "raw_pd": 0.015396685571040071,
+      "calibrated_pd": 0.019740884735126703,
+      "simulation_tier": "SIMULATION_ONLY_LOW_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "applicant_age",
+          "value": 60.0,
+          "shap_log_odds": -0.378259,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "income_source_type",
+          "value": "RETIRED_PENSIONER",
+          "shap_log_odds": -0.271275,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "static_credit_type",
+          "value": "CAL",
+          "shap_log_odds": 0.143668,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_active_total_amount_max",
+          "value": null,
+          "shap_log_odds": 0.12832,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "education_level",
+          "value": "P97_36_170",
+          "shap_log_odds": 0.127111,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42496,
+      "raw_pd": 0.0760426659386402,
+      "calibrated_pd": 0.09559764509079252,
+      "simulation_tier": "SIMULATION_ONLY_MEDIUM_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "cba_active_overdue_max",
+          "value": 175463.671875,
+          "shap_log_odds": 1.165296,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_active_total_amount_max",
+          "value": null,
+          "shap_log_odds": 0.247094,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "education_level",
+          "value": "P33_146_175",
+          "shap_log_odds": -0.235422,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "income_source_type",
+          "value": "PRIVATE_SECTOR_EMPLOYEE",
+          "shap_log_odds": 0.194347,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "static_application_process_type",
+          "value": "BO",
+          "shap_log_odds": 0.182693,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42497,
+      "raw_pd": 0.00953281079782342,
+      "calibrated_pd": 0.012252685343203604,
+      "simulation_tier": "SIMULATION_ONLY_LOW_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "applicant_age",
+          "value": 64.0,
+          "shap_log_odds": -0.346293,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "income_source_type",
+          "value": "RETIRED_PENSIONER",
+          "shap_log_odds": -0.311948,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "static_credit_type",
+          "value": "CAL",
+          "shap_log_odds": 0.152308,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_active_total_amount_max",
+          "value": null,
+          "shap_log_odds": 0.127637,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "d01_applprev_annuity_853A_avg",
+          "value": null,
+          "shap_log_odds": -0.118339,
+          "direction": "RISK_DECREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42498,
+      "raw_pd": 0.013004705370217294,
+      "calibrated_pd": 0.016690037392848456,
+      "simulation_tier": "SIMULATION_ONLY_LOW_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "income_source_type",
+          "value": "SALARIED_GOVT",
+          "shap_log_odds": -0.241237,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "applicant_age",
+          "value": 56.0,
+          "shap_log_odds": -0.232226,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "static_credit_type",
+          "value": "CAL",
+          "shap_log_odds": 0.16809,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "d01_applprev_annuity_853A_avg",
+          "value": null,
+          "shap_log_odds": -0.138682,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "person_remitter_observed_count",
+          "value": 2.0,
+          "shap_log_odds": 0.138571,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42499,
+      "raw_pd": 0.01370809552032581,
+      "calibrated_pd": 0.01758769629136447,
+      "simulation_tier": "SIMULATION_ONLY_LOW_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "applicant_age",
+          "value": 65.0,
+          "shap_log_odds": -0.314968,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "income_source_type",
+          "value": "RETIRED_PENSIONER",
+          "shap_log_odds": -0.307166,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "marital_status",
+          "value": "WIDOWED",
+          "shap_log_odds": 0.199949,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "d01_applprev_annuity_853A_avg",
+          "value": null,
+          "shap_log_odds": -0.134335,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "static_credit_type",
+          "value": "CAL",
+          "shap_log_odds": 0.132016,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42500,
+      "raw_pd": 0.07416266059056434,
+      "calibrated_pd": 0.09328673598709472,
+      "simulation_tier": "SIMULATION_ONLY_MEDIUM_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "cba_active_limit_observed_count",
+          "value": 2.0,
+          "shap_log_odds": -0.398699,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "cbb_active_overdue_amount_max",
+          "value": 9.40000057220459,
+          "shap_log_odds": 0.325801,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "bureau_risk_score",
+          "value": -0.28014299273490906,
+          "shap_log_odds": 0.306792,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "d01_applprev_credamount_590A_sum",
+          "value": 597000.0,
+          "shap_log_odds": 0.273141,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "education_level",
+          "value": "P97_36_170",
+          "shap_log_odds": 0.161893,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42501,
+      "raw_pd": 0.009757158517123369,
+      "calibrated_pd": 0.012539757168416597,
+      "simulation_tier": "SIMULATION_ONLY_LOW_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "applicant_age",
+          "value": 65.0,
+          "shap_log_odds": -0.368986,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "income_source_type",
+          "value": "RETIRED_PENSIONER",
+          "shap_log_odds": -0.300644,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "d01_applprev_annuity_853A_avg",
+          "value": null,
+          "shap_log_odds": -0.139824,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "cba_active_total_amount_max",
+          "value": null,
+          "shap_log_odds": 0.137184,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "static_credit_type",
+          "value": "CAL",
+          "shap_log_odds": 0.129752,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42502,
+      "raw_pd": 0.07484094180687387,
+      "calibrated_pd": 0.09412077017938393,
+      "simulation_tier": "SIMULATION_ONLY_MEDIUM_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "income_source_type",
+          "value": "PRIVATE_SECTOR_EMPLOYEE",
+          "shap_log_odds": 0.297423,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "marital_status",
+          "value": "SINGLE",
+          "shap_log_odds": 0.274032,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "education_level",
+          "value": "P97_36_170",
+          "shap_log_odds": 0.208119,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_closed_credit_limit_max",
+          "value": 0.0,
+          "shap_log_odds": 0.201311,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_active_total_amount_max",
+          "value": null,
+          "shap_log_odds": 0.198587,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42503,
+      "raw_pd": 0.03842190726607744,
+      "calibrated_pd": 0.048868423782350644,
+      "simulation_tier": "SIMULATION_ONLY_MEDIUM_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "applicant_age",
+          "value": 24.0,
+          "shap_log_odds": 0.502113,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "income_source_type",
+          "value": "SALARIED_GOVT",
+          "shap_log_odds": -0.212042,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "education_level",
+          "value": "P97_36_170",
+          "shap_log_odds": 0.211965,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_active_total_amount_max",
+          "value": null,
+          "shap_log_odds": 0.169301,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "ratio_query_intensity_30d",
+          "value": 1.0,
+          "shap_log_odds": 0.120882,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    },
+    {
+      "case_id": 42504,
+      "raw_pd": 0.01796588941630606,
+      "calibrated_pd": 0.023012274917258768,
+      "simulation_tier": "SIMULATION_ONLY_LOW_RISK",
+      "base_log_odds": -3.887535,
+      "top_factors": [
+        {
+          "feature": "applicant_age",
+          "value": 28.0,
+          "shap_log_odds": 0.234785,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "education_level",
+          "value": "P97_36_170",
+          "shap_log_odds": 0.232939,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_active_limit_observed_count",
+          "value": 2.0,
+          "shap_log_odds": -0.186588,
+          "direction": "RISK_DECREASING"
+        },
+        {
+          "feature": "income_source_type",
+          "value": "PRIVATE_SECTOR_EMPLOYEE",
+          "shap_log_odds": 0.18164,
+          "direction": "RISK_INCREASING"
+        },
+        {
+          "feature": "cba_active_total_amount_max",
+          "value": null,
+          "shap_log_odds": 0.153039,
+          "direction": "RISK_INCREASING"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "mlflow_store": "C:\\Users\\Quynh Anh\\Desktop\\\u0110A2\\Credit Risk\\05_artifacts\\mlflow_p2",
+  "tracking_uri": "sqlite:///C:/Users/Quynh Anh/Desktop/\u0110A2/Credit Risk/05_artifacts/mlflow_p2/mlflow.db",
+  "experiment_name": "credit_risk_fti_p2",
+  "run_id": "d14300a3d54e41c7ae37c0e9cc535358",
+  "model_name": "CreditRiskPIT1Comp106",
+  "model_version": "1",
+  "alias": "Candidate",
+  "bundle_manifest_sha256": "9e1abaaa4097b74968e1ed7ea8bcf668c4b462276bebf5577681f3c4b83a392c"
+}

@@ -1,0 +1,52 @@
+{
+  "package": {
+    "bundle_dir": "C:\\Users\\Quynh Anh\\Desktop\\\u0110A2\\Credit Risk\\models\\bundles\\lgbm_106_comp106_v1",
+    "manifest_sha256": "9e1abaaa4097b74968e1ed7ea8bcf668c4b462276bebf5577681f3c4b83a392c",
+    "preprocessing": {
+      "profile_name": "comp_106",
+      "cohort_release_id": "FREL_20261229_p1_3",
+      "cache_key": "5753c8474b17f6cf6a54085c3bbd12d2686f37f1c5a1bc8469d1dd6a09ce5853",
+      "cache_dir": "comp_106_5753c8474b17",
+      "categorical_vocabulary_sha256": "c2c3459c58fa5f4e3d8db3cc50178428c4a8b0a42fdb7e5cf46031a1f77f9518",
+      "pit_policy_hash": "fb342bf5e707891ddec10d45a0bdd16fca562b5935ed8aaf6589d6f91dcde977",
+      "source_lock_sha256": "26bb7de63459f75915e3c64154ad6c11c42739f33240680da54a45393ba71a95"
+    },
+    "metadata": {
+      "training_mode": "import_existing",
+      "source_model_name": "lgbm_106",
+      "dec_id": "DEC-EXP-023",
+      "profile_name": "comp_106",
+      "cohort_release_id": "FREL_20261229_p1_3",
+      "promotion": "NONE",
+      "serving_bound": false,
+      "test_rows": 0,
+      "source_model_txt_sha256": "ae6ed2e715f0c0613be743873da250fee5e8d6e1404090727fb7aae488fd0f36",
+      "packaged_at_utc": "2026-12-29T12:25:12.264882+00:00"
+    },
+    "parity": {
+      "train_stop": {
+        "split": "TRAIN_STOP",
+        "rows": 241856,
+        "max_abs_raw_diff": 0.0,
+        "max_abs_cal_diff": 0.0,
+        "passed": true
+      },
+      "validation": {
+        "split": "VALIDATION",
+        "rows": 226794,
+        "max_abs_raw_diff": 0.0,
+        "max_abs_cal_diff": 0.0,
+        "passed": true
+      }
+    }
+  },
+  "research_extract_compatibility": {
+    "passed": true,
+    "release_id": "EREL_20261229_p1_4",
+    "e08_8_rows": 1297556,
+    "e08_8_cols": 9,
+    "capped_cases": 38970,
+    "applprev_rows": 5153192,
+    "integrity_passed": true
+  }
+}

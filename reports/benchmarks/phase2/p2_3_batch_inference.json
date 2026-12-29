@@ -1,0 +1,62 @@
+{
+  "prediction_dir": "C:\\Users\\Quynh Anh\\Desktop\\\u0110A2\\credit-risk-data\\04_predictions\\PRED_20261229_lgbm106_comp106",
+  "manifest": {
+    "schema_version": "P2.3-predictions-v1",
+    "created_at_utc": "2026-12-29T12:25:34.728850+00:00",
+    "test_rows": 0,
+    "profile_name": "comp_106",
+    "cohort_release_id": "FREL_20261229_p1_3",
+    "source_lock_sha256": "26bb7de63459f75915e3c64154ad6c11c42739f33240680da54a45393ba71a95",
+    "split_map_sha256": "174cdc5a15b2927ebc493428653d7bab433e94aeea4010c7cc0793907f1506c5",
+    "bundle_manifest_sha256": "9e1abaaa4097b74968e1ed7ea8bcf668c4b462276bebf5577681f3c4b83a392c",
+    "payload_digest_sha256": "ed9c298d80acadf019295a5e32c092774df4b6b908bfab97d53e063395602a3b",
+    "splits": {
+      "train_stop": {
+        "split_name": "TRAIN_STOP",
+        "rows": 241856,
+        "mean_raw_pd": 0.027829171439126853,
+        "mean_calibrated_pd": 0.0351148477660315,
+        "runtime_sec": 4.866
+      },
+      "validation": {
+        "split_name": "VALIDATION",
+        "rows": 226794,
+        "mean_raw_pd": 0.030556919071866986,
+        "mean_calibrated_pd": 0.03847625042747922,
+        "runtime_sec": 4.692
+      }
+    },
+    "files": {
+      "predictions_train_stop.parquet": {
+        "sha256": "5788d26936f1f47b7694f90f0d0953c21ccb4f2237218ac26e7668e7489d7e86",
+        "rows": 241856,
+        "size_bytes": 4687512,
+        "split_name": "TRAIN_STOP"
+      },
+      "predictions_validation.parquet": {
+        "sha256": "436077f3bc9a5c142b12e3373b6fd80f661dadddb023b29aef2a6be12392e144",
+        "rows": 226794,
+        "size_bytes": 4442654,
+        "split_name": "VALIDATION"
+      }
+    }
+  },
+  "parity": {
+    "train_stop": {
+      "rows": 241856,
+      "max_abs_raw_diff": 0.0,
+      "max_abs_cal_diff": 0.0,
+      "passed": true
+    },
+    "validation": {
+      "rows": 226794,
+      "max_abs_raw_diff": 0.0,
+      "max_abs_cal_diff": 0.0,
+      "passed": true
+    }
+  },
+  "resources": {
+    "peak_rss_gb": 1.808,
+    "peak_uss_gb": 1.772
+  }
+}

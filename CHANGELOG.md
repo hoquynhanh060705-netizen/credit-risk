@@ -2,6 +2,13 @@
 
 Record completed changes only: date, task, agent, files, change, checks and handoff. Pending portions stay explicitly pending; no-op tasks need only a handoff. Domain-specific remediation logs remain intact and authoritative in their own scope.
 
+## 2026-12-29 - PHASE2 P2 (P2.1–P2.4) FTI IMPORT, MLFLOW_P2 REGISTRY, BATCH INFERENCE & MONITORING (ACCEPTED, R55)
+
+- Agent: Lead Implementer (`antigravity`). Reviewer: `claude-code` (Round 1 `APPROVED WITH NOTES`, R55: 0 BLOCKER, 0 MAJOR, 1 MINOR).
+- Files: `src/credit_risk/models/{fti_training.py,batch_inference.py,batch_decision_adapter.py}`, `src/credit_risk/mlops/tracker.py`, `src/credit_risk/features/views.py`, `scripts/p2_{1_import_and_check,2_register_bundle,3_batch_score,4_monitor_and_export}.py`, `tests/unit/mlops/test_bundle_registry_p2.py`, `tests/unit/models/test_p2_fti_pipeline.py`, `reports/benchmarks/phase2/p2_*.json`, `docs/REVIEW_LOG.md`, `DECISIONS.md`, `PROJECT_STATE.md`.
+- Change: Implemented P2.1–P2.4 (`lgbm_106` `ModelBundle`, `05_artifacts/mlflow_p2` registry, `PRED_20261229_lgbm106_comp106`, `pred_contrib=True` adapter + pure monitoring) and closed `R55` post-review fixes: two-way `is_relative_to` historical MLflow guard (`MINOR-1`) + subdir/root tests, staging `pre_publish_verify_fn` parity gate before atomic Prediction Store publish, and keeping P2.4 monitoring JSONs strictly out of `PRED_20261229_lgbm106_comp106/`. Human accepted P2 (`promotion: NONE`, `WEB_PROTO_B_PLATT` unchanged).
+- Checks: verified after final edits via `fast_check.py`, `pytest`, `fast_verify --scope gold`, `fast_verify --scope training`, and re-running `p2_4_monitor_and_export.py`; 0 `.pkl` files in bundles/`mlflow_p2`; `PRED_20261229_lgbm106_comp106` holds exact 3 manifest files; `05_artifacts/mlflow`, `02_silver`, `FREL_20261229_p1_3`, `EREL_20261229_p1_4`, `src/credit_risk/api/` & `TEST` unchanged.
+
 ## 2026-12-29 - PHASE2 P1 CLOSURE & P2 IMPLEMENTATION PLAN (P1 ACCEPTED; P2 OPENED)
 
 - Agent: Lead Implementer (`antigravity`). Reviewer: `claude-code` (Round 1 `APPROVED WITH NOTES`, R53–R54).
