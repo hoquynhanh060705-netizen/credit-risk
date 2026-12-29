@@ -25,6 +25,8 @@ from credit_risk.features.depth2_e08 import (
 from credit_risk.features.manifest import (
     atomic_publish_directory,
     compute_file_sha256,
+    load_and_verify_extract_diagnostics,
+    verify_extract_integrity_and_ordering,
     verify_extract_manifest,
     write_extract_manifest,
 )
@@ -397,7 +399,7 @@ def test_p1_4_single_pass_e08_applprev_view_and_invalidation(tmp_path: Path) -> 
             applprev_formula_hash=compute_applprev_formula_hash(),
             included_extracts=("cba_contract_t0", "e08_static", "applprev_t0"),
             expected_static_rows=3,
-            diagnostics={"synthetic": True},
+            diagnostics={"e08": e08_res, "applprev": prev_res},
         )
         atomic_publish_directory(staging, release_dir)
 
@@ -540,3 +542,156 @@ def test_p1_4_g12_neutral_modules_never_import_models() -> None:
             elif isinstance(node, ast.Import):
                 for alias in node.names:
                     assert not alias.name.startswith(("credit_risk.models", "credit_risk.api", "credit_risk.experiments")), fname
+
+
+def test_p1_4_unique_keys_ordering_contract_and_negative_cases(tmp_path: Path) -> None:
+    """Verify unique keys, K_MAX conservation, partition-local ordering, and fail-closed rejections."""
+    d = tmp_path / "extract_ok"
+    d.mkdir()
+
+    # e08_static sorted globally by case_id ASC: 1 (0 nodes), 4 (2 nodes), 5 (21 nodes -> capped 20), 8 (1 node)
+    static_df = pd.DataFrame(
+        {
+            "case_id": [1, 4, 5, 8],
+            "total_nodes": [0, 2, 21, 1],
+        }
+    )
+    pq.write_table(pa.Table.from_pandas(static_df, preserve_index=False), d / "e08_static.parquet")
+
+    # cba_contract_t0 ordered by MOD(case_id, 4) partition then (case_id, rn):
+    # partition 0: (4,1), (4,2), (8,1); partition 1: (5,1..20) -> 1 partition transition, global_sort=False!
+    cba_rows = [(4, 1), (4, 2), (8, 1)] + [(5, rn) for rn in range(1, 21)]
+    cba_df = pd.DataFrame(cba_rows, columns=["case_id", "rn"])
+    pq.write_table(pa.Table.from_pandas(cba_df, preserve_index=False), d / "cba_contract_t0.parquet")
+
+    # applprev_t0 sorted globally by (case_id, cdays, num_group1)
+    prev_df = pd.DataFrame(
+        {
+            "case_id": [1, 1, 5],
+            "cdays": [10, 12, 5],
+            "num_group1": [1, 0, 0],
+        }
+    )
+    pq.write_table(pa.Table.from_pandas(prev_df, preserve_index=False), d / "applprev_t0.parquet")
+
+    con = duckdb.connect()
+    try:
+        rep = verify_extract_integrity_and_ordering(con, d, k_max=20, n_partitions=4, expected_static_rows=4)
+        assert rep["passed"] is True
+        assert rep["cba_contract_t0"]["global_sort"] is False
+        assert rep["cba_contract_t0"]["partition_transitions"] == 1
+        assert rep["cba_contract_t0"]["within_partition_order_violations"] == 0
+
+        # Negative 1: duplicate case_id in e08_static
+        bad1 = tmp_path / "bad1"
+        bad1.mkdir()
+        pq.write_table(pa.Table.from_pandas(pd.DataFrame({"case_id": [1, 1], "total_nodes": [0, 0]}), preserve_index=False), bad1 / "e08_static.parquet")
+        pq.write_table(pa.Table.from_pandas(cba_df.iloc[:0], preserve_index=False), bad1 / "cba_contract_t0.parquet")
+        pq.write_table(pa.Table.from_pandas(prev_df, preserve_index=False), bad1 / "applprev_t0.parquet")
+        with pytest.raises(RuntimeError, match="integrity check FAILED"):
+            verify_extract_integrity_and_ordering(con, bad1, k_max=20, n_partitions=4)
+
+        # Negative 2: within-partition ordering break in cba_contract_t0 (partition 0: case 8 before case 4!)
+        bad2 = tmp_path / "bad2"
+        bad2.mkdir()
+        pq.write_table(pa.Table.from_pandas(static_df, preserve_index=False), bad2 / "e08_static.parquet")
+        bad_cba = pd.DataFrame([(8, 1), (4, 1), (4, 2)] + [(5, rn) for rn in range(1, 21)], columns=["case_id", "rn"])
+        pq.write_table(pa.Table.from_pandas(bad_cba, preserve_index=False), bad2 / "cba_contract_t0.parquet")
+        pq.write_table(pa.Table.from_pandas(prev_df, preserve_index=False), bad2 / "applprev_t0.parquet")
+        with pytest.raises(RuntimeError, match="within_partition_order_violations"):
+            verify_extract_integrity_and_ordering(con, bad2, k_max=20, n_partitions=4)
+
+        # Negative 3: duplicate (case_id, rn) or invalid rn > 20 / conservation mismatch
+        bad3 = tmp_path / "bad3"
+        bad3.mkdir()
+        pq.write_table(pa.Table.from_pandas(pd.DataFrame({"case_id": [4], "total_nodes": [2]}), preserve_index=False), bad3 / "e08_static.parquet")
+        pq.write_table(pa.Table.from_pandas(pd.DataFrame([(4, 1), (4, 1)], columns=["case_id", "rn"]), preserve_index=False), bad3 / "cba_contract_t0.parquet")
+        pq.write_table(pa.Table.from_pandas(prev_df, preserve_index=False), bad3 / "applprev_t0.parquet")
+        with pytest.raises(RuntimeError, match="duplicate_case_rn"):
+            verify_extract_integrity_and_ordering(con, bad3, k_max=20, n_partitions=4)
+
+        # Negative 4: duplicate (case_id, num_group1) or wrong global order in applprev_t0
+        bad4 = tmp_path / "bad4"
+        bad4.mkdir()
+        pq.write_table(pa.Table.from_pandas(static_df, preserve_index=False), bad4 / "e08_static.parquet")
+        pq.write_table(pa.Table.from_pandas(cba_df, preserve_index=False), bad4 / "cba_contract_t0.parquet")
+        bad_prev = pd.DataFrame({"case_id": [5, 1], "cdays": [5, 10], "num_group1": [0, 0]})
+        pq.write_table(pa.Table.from_pandas(bad_prev, preserve_index=False), bad4 / "applprev_t0.parquet")
+        with pytest.raises(RuntimeError, match="global_order_violations"):
+            verify_extract_integrity_and_ordering(con, bad4, k_max=20, n_partitions=4)
+    finally:
+        con.close()
+
+
+def test_p1_4_staging_gate_preserves_old_release_and_no_tmp_diagnostics(tmp_path: Path) -> None:
+    """Verification runs on staging BEFORE publish; failed verify preserves prior release; verify needs no `.tmp`."""
+    from scripts.p1_4_materialize_and_verify import publish_with_staging_gate
+
+    target_dir = tmp_path / "02_features" / "representation_extracts" / "EREL_test"
+    target_dir.mkdir(parents=True)
+    sentinel = target_dir / "old_sentinel.txt"
+    sentinel.write_text("KEEP_PRIOR_RELEASE", encoding="utf-8")
+
+    staging = tmp_path / "02_features" / "representation_extracts" / "_staging_EREL_test"
+    staging.mkdir(parents=True)
+    for stem, df in (
+        ("cba_contract_t0", pd.DataFrame({"case_id": [1], "rn": [1]})),
+        ("e08_static", pd.DataFrame({"case_id": [1], "total_nodes": [1]})),
+        ("applprev_t0", pd.DataFrame({"case_id": [1], "num_group1": [0]})),
+    ):
+        pq.write_table(pa.Table.from_pandas(df, preserve_index=False), staging / f"{stem}.parquet")
+
+    diag = {
+        "e08": {"e08_static_rows": 1, "cba_contract_rows": 1, "node_audit": {}, "independent_pit_audit": {}, "resources": {}},
+        "applprev": {"audit": {"n_events": 1}, "resources": {}},
+    }
+    write_extract_manifest(
+        staging,
+        release_id="EREL_test",
+        source_lock_sha256="lock1",
+        split_map_sha256="split1",
+        pit_policy_hash="pit1",
+        e08_formula_hash="e08f1",
+        applprev_formula_hash="prevf1",
+        included_extracts=("cba_contract_t0", "e08_static", "applprev_t0"),
+        expected_static_rows=1,
+        diagnostics=diag,
+    )
+
+    # 1. Failing staging verification MUST NOT overwrite existing target_dir!
+    with pytest.raises(RuntimeError, match="Staging verification FAILED"):
+        publish_with_staging_gate(
+            staging,
+            target_dir,
+            verify_fn=lambda _s: {"acceptance_passed": False, "failures": ["simulated_parity_fail"]},
+            allow_replace=True,
+        )
+    assert sentinel.read_text(encoding="utf-8") == "KEEP_PRIOR_RELEASE"
+    assert staging.is_dir()
+
+    # 2. Passing staging verification publishes atomically and replaces target_dir
+    res = publish_with_staging_gate(
+        staging,
+        target_dir,
+        verify_fn=lambda s: {"acceptance_passed": True, "failures": [], "extract_dir": str(s)},
+        allow_replace=True,
+    )
+    assert not sentinel.exists()
+    assert res["extract_dir"] == str(target_dir)
+
+    # 3. Diagnostics verify works cleanly without `.tmp/`, and detects tampering in extract_diagnostics.json
+    manifest = verify_extract_manifest(target_dir, require_diagnostics=True)
+    loaded_diag = load_and_verify_extract_diagnostics(target_dir, manifest)
+    assert loaded_diag["e08"]["e08_static_rows"] == 1
+
+    (target_dir / "extract_diagnostics.json").write_text('{"e08": {"e08_static_rows": 999}, "applprev": {}}', encoding="utf-8")
+    with pytest.raises(ValueError, match="SHA-256 mismatch on"):
+        verify_extract_manifest(target_dir, require_diagnostics=True)
+
+    # 4. Skipped reproducibility must report NOT_RUN / passed=None (never passed=True)
+    from scripts.p1_4_materialize_and_verify import build_skipped_repro_state
+
+    sk = build_skipped_repro_state()
+    assert sk["skipped"] is True
+    for k in ("e08_static", "cba_contract_t0", "applprev_t0"):
+        assert sk[k]["passed"] is None and sk[k]["status"] == "NOT_RUN"

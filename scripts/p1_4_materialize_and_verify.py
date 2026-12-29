@@ -39,7 +39,9 @@ from credit_risk.features.depth2_e08 import (
 from credit_risk.features.manifest import (
     atomic_publish_directory,
     compute_file_sha256,
+    load_and_verify_extract_diagnostics,
     verify_cohort_manifest,
+    verify_extract_integrity_and_ordering,
     verify_extract_manifest,
     write_extract_manifest,
 )
@@ -295,13 +297,28 @@ def _check_schema(parquet_path: Path, expected_types: dict[str, str]) -> dict[st
     return {"passed": not mismatches, "actual_types": actual, "mismatches": mismatches}
 
 
-def _verify_all(extract_dir: Path, workers_meta: dict[str, Any]) -> dict[str, Any]:
+def build_skipped_repro_state() -> dict[str, Any]:
+    """Fail-closed representation for skipped reproducibility checks (never reports PASS=True)."""
+    return {
+        "skipped": True,
+        "e08_static": {"passed": None, "status": "NOT_RUN"},
+        "cba_contract_t0": {"passed": None, "status": "NOT_RUN"},
+        "applprev_t0": {"passed": None, "status": "NOT_RUN"},
+    }
+
+
+def _verify_all(
+    extract_dir: Path,
+    workers_meta: dict[str, Any] | None = None,
+    *,
+    skip_repro: bool = False,
+) -> dict[str, Any]:
     spill_dir = WORK / "_spill_verify"
     if spill_dir.exists():
         shutil.rmtree(spill_dir, ignore_errors=True)
     con = _make_con(spill_dir)
     try:
-        # 1. Verify Extract Manifest against LIVE DATA_LOCK, split_map, pit_policy, and formula hashes
+        # 1. Verify Extract Manifest against LIVE DATA_LOCK, split_map, pit_policy, formula hashes, and attached diagnostics
         live_lock_sha = compute_file_sha256(DATA_LOCK)
         manifest = verify_extract_manifest(
             extract_dir,
@@ -311,12 +328,23 @@ def _verify_all(extract_dir: Path, workers_meta: dict[str, Any]) -> dict[str, An
             expected_e08_formula_hash=compute_e08_formula_hash(),
             expected_applprev_formula_hash=compute_applprev_formula_hash(),
             required_files=("cba_contract_t0.parquet", "e08_static.parquet", "applprev_t0.parquet"),
+            require_diagnostics=True,
         )
+        if workers_meta is None:
+            workers_meta = load_and_verify_extract_diagnostics(extract_dir, manifest)
 
-        # 2. Schema checks
+        # 2. Schema, unique keys, ordering contract, and direct live PIT checks on the Parquet files
         cba_path = extract_dir / "cba_contract_t0.parquet"
         static_path = extract_dir / "e08_static.parquet"
         prev_path = extract_dir / "applprev_t0.parquet"
+
+        integrity_and_ordering = verify_extract_integrity_and_ordering(
+            con,
+            extract_dir,
+            expected_static_rows=sum(PINNED_AUTHORIZED_COHORT_COUNTS.values()),
+            fail_on_error=False,
+        )
+        live_applprev_audit = audit_applprev_pit_parquet(con, prev_path)
 
         schemas = {
             "cba_contract_t0": _check_schema(
@@ -434,41 +462,45 @@ def _verify_all(extract_dir: Path, workers_meta: dict[str, Any]) -> dict[str, An
         }
 
         # 5. Reproducibility checks in clean temp dir using isolated subprocesses
-        repro_dir = WORK / "repro_verify"
-        if repro_dir.exists():
-            shutil.rmtree(repro_dir, ignore_errors=True)
-        repro_e08_meta = _spawn_worker("e08", repro_dir, WORK / "repro_e08_meta.json")
-        repro_prev_meta = _spawn_worker("applprev", repro_dir, WORK / "repro_prev_meta.json")
+        if skip_repro:
+            repro = build_skipped_repro_state()
+        else:
+            repro_dir = WORK / "repro_verify"
+            if repro_dir.exists():
+                shutil.rmtree(repro_dir, ignore_errors=True)
+            repro_e08_meta = _spawn_worker("e08", repro_dir, WORK / "repro_e08_meta.json")
+            repro_prev_meta = _spawn_worker("applprev", repro_dir, WORK / "repro_prev_meta.json")
 
-        repro = {
-            "e08_static": _compare_keyed_tables(
-                con,
-                name="repro_e08_static",
-                new_sql=f"SELECT * FROM read_parquet({sql_quote(repro_dir / 'e08_static.parquet')})",
-                base_sql=f"SELECT * FROM read_parquet({sql_quote(static_path)})",
-                key_cols=("case_id",),
-                value_cols=("date_decision", "WEEK_NUM", "total_nodes", *E08_8_FEATURES),
-            ),
-            "cba_contract_t0": _compare_keyed_tables(
-                con,
-                name="repro_cba_contract_t0",
-                new_sql=f"SELECT * FROM read_parquet({sql_quote(repro_dir / 'cba_contract_t0.parquet')})",
-                base_sql=f"SELECT * FROM read_parquet({sql_quote(cba_path)})",
-                key_cols=("case_id", "rn"),
-                value_cols=tuple(f"x{i}" for i in range(E08_D_CBA)),
-            ),
-            "applprev_t0": _compare_keyed_tables(
-                con,
-                name="repro_applprev_t0",
-                new_sql=f"SELECT * FROM read_parquet({sql_quote(repro_dir / 'applprev_t0.parquet')})",
-                base_sql=f"SELECT * FROM read_parquet({sql_quote(prev_path)})",
-                key_cols=("case_id", "cdays", "num_group1"),
-                value_cols=("t0days", *APPLPREV_EVENT_COLUMNS[4:]),
-            ),
-            "e08_runtime_sec": repro_e08_meta["runtime_sec"],
-            "applprev_runtime_sec": repro_prev_meta["runtime_sec"],
-        }
-        shutil.rmtree(repro_dir, ignore_errors=True)
+            repro = {
+                "skipped": False,
+                "e08_static": _compare_keyed_tables(
+                    con,
+                    name="repro_e08_static",
+                    new_sql=f"SELECT * FROM read_parquet({sql_quote(repro_dir / 'e08_static.parquet')})",
+                    base_sql=f"SELECT * FROM read_parquet({sql_quote(static_path)})",
+                    key_cols=("case_id",),
+                    value_cols=("date_decision", "WEEK_NUM", "total_nodes", *E08_8_FEATURES),
+                ),
+                "cba_contract_t0": _compare_keyed_tables(
+                    con,
+                    name="repro_cba_contract_t0",
+                    new_sql=f"SELECT * FROM read_parquet({sql_quote(repro_dir / 'cba_contract_t0.parquet')})",
+                    base_sql=f"SELECT * FROM read_parquet({sql_quote(cba_path)})",
+                    key_cols=("case_id", "rn"),
+                    value_cols=tuple(f"x{i}" for i in range(E08_D_CBA)),
+                ),
+                "applprev_t0": _compare_keyed_tables(
+                    con,
+                    name="repro_applprev_t0",
+                    new_sql=f"SELECT * FROM read_parquet({sql_quote(repro_dir / 'applprev_t0.parquet')})",
+                    base_sql=f"SELECT * FROM read_parquet({sql_quote(prev_path)})",
+                    key_cols=("case_id", "cdays", "num_group1"),
+                    value_cols=("t0days", *APPLPREV_EVENT_COLUMNS[4:]),
+                ),
+                "e08_runtime_sec": repro_e08_meta["runtime_sec"],
+                "applprev_runtime_sec": repro_prev_meta["runtime_sec"],
+            }
+            shutil.rmtree(repro_dir, ignore_errors=True)
 
         # 6. P1.3 Regression verification (must remain untouched & valid against live DATA_LOCK)
         verify_cohort_manifest(
@@ -510,6 +542,8 @@ def _verify_all(extract_dir: Path, workers_meta: dict[str, Any]) -> dict[str, An
         and e08_meta["independent_pit_audit"].get("d2_cls_violations", -1) == 0
         and prev_meta["audit"].get("cdays_ge_t0_violations", -1) == 0
         and prev_meta["audit"].get("unmasked_post_t0_debt_violations", -1) == 0
+        and live_applprev_audit.get("cdays_ge_t0_violations", -1) == 0
+        and live_applprev_audit.get("unmasked_post_t0_debt_violations", -1) == 0
     )
     peak_uss = max(
         e08_meta["resources"]["peak_uss_gb"],
@@ -518,6 +552,8 @@ def _verify_all(extract_dir: Path, workers_meta: dict[str, Any]) -> dict[str, An
     failures: list[str] = []
     if not audit_gate:
         failures.append("PIT audit violations != 0")
+    if not integrity_and_ordering["passed"]:
+        failures.append("Extract unique-key or ordering contract check failed")
     for k, s in schemas.items():
         if not s["passed"]:
             failures.append(f"Schema check failed: {k}")
@@ -526,9 +562,10 @@ def _verify_all(extract_dir: Path, workers_meta: dict[str, Any]) -> dict[str, An
             failures.append(f"Parity check failed: {k}")
     if not e08_view_check["passed"]:
         failures.append("e08_8 Virtual View check failed")
-    for k in ("e08_static", "cba_contract_t0", "applprev_t0"):
-        if not repro[k]["passed"]:
-            failures.append(f"Reproducibility failed: {k}")
+    if not repro.get("skipped", False):
+        for k in ("e08_static", "cba_contract_t0", "applprev_t0"):
+            if not repro[k]["passed"]:
+                failures.append(f"Reproducibility failed: {k}")
     if peak_uss >= RESOURCE_BUDGET_USS_GB:
         failures.append(f"Peak USS {peak_uss} GB >= budget {RESOURCE_BUDGET_USS_GB} GB")
 
@@ -540,6 +577,8 @@ def _verify_all(extract_dir: Path, workers_meta: dict[str, Any]) -> dict[str, An
         "failures": failures,
         "manifest": manifest,
         "workers": workers_meta,
+        "integrity_and_ordering": integrity_and_ordering,
+        "live_applprev_audit": live_applprev_audit,
         "schemas": schemas,
         "parity": parity,
         "e08_8_virtual_view": e08_view_check,
@@ -591,18 +630,47 @@ def _write_markdown_report(result: dict[str, Any]) -> None:
         lines.append(
             f"| `{name}` | `{p['passed']}` | {p['new_rows']:,} | {p['base_rows']:,} | `{p['null_mismatches']}` | `{p['value_mismatches']}` | `{p['max_abs_diffs']}` |"
         )
+    repro_summary = (
+        "NOT_RUN (`--skip-repro`)"
+        if result["reproducibility"].get("skipped", False)
+        else (
+            f"`e08_static={result['reproducibility']['e08_static']['passed']}`, "
+            f"`cba_contract_t0={result['reproducibility']['cba_contract_t0']['passed']}`, "
+            f"`applprev_t0={result['reproducibility']['applprev_t0']['passed']}`"
+        )
+    )
     lines.extend(
         [
             "",
             "## 4. `e08_8` Virtual View, Reproducibility & P1.3 Regression",
             "",
             f"- **`e08_8` Virtual View:** `passed={result['e08_8_virtual_view']['passed']}`, rows={result['e08_8_virtual_view']['rows']:,}, cols={len(result['e08_8_virtual_view']['columns'])}, runtime={result['e08_8_virtual_view']['runtime_sec']}s",
-            f"- **Reproducibility:** `e08_static={result['reproducibility']['e08_static']['passed']}`, `cba_contract_t0={result['reproducibility']['cba_contract_t0']['passed']}`, `applprev_t0={result['reproducibility']['applprev_t0']['passed']}`",
+            f"- **Integrity & Ordering Contract:** `passed={result['integrity_and_ordering']['passed']}`, `cba_contract_t0`: `{result['integrity_and_ordering']['cba_contract_t0']}`, `applprev_t0`: `{result['integrity_and_ordering']['applprev_t0']}`",
+            f"- **Reproducibility:** {repro_summary}",
             f"- **P1.3 Regression:** `passed={result['p1_3_regression']['passed']}`",
         ]
     )
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def publish_with_staging_gate(
+    staging_dir: Path,
+    target_dir: Path,
+    *,
+    verify_fn: Any,
+    allow_replace: bool = False,
+) -> dict[str, Any]:
+    """Verify completely on `staging_dir` BEFORE atomic publish so prior releases stay intact on FAIL."""
+    result = verify_fn(staging_dir)
+    if not result.get("acceptance_passed", False):
+        raise RuntimeError(
+            f"Staging verification FAILED; aborting atomic publish to preserve prior release: {result.get('failures')}"
+        )
+    published = atomic_publish_directory(staging_dir, target_dir, allow_replace=allow_replace)
+    verify_extract_manifest(published, require_diagnostics=True)
+    result["extract_dir"] = str(published)
+    return result
 
 
 def main() -> int:
@@ -611,6 +679,7 @@ def main() -> int:
     parser.add_argument("--out-dir", type=Path, default=None)
     parser.add_argument("--report-path", type=Path, default=None)
     parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--skip-repro", action="store_true")
     parser.add_argument("--allow-replace", action="store_true")
     args = parser.parse_args()
 
@@ -622,10 +691,10 @@ def main() -> int:
         return 0
 
     WORK.mkdir(parents=True, exist_ok=True)
-    e08_report = WORK / "p1_4a_e08_worker.json"
-    prev_report = WORK / "p1_4b_applprev_worker.json"
 
     if not args.verify_only:
+        e08_report = WORK / "p1_4a_e08_worker.json"
+        prev_report = WORK / "p1_4b_applprev_worker.json"
         staging = EXTRACT_BASE / f"_staging_{EXTRACT_RELEASE_ID}"
         if staging.exists():
             shutil.rmtree(staging)
@@ -646,12 +715,21 @@ def main() -> int:
             expected_static_rows=sum(PINNED_AUTHORIZED_COHORT_COUNTS.values()),
             diagnostics={"e08": e08_meta, "applprev": prev_meta},
         )
-        atomic_publish_directory(staging, EXTRACT_DIR, allow_replace=args.allow_replace)
+        result = publish_with_staging_gate(
+            staging,
+            EXTRACT_DIR,
+            verify_fn=lambda s_dir: _verify_all(
+                s_dir,
+                {"e08": e08_meta, "applprev": prev_meta},
+                skip_repro=args.skip_repro,
+            ),
+            allow_replace=args.allow_replace,
+        )
     else:
-        e08_meta = json.loads(e08_report.read_text(encoding="utf-8"))
-        prev_meta = json.loads(prev_report.read_text(encoding="utf-8"))
+        # Never depends on `.tmp/` worker JSONs; reads `extract_diagnostics.json` from the release itself
+        # and re-verifies all Parquet files directly.
+        result = _verify_all(EXTRACT_DIR, workers_meta=None, skip_repro=args.skip_repro)
 
-    result = _verify_all(EXTRACT_DIR, {"e08": e08_meta, "applprev": prev_meta})
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(result, indent=2, default=str) + "\n", encoding="utf-8")
     _write_markdown_report(result)

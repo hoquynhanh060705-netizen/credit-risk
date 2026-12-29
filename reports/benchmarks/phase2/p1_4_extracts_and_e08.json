@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29T11:33:17.771011+00:00",
+  "generated_at_utc": "2026-12-29T12:14:01.802099+00:00",
   "release_id": "EREL_20261229_p1_4",
   "extract_dir": "C:\\Users\\Quynh Anh\\Desktop\\\u0110A2\\credit-risk-data\\02_features\\representation_extracts\\EREL_20261229_p1_4",
   "acceptance_passed": true,
@@ -99,6 +99,42 @@
         "peak_spill_mb": 0.0
       }
     }
+  },
+  "integrity_and_ordering": {
+    "passed": true,
+    "e08_static": {
+      "rows": 1297556,
+      "null_keys": 0,
+      "duplicate_case_ids": 0,
+      "global_order_violations": 0,
+      "ordering_contract": "globally_sorted_by_case_id_asc"
+    },
+    "cba_contract_t0": {
+      "rows": 7377269,
+      "null_keys": 0,
+      "duplicate_case_rn": 0,
+      "invalid_rn_range": 0,
+      "conservation_mismatches": 0,
+      "within_partition_order_violations": 0,
+      "partition_transitions": 7,
+      "global_sort": false,
+      "ordering_contract": "sorted_(case_id,rn)_within_MOD(case_id,8);consumers_must_join_on_(case_id,rn)"
+    },
+    "applprev_t0": {
+      "rows": 5153192,
+      "null_keys": 0,
+      "duplicate_case_num_group1": 0,
+      "duplicate_case_cdays_num_group1": 0,
+      "global_order_violations": 0,
+      "ordering_contract": "globally_sorted_by_(case_id,cdays,num_group1)_asc"
+    }
+  },
+  "live_applprev_audit": {
+    "n_events": 5153192,
+    "n_cases_with_events": 1012883,
+    "cdays_ge_t0_violations": 0,
+    "unmasked_post_t0_debt_violations": 0,
+    "mutually_exclusive_status_violations": 0
   },
   "schemas": {
     "cba_contract_t0": {
@@ -262,7 +298,7 @@
       "e08_static_debt_weighted_dpd": "FLOAT",
       "e08_static_high_util_dpd_max": "FLOAT"
     },
-    "runtime_sec": 2.022,
+    "runtime_sec": 2.065,
     "parity": {
       "name": "e08_8_virtual_view",
       "passed": true,
@@ -276,6 +312,7 @@
     }
   },
   "reproducibility": {
+    "skipped": false,
     "e08_static": {
       "name": "repro_e08_static",
       "passed": true,
@@ -309,8 +346,8 @@
       "value_mismatches": {},
       "max_abs_diffs": {}
     },
-    "e08_runtime_sec": 163.62,
-    "applprev_runtime_sec": 4.65
+    "e08_runtime_sec": 165.68,
+    "applprev_runtime_sec": 4.79
   },
   "p1_3_regression": {
     "passed": true,

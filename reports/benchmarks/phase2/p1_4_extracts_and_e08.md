@@ -1,6 +1,6 @@
 # Phase 2 P1.4 — Representation Extracts (`EREL_20261229_p1_4`), `e08_8` & Parity Report
 
-- **Generated (UTC):** `2026-12-29T11:33:17.771011+00:00`
+- **Generated (UTC):** `2026-12-29T12:14:01.802099+00:00`
 - **Release:** `EREL_20261229_p1_4` (`C:\Users\Quynh Anh\Desktop\ĐA2\credit-risk-data\02_features\representation_extracts\EREL_20261229_p1_4`)
 - **Acceptance Passed:** `True`
 - **Failures:** `[]`
@@ -31,6 +31,7 @@
 
 ## 4. `e08_8` Virtual View, Reproducibility & P1.3 Regression
 
-- **`e08_8` Virtual View:** `passed=True`, rows=1,297,556, cols=9, runtime=2.022s
+- **`e08_8` Virtual View:** `passed=True`, rows=1,297,556, cols=9, runtime=2.065s
+- **Integrity & Ordering Contract:** `passed=True`, `cba_contract_t0`: `{'rows': 7377269, 'null_keys': 0, 'duplicate_case_rn': 0, 'invalid_rn_range': 0, 'conservation_mismatches': 0, 'within_partition_order_violations': 0, 'partition_transitions': 7, 'global_sort': False, 'ordering_contract': 'sorted_(case_id,rn)_within_MOD(case_id,8);consumers_must_join_on_(case_id,rn)'}`, `applprev_t0`: `{'rows': 5153192, 'null_keys': 0, 'duplicate_case_num_group1': 0, 'duplicate_case_cdays_num_group1': 0, 'global_order_violations': 0, 'ordering_contract': 'globally_sorted_by_(case_id,cdays,num_group1)_asc'}`
 - **Reproducibility:** `e08_static=True`, `cba_contract_t0=True`, `applprev_t0=True`
 - **P1.3 Regression:** `passed=True`

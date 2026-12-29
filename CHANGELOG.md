@@ -2,6 +2,13 @@
 
 Record completed changes only: date, task, agent, files, change, checks and handoff. Pending portions stay explicitly pending; no-op tasks need only a handoff. Domain-specific remediation logs remain intact and authoritative in their own scope.
 
+## 2026-12-29 - PHASE2 P1 CLOSURE & P2 IMPLEMENTATION PLAN (P1 ACCEPTED; P2 OPENED)
+
+- Agent: Lead Implementer (`antigravity`). Reviewer: `claude-code` (Round 1 `APPROVED WITH NOTES`, R53–R54).
+- Files: `src/credit_risk/features/{__init__.py,manifest.py}`, `scripts/p1_4_materialize_and_verify.py`, `tests/unit/features/test_p1_4_extracts_and_transforms.py`, `docs/REVIEW_LOG.md`, `docs/architecture/PHASE2_P2_IMPLEMENTATION_PLAN.md`, `DECISIONS.md`, `PROJECT_STATE.md`, `reports/benchmarks/phase2/p1_4_extracts_and_e08.{json,md}`.
+- Change: Recorded Claude Code Round 1 `APPROVED WITH NOTES` (R53, R54); added `publish_with_staging_gate` (verifies full staging before `atomic_publish_directory` to preserve prior release on FAIL); decoupled `--verify-only` from `.tmp/p1_4_run` worker JSONs via `load_and_verify_extract_diagnostics` + direct parquet re-audit (while explicitly keeping B3 baselines in `.tmp/phase2_bench` for parity); fixed `--skip-repro` to record `passed=None, status=NOT_RUN` (`build_skipped_repro_state`); added `verify_extract_integrity_and_ordering` and negative tests without rebuilding `EREL_20261229_p1_4`. Revised `PHASE2_P2_IMPLEMENTATION_PLAN.md` to resolve `MAJOR-1` (banning TEST-touching `performance.backtest` / `drift.monitor`) and `MINOR-1..4`. Human accepted Phase 2 P1 and authorized opening Phase 2 P2.
+- Checks: verified after final edits via `fast_check.py`, `pytest`, `fast_verify --scope gold`, `fast_verify --scope training`, and full `p1_4_materialize_and_verify.py --verify-only` (without `--skip-repro` or `.tmp/p1_4_run`); `05_artifacts/mlflow`, `02_silver`, `FREL_20261229_p1_3`, `EREL_20261229_p1_4` payload, serving & `TEST` untouched.
+
 ## 2026-12-29 - PHASE2 P1.4 EXTRACTS, E08_8 VIEW, NEUTRAL TRANSFORMS & CATALOG DEPRECATION (DEC-ARCH-002, PENDING_REVIEW)
 
 - Agent: Lead Implementer (`antigravity`). Reviewer: `claude-code` (pending independent review).
