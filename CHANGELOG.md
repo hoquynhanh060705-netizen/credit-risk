@@ -2,6 +2,13 @@
 
 Record completed changes only: date, task, agent, files, change, checks and handoff. Pending portions stay explicitly pending; no-op tasks need only a handoff. Domain-specific remediation logs remain intact and authoritative in their own scope.
 
+## 2026-12-29 - PHASE2 P1.1 CANONICAL SOURCE VIEWS & SOURCE DQ GATE (DEC-ARCH-002, PENDING_REVIEW)
+
+- Agent: Lead Implementer (`antigravity`). Reviewer: `claude-code` (pending independent review).
+- Files: `src/credit_risk/features/{__init__.py,sources.py,dq_gate.py}`, `scripts/p1_1_source_parity.py`, `scripts/fast_check.py`, `tests/policy/test_repo_policies.py`, `tests/unit/features/test_p1_1_sources_and_dq.py`, `reports/benchmarks/phase2/p1_1_source_parity.{json,md}`, `docs/architecture/PHASE2_P1_ARCHITECTURE_REFINEMENT.md`, `DECISIONS.md`, `PROJECT_STATE.md`.
+- Change: Implemented `Canonical Source Views` (`TRY_CAST` pre-check, `SAFE_NULL`, `split_map` non-TEST perimeter, SHA-256 `DATA_LOCK` verification) and `SourceDQReport` / `run_source_dq_gate` (grain uniqueness, bi-directional anti-join, quarantine parity); synced `G5a`/`G12` guards; verified 8/8 remaining used tables against `SREL_20261110_train_v2` (Read-Only).
+- Checks: `fast_check.py` PASS; `test_p1_1_sources_and_dq.py` + `test_repo_policies.py` PASS; `p1_1_source_parity.py` 8/8 tables `dq_pass=True`, `parity_pass=True` (`0` exact & `float32` mismatches, `0` `TRY_CAST` errors). No TEST access, no retraining, no Silver deletion, P1.2–P1.4 not started.
+
 ## 2026-12-29 - PHASE2 B1-B3 AND P0 (DEC-ARCH-001, PENDING_REVIEW)
 
 - Agent: Lead Coder (`claude-code`). Reviewer: Antigravity (not yet run).

@@ -56,7 +56,7 @@ def _is_forbidden_import(source_pkg: str, target: str) -> bool:
             or target.startswith("credit_risk.experiments.")
             or (len(parts) >= 3 and parts[:2] == ["credit_risk", "models"] and parts[2].startswith("train"))
         )
-    if source_pkg in ("gold", "silver", "ingestion"):
+    if source_pkg in ("gold", "silver", "ingestion", "features"):
         return target == "credit_risk.api" or target.startswith("credit_risk.api.")
     return False
 
@@ -334,8 +334,8 @@ def check_file(path: Path) -> list[Diagnostic]:
                 f"Hardcoded split date literal '{lit}'. Split logic is owned exclusively by 'src/credit_risk/silver/split_map.py'."
             ))
 
-    # 5. G5a T0 comparison drift (if in gold/ and not in reviewed inventory)
-    if rel_path.startswith("src/credit_risk/gold/"):
+    # 5. G5a T0 comparison drift (if in gold/ or features/ and not in reviewed inventory)
+    if rel_path.startswith(("src/credit_risk/gold/", "src/credit_risk/features/")):
         hits = find_t0_comparisons(source_text, rel_path)
         reviewed_count = G5A_REVIEWED_INVENTORY.get(rel_path, 0)
         if len(hits) != reviewed_count:

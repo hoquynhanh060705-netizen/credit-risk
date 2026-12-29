@@ -66,9 +66,12 @@ def diff_inventory(found: Counter, reviewed: dict) -> dict:
 @pytest.mark.policy
 def test_gold_t0_comparison_inventory():
     found: Counter = Counter()
-    for path in sorted((PKG / "gold").glob("*.py")):
-        for rel, _, _ in find_t0_comparisons(path.read_text(encoding="utf-8"), _rel(path)):
-            found[rel] += 1
+    for folder in ("gold", "features"):
+        pkg_dir = PKG / folder
+        if pkg_dir.is_dir():
+            for path in sorted(pkg_dir.glob("*.py")):
+                for rel, _, _ in find_t0_comparisons(path.read_text(encoding="utf-8"), _rel(path)):
+                    found[rel] += 1
     assert diff_inventory(found, G5A_REVIEWED_INVENTORY) == {}, "T0 comparison sites changed: review and update G5A_REVIEWED_INVENTORY"
 
 
@@ -135,7 +138,7 @@ def _forbidden(source_pkg: str, target: str) -> bool:
         return (target == "scripts" or target.startswith("scripts.")
                 or target == "credit_risk.experiments" or target.startswith("credit_risk.experiments.")
                 or (len(parts) >= 3 and parts[:2] == ["credit_risk", "models"] and parts[2].startswith("train")))
-    if source_pkg in ("gold", "silver", "ingestion"):
+    if source_pkg in ("gold", "silver", "ingestion", "features"):
         return target == "credit_risk.api" or target.startswith("credit_risk.api.")
     return False
 
@@ -179,6 +182,7 @@ def test_module_import_boundaries():
     ("credit_risk.gold.x", "from credit_risk.api import app", ["credit_risk.api", "credit_risk.api.app"]),
     ("credit_risk.silver.x", "import credit_risk.api.config", ["credit_risk.api.config"]),
     ("credit_risk.ingestion.x", "from ..api.config import C", ["credit_risk.api.config", "credit_risk.api.config.C"]),
+    ("credit_risk.features.sources", "from credit_risk.api import service", ["credit_risk.api", "credit_risk.api.service"]),
 ])
 def test_n_p1_07_forbidden_imports_detected(module, src, expected):
     assert [t for _, t in find_forbidden_imports(src, module)] == expected

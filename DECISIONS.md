@@ -703,6 +703,19 @@ Use ID, date, problem, alternatives, choice, reason, consequences/limits, status
 - Status: ACCEPTED (architecture choice); feasibility PENDING_REVIEW.
 - Approval evidence: Human Phase 2 instruction of 2026-12-29 (scope B1-B3 and P0 only).
 
+## DEC-ARCH-002 - Phase 2 P1 Architecture Refinement and P1.1 Authorization
+
+- Date: 2026-12-29; task: PHASE2-P1-1 (`docs/architecture/PHASE2_P1_ARCHITECTURE_REFINEMENT.md`).
+- Problem: Phase 1 retained Medallion framing in parts and left open module placement, numeric parity rules for `float32` vs non-float columns, and Silver retention during P1.
+- Choice:
+  - **D-P1-01 (APPROVED):** Pure Batch FTI + Virtual Feature Views (assembly contract) + Cached Split Matrices (training speedup per B2).
+  - **D-P1-02 (APPROVED WITH CONDITIONS):** `float32` parity (`0` diff) applies only to features stored as `float32` in model matrices; IDs, integers, dates/strings, categoricals, and NULL masks must match 100% exactly.
+  - **D-P1-03 (APPROVED):** Place new Feature Pipeline modules under `src/credit_risk/features/`, synchronously extending `G5a`/`G12`/`G16` and `tests/policy/test_repo_policies.py` without weakening existing guards.
+  - **D-P1-04 (APPROVED):** Keep `02_silver` (`SREL_20261110_train_v2`) strictly Read-Only throughout P1.
+- **Authority granted:** Implement **P1.1 (Canonical Source Views & Source DQ Gate)** and extended source parity verification on used tables (reusing B1 on the 4 already-measured tables), plus unit/policy tests. **No** authority for P1.2–P1.4, TEST access, retraining, serving changes, or deleting/moving `02_silver`.
+- Status: ACCEPTED (design & P1.1 implementation authorized); P1.1 PENDING_REVIEW.
+- Approval evidence: Human Phase 2 P1 approval on 2026-12-29 (`D-P1-01`..`D-P1-04`, P1.1 scope only).
+
 ## Existing authoritative decision routes - no new approval
 
 - [Research versus production PIT policy](reports/pit_governance_review/pit_governance_run_20261013T071000Z/research_vs_production_pit_policy.md): retain its original approved scope and unresolved production/eligibility gates.
