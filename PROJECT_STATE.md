@@ -29,7 +29,7 @@ Chi tiết và số liệu: [CHANGELOG](CHANGELOG.md), [DECISIONS](DECISIONS.md)
 - **PIT1 Completion Suite (`DEC-EXP-023`)** — COMPLETED_WITH_DOCUMENTED_LIMITATIONS, `POST-LOCKBOX EXPLORATORY`: [report](reports/experiments/pit1_completion_suite/report.md).
 - **D126 Stability / Threshold (`DEC-EXP-020/021`)** — CLOSED_WITH_DOCUMENTED_LIMITATIONS: [stability](reports/experiments/d126_decision_stability/report.md), [threshold](reports/experiments/d126_threshold_analysis/report.md).
 - **Phase 2 B1–B3 + P0 (`DEC-ARCH-001`)** — Review Round 2 LGTM (3 MAJOR resolved); MLflow pytest isolated; [benchmark](reports/benchmarks/phase2/README.md). 2 test cũ `test_g1_5_challenger_v5.py` FAIL (đòi 134 biến).
-- **Phase 2 P1.1 & P1.2 — ACCEPTED (`DEC-ARCH-002`, 29/12); P1.3 — PENDING_REVIEW Round 2 (chốt B2 + D-P1-02 Addendum):** `FREL_20261229_p1_3` + Cached `pit1_comp_124`/`comp_106` đạt `acceptance_passed=True` (đã vá `MAJ-P13-01` dung sai hẹp `STDDEV_POP` 11 ô & `MAJ-P13-02` live `DATA_LOCK.json` hash); 4/4 repro `identical=True`; Peak USS ≤ `1.993 GB`. `e08_8` dời P1.4; `Silver` Read-Only.
+- **Phase 2 P1.1–P1.3 ACCEPTED (`DEC-ARCH-002`); P1.4 PENDING_REVIEW (29/12):** P1.3 (`FREL_20261229_p1_3`) Claude R2 APPROVED; P1.4 (`EREL_20261229_p1_4`: single-pass `cba_contract_t0`+`e08_static`, `applprev_t0`, `e08_8` view, `transforms.py`, `catalog.yaml` DEPRECATED) `acceptance_passed=True`, 6/6 parity `0/0/0`, Peak USS ≤ `1.223 GB`; Silver Read-Only, P2 chưa mở.
 
 ## Blocker và ưu tiên
 

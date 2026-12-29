@@ -91,26 +91,17 @@ def read_blind(path: Path, columns: list[str] | None = None) -> pd.DataFrame:
 
 
 def lockbox_case_transform(frame: pd.DataFrame) -> np.ndarray:
-    """`hetero_gnn_e08.case_transform`, but an employment_length outside the 3 known labels becomes NaN instead of raising (OOD patch)."""
-    from credit_risk.models import hetero_gnn_e08 as G
+    """Shared E08 case attribute transform with OOD `employment_length` -> NaN safety."""
+    from credit_risk.features.transforms import lockbox_case_transform as _shared_case_transform
 
-    f = frame.copy()
-    emp = f["employment_length"].astype(object)
-    f["employment_length"] = emp.where(emp.isin(list(G.EMPLOYMENT_ORDINAL)), other=np.nan)
-    return G.case_transform(f)
+    return _shared_case_transform(frame)
 
 
 def cap_sequences(store: Any, k: int = SEQ_CAP) -> tuple[Any, np.ndarray]:
     """Keep the k most recent events per case (OOD patch for n > 20). Returns (capped store, seq_capped = n_raw >= k)."""
-    from credit_risk.models import hetero_gnn_e08 as G
-    from credit_risk.models import sequence_e06_e07 as S
+    from credit_risk.features.transforms import cap_sequences as _shared_cap_sequences
 
-    n_raw = store.n_ev.copy()
-    capped = (n_raw >= k).astype(np.float64)
-    if n_raw.max(initial=0) <= k:  # nothing to cut (always the case on TRAIN / VALIDATION)
-        return store, capped
-    offsets, pos = G.cap_last_k(store.offsets, k)
-    return S.RaggedSequences(store.case_id, offsets, store.x[pos], store.cdays[pos], store.t0days, store.raw[pos]), capped
+    return _shared_cap_sequences(store, k=k)
 
 
 def load_vocab() -> dict[str, list[str]]:

@@ -164,3 +164,108 @@ def verify_cohort_manifest(
         if actual_sha != meta.get("sha256"):
             raise ValueError(f"SHA-256 mismatch on '{fp}': expected {meta.get('sha256')}, got {actual_sha}")
     return manifest
+
+
+def write_extract_manifest(
+    extract_dir: Path,
+    *,
+    release_id: str,
+    source_lock_sha256: str,
+    split_map_sha256: str,
+    pit_policy_hash: str,
+    e08_formula_hash: str,
+    applprev_formula_hash: str | None,
+    included_extracts: Sequence[str],
+    expected_static_rows: int,
+    diagnostics: Mapping[str, Any],
+) -> Path:
+    """Persist `extract_manifest.json` + `extract_diagnostics.json` for P1.4 representation extracts."""
+    extract_dir = Path(extract_dir)
+    assert_no_test_perimeter(extract_dir)
+    files_meta: dict[str, dict[str, Any]] = {}
+    for stem in included_extracts:
+        fp = extract_dir / f"{stem}.parquet"
+        if not fp.is_file():
+            raise FileNotFoundError(f"Expected extract parquet missing: {fp}")
+        assert_no_forbidden_label_columns_in_parquet(fp)
+        nrows = pq.ParquetFile(fp).metadata.num_rows
+        if stem == "e08_static" and nrows != expected_static_rows:
+            raise ValueError(f"{fp.name}: row count {nrows} != expected {expected_static_rows}")
+        files_meta[fp.name] = {
+            "sha256": compute_file_sha256(fp),
+            "rows": int(nrows),
+            "size_bytes": fp.stat().st_size,
+        }
+
+    file_hashes_digest = hashlib.sha256(
+        json.dumps({k: v["sha256"] for k, v in sorted(files_meta.items())}, sort_keys=True).encode("utf-8")
+    ).hexdigest()
+
+    manifest = {
+        "schema_version": "P1.4-extracts-v1",
+        "release_id": release_id,
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "test_rows": 0,
+        "expected_static_rows": int(expected_static_rows),
+        "included_extracts": list(included_extracts),
+        "hashes": {
+            "source_lock_sha256": source_lock_sha256,
+            "split_map_sha256": split_map_sha256,
+            "pit_policy_hash": pit_policy_hash,
+            "e08_formula_hash": e08_formula_hash,
+            "applprev_formula_hash": applprev_formula_hash,
+            "payload_digest_sha256": file_hashes_digest,
+        },
+        "files": files_meta,
+    }
+    diag_path = extract_dir / "extract_diagnostics.json"
+    diag_path.write_text(json.dumps(diagnostics, indent=2, default=str) + "\n", encoding="utf-8")
+    manifest_path = extract_dir / "extract_manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return manifest_path
+
+
+def verify_extract_manifest(
+    extract_dir: Path,
+    *,
+    expected_source_lock_sha256: str | None = None,
+    expected_split_map_sha256: str | None = None,
+    expected_pit_policy_hash: str | None = None,
+    expected_e08_formula_hash: str | None = None,
+    expected_applprev_formula_hash: str | None = None,
+    required_files: Sequence[str] = (),
+) -> dict[str, Any]:
+    """Fail-closed verification of P1.4 extract release files, SHA-256, zero-label, and lineage."""
+    extract_dir = Path(extract_dir)
+    assert_no_test_perimeter(extract_dir)
+    manifest_path = extract_dir / "extract_manifest.json"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"extract_manifest.json not found in {extract_dir}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("test_rows", -1) != 0:
+        raise ValueError(f"SAFE-01 Violation: extract manifest test_rows={manifest.get('test_rows')}")
+    hashes = manifest.get("hashes", {})
+    checks = (
+        ("source_lock_sha256", expected_source_lock_sha256),
+        ("split_map_sha256", expected_split_map_sha256),
+        ("pit_policy_hash", expected_pit_policy_hash),
+        ("e08_formula_hash", expected_e08_formula_hash),
+        ("applprev_formula_hash", expected_applprev_formula_hash),
+    )
+    for key, exp in checks:
+        if exp is not None and hashes.get(key) != exp:
+            raise ValueError(f"Extract lineage mismatch on '{key}': expected {exp}, got {hashes.get(key)}")
+
+    files_meta = manifest.get("files", {})
+    for req in required_files:
+        if req not in files_meta:
+            raise FileNotFoundError(f"Required extract file '{req}' missing from extract_manifest.json")
+    for fname, meta in files_meta.items():
+        fp = extract_dir / fname
+        if not fp.is_file():
+            raise FileNotFoundError(f"Missing extract file listed in manifest: {fp}")
+        assert_no_forbidden_label_columns_in_parquet(fp)
+        actual_sha = compute_file_sha256(fp)
+        if actual_sha != meta.get("sha256"):
+            raise ValueError(f"SHA-256 mismatch on '{fp}': expected {meta.get('sha256')}, got {actual_sha}")
+    return manifest

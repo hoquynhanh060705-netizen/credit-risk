@@ -2,6 +2,13 @@
 
 Record completed changes only: date, task, agent, files, change, checks and handoff. Pending portions stay explicitly pending; no-op tasks need only a handoff. Domain-specific remediation logs remain intact and authoritative in their own scope.
 
+## 2026-12-29 - PHASE2 P1.4 EXTRACTS, E08_8 VIEW, NEUTRAL TRANSFORMS & CATALOG DEPRECATION (DEC-ARCH-002, PENDING_REVIEW)
+
+- Agent: Lead Implementer (`antigravity`). Reviewer: `claude-code` (pending independent review).
+- Files: `src/credit_risk/features/{__init__.py,depth2_e08.py,sequence_extract.py,transforms.py,manifest.py,views.py}`, `src/credit_risk/lockbox/pipeline.py`, `scripts/p1_4_materialize_and_verify.py`, `tests/unit/features/{test_p1_3_pipeline_and_cache.py,test_p1_4_extracts_and_transforms.py}`, `reports/benchmarks/phase2/p1_4_extracts_and_e08.{json,md}`, `../credit-risk-data/04_feature_store/offline/catalog.yaml` (marked `DEPRECATED`), `DECISIONS.md`, `PROJECT_STATE.md`.
+- Change: (P1.4A) Extracted E08 CBA builder from `models/` into `features/depth2_e08.py` (G12 compliant), materialized `cba_contract_t0.parquet` (`7,377,269` rows, capped `K_MAX=20`) + `e08_static.parquet` (`1,297,556` rows computed BEFORE cap) in one 8-partition pass (`DuckDB 1500MB / 2 threads`), and enabled `e08_8` Virtual View in `views.py`. (P1.4B) Extracted raw PIT `applprev_t0.parquet` (`5,153,192` rows, zero z-scoring) into `features/sequence_extract.py`. (P1.4C) Extracted neutral `lockbox_case_transform` & `cap_sequences` into `features/transforms.py` and delegated `lockbox/pipeline.py` to them. (P1.4D) Published `EREL_20261229_p1_4` with `extract_manifest.json` (5-hash verification + live `DATA_LOCK.json`), verified 0 code/script/test consumers of `catalog.yaml` and marked it `DEPRECATED`.
+- Checks: verified after final edits via `fast_check.py`, `pytest`, `fast_verify --scope gold`, `fast_verify --scope training`, `p1_4_materialize_and_verify.py --verify-only` (`acceptance_passed=True`, 6/6 parity `0/0/0`, `e08_8` `1,297,556 x 8`, 3/3 repro `True`, P1.3 regression `True`, 0 PIT violations, Peak USS ≤ `1.223 GB`); `05_artifacts/mlflow`, `02_silver`, `FREL_20261229_p1_3`, serving & `TEST` unchanged. Handoff to `claude-code` for independent review; Phase 2 P2 NOT opened.
+
 ## 2026-12-29 - PHASE2 P1.3 ROUND 1 FIXES (MAJ-P13-01, MAJ-P13-02, PENDING_REVIEW R2)
 
 - Agent: Lead Implementer (`antigravity`). Reviewer: `claude-code` (Round 1 `CHANGES REQUIRED`, 0 BLOCKER, 2 MAJOR).

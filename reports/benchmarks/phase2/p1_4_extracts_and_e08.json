@@ -1,0 +1,339 @@
+{
+  "generated_at_utc": "2026-12-29T11:33:17.771011+00:00",
+  "release_id": "EREL_20261229_p1_4",
+  "extract_dir": "C:\\Users\\Quynh Anh\\Desktop\\\u0110A2\\credit-risk-data\\02_features\\representation_extracts\\EREL_20261229_p1_4",
+  "acceptance_passed": true,
+  "failures": [],
+  "manifest": {
+    "schema_version": "P1.4-extracts-v1",
+    "release_id": "EREL_20261229_p1_4",
+    "created_at_utc": "2026-12-29T11:18:07.800407+00:00",
+    "test_rows": 0,
+    "expected_static_rows": 1297556,
+    "included_extracts": [
+      "cba_contract_t0",
+      "e08_static",
+      "applprev_t0"
+    ],
+    "hashes": {
+      "source_lock_sha256": "26bb7de63459f75915e3c64154ad6c11c42739f33240680da54a45393ba71a95",
+      "split_map_sha256": "174cdc5a15b2927ebc493428653d7bab433e94aeea4010c7cc0793907f1506c5",
+      "pit_policy_hash": "fb342bf5e707891ddec10d45a0bdd16fca562b5935ed8aaf6589d6f91dcde977",
+      "e08_formula_hash": "c7d5220a4aece4a81c28ff0eec111a06332ad093db973aa714d1b7647e658faa",
+      "applprev_formula_hash": "5a74f066e6d4272dc77607f9b9fb1916f4c83743b871ef9424e73b39db9b6e5e",
+      "payload_digest_sha256": "0493bd2ef4692763cfb8051b407fe4b55c79be4ce41c8f4160a18dd5e44381b0"
+    },
+    "files": {
+      "cba_contract_t0.parquet": {
+        "sha256": "9fafc3d6538e05a4dc0efc86e19482e2576945cd96841ed10184d7a58325578e",
+        "rows": 7377269,
+        "size_bytes": 93768055
+      },
+      "e08_static.parquet": {
+        "sha256": "384ffe8c223917dda741cab525249f906bebaa56ac2309997e4eb0f88ab43f0c",
+        "rows": 1297556,
+        "size_bytes": 6520313
+      },
+      "applprev_t0.parquet": {
+        "sha256": "406d023ed198678373783d31895f1b55d26e6e67f2bcef8dded615167fb10dfe",
+        "rows": 5153192,
+        "size_bytes": 57903411
+      }
+    }
+  },
+  "workers": {
+    "e08": {
+      "spec_id": "SPEC-E08-CBA-CONTRACT-AND-STATIC8-V1",
+      "formula_hash": "c7d5220a4aece4a81c28ff0eec111a06332ad093db973aa714d1b7647e658faa",
+      "e08_static_rows": 1297556,
+      "cba_contract_rows": 7377269,
+      "a1_raw_nonfinite": {},
+      "a2_raw_nonfinite": {},
+      "node_audit": {
+        "nodes_total": 7690830,
+        "nodes_active": 2319097,
+        "nodes_closed": 5371733,
+        "closed_nodes_with_post_t0_repayment": 0,
+        "nodes_with_start_ge_t0": 0,
+        "nodes_d2_not_before_t0": 0,
+        "nodes_matched_d1_d2": 7360796,
+        "d1_rows_raw": 13347902,
+        "d1_duplicate_rows": 0,
+        "closed_slots_post_t0_repayment_dropped": 29526,
+        "closed_slots_post_t0_start_dropped": 2434
+      },
+      "independent_pit_audit": {
+        "d2_act_slots_kept": 39646903,
+        "d2_cls_slots_kept": 118432815,
+        "d2_act_violations": 0,
+        "d2_cls_violations": 0,
+        "d1_raw_rows_closed_repayment_ge_t0": 29526,
+        "d1_raw_rows_closed_start_ge_t0": 2434,
+        "d1_raw_rows_active_start_ge_t0": 22724
+      },
+      "runtime_sec": 170.46,
+      "resources": {
+        "peak_rss_gb": 1.263,
+        "peak_uss_gb": 1.223,
+        "peak_spill_mb": 0.0
+      }
+    },
+    "applprev": {
+      "extract": "applprev_t0",
+      "spec_id": "SPEC-E06-E07-APPLPREV-RAW-PIT-V1",
+      "formula_hash": "5a74f066e6d4272dc77607f9b9fb1916f4c83743b871ef9424e73b39db9b6e5e",
+      "raw_authorized_rows": 5271142,
+      "dropped_creation_null_or_ge_t0": 117950,
+      "prev_raw_nonfinite": {},
+      "audit": {
+        "n_events": 5153192,
+        "n_cases_with_events": 1012883,
+        "cdays_ge_t0_violations": 0,
+        "unmasked_post_t0_debt_violations": 0,
+        "mutually_exclusive_status_violations": 0
+      },
+      "runtime_sec": 4.61,
+      "resources": {
+        "peak_rss_gb": 0.754,
+        "peak_uss_gb": 0.722,
+        "peak_spill_mb": 0.0
+      }
+    }
+  },
+  "schemas": {
+    "cba_contract_t0": {
+      "passed": true,
+      "actual_types": {
+        "case_id": "int64",
+        "rn": "int64",
+        "x0": "float",
+        "x1": "float",
+        "x2": "float",
+        "x3": "float",
+        "x4": "float",
+        "x5": "float",
+        "x6": "float",
+        "x7": "float",
+        "x8": "float",
+        "x9": "float",
+        "x10": "float",
+        "x11": "float",
+        "x12": "float",
+        "x13": "float",
+        "x14": "float",
+        "x15": "float"
+      },
+      "mismatches": {}
+    },
+    "e08_static": {
+      "passed": true,
+      "actual_types": {
+        "case_id": "int64",
+        "date_decision": "date32[day]",
+        "WEEK_NUM": "int64",
+        "total_nodes": "int32",
+        "e08_cba_capped": "float",
+        "e08_static_d1_d2_matched_count": "float",
+        "e08_static_act_dpd_6m_max": "float",
+        "e08_static_cls_dpd_6m_max": "float",
+        "e08_static_min_months_ago": "float",
+        "e08_static_recent6m_dpd_contract_ratio": "float",
+        "e08_static_debt_weighted_dpd": "float",
+        "e08_static_high_util_dpd_max": "float"
+      },
+      "mismatches": {}
+    },
+    "applprev_t0": {
+      "passed": true,
+      "actual_types": {
+        "case_id": "int64",
+        "num_group1": "int64",
+        "cdays": "int32",
+        "t0days": "int32",
+        "has_valid_debt_obs": "float",
+        "is_approved_pit": "float",
+        "is_activated_pit": "float",
+        "status_declined": "float",
+        "status_closed_pit": "float",
+        "status_closure_unverified": "float",
+        "status_active_pit": "float",
+        "status_tender": "float",
+        "credamount": "float",
+        "annuity": "float",
+        "income": "float",
+        "tenor": "float",
+        "currdebt_pit": "float",
+        "actualdpd_pit": "float"
+      },
+      "mismatches": {}
+    }
+  },
+  "parity": {
+    "b3_cba_contract_t0": {
+      "name": "b3_cba_contract_t0",
+      "passed": true,
+      "new_rows": 7377269,
+      "base_rows": 7377269,
+      "extra_in_new": 0,
+      "missing_in_new": 0,
+      "null_mismatches": {},
+      "value_mismatches": {},
+      "max_abs_diffs": {}
+    },
+    "b3_cba_static_t0": {
+      "name": "b3_cba_static_t0",
+      "passed": true,
+      "new_rows": 1297556,
+      "base_rows": 1297556,
+      "extra_in_new": 0,
+      "missing_in_new": 0,
+      "null_mismatches": {},
+      "value_mismatches": {},
+      "max_abs_diffs": {}
+    },
+    "e08_static_train_fit": {
+      "name": "e08_static_train_fit",
+      "passed": true,
+      "new_rows": 828906,
+      "base_rows": 828906,
+      "extra_in_new": 0,
+      "missing_in_new": 0,
+      "null_mismatches": {},
+      "value_mismatches": {},
+      "max_abs_diffs": {}
+    },
+    "e08_static_train_stop": {
+      "name": "e08_static_train_stop",
+      "passed": true,
+      "new_rows": 241856,
+      "base_rows": 241856,
+      "extra_in_new": 0,
+      "missing_in_new": 0,
+      "null_mismatches": {},
+      "value_mismatches": {},
+      "max_abs_diffs": {}
+    },
+    "e08_static_validation": {
+      "name": "e08_static_validation",
+      "passed": true,
+      "new_rows": 226794,
+      "base_rows": 226794,
+      "extra_in_new": 0,
+      "missing_in_new": 0,
+      "null_mismatches": {},
+      "value_mismatches": {},
+      "max_abs_diffs": {}
+    },
+    "b3_applprev_t0": {
+      "name": "b3_applprev_t0",
+      "passed": true,
+      "new_rows": 5153192,
+      "base_rows": 5153192,
+      "extra_in_new": 0,
+      "missing_in_new": 0,
+      "null_mismatches": {},
+      "value_mismatches": {},
+      "max_abs_diffs": {},
+      "row_order_mismatches": 0
+    }
+  },
+  "e08_8_virtual_view": {
+    "passed": true,
+    "rows": 1297556,
+    "columns": [
+      "case_id",
+      "e08_cba_capped",
+      "e08_static_d1_d2_matched_count",
+      "e08_static_act_dpd_6m_max",
+      "e08_static_cls_dpd_6m_max",
+      "e08_static_min_months_ago",
+      "e08_static_recent6m_dpd_contract_ratio",
+      "e08_static_debt_weighted_dpd",
+      "e08_static_high_util_dpd_max"
+    ],
+    "dtypes": {
+      "case_id": "BIGINT",
+      "e08_cba_capped": "FLOAT",
+      "e08_static_d1_d2_matched_count": "FLOAT",
+      "e08_static_act_dpd_6m_max": "FLOAT",
+      "e08_static_cls_dpd_6m_max": "FLOAT",
+      "e08_static_min_months_ago": "FLOAT",
+      "e08_static_recent6m_dpd_contract_ratio": "FLOAT",
+      "e08_static_debt_weighted_dpd": "FLOAT",
+      "e08_static_high_util_dpd_max": "FLOAT"
+    },
+    "runtime_sec": 2.022,
+    "parity": {
+      "name": "e08_8_virtual_view",
+      "passed": true,
+      "new_rows": 1297556,
+      "base_rows": 1297556,
+      "extra_in_new": 0,
+      "missing_in_new": 0,
+      "null_mismatches": {},
+      "value_mismatches": {},
+      "max_abs_diffs": {}
+    }
+  },
+  "reproducibility": {
+    "e08_static": {
+      "name": "repro_e08_static",
+      "passed": true,
+      "new_rows": 1297556,
+      "base_rows": 1297556,
+      "extra_in_new": 0,
+      "missing_in_new": 0,
+      "null_mismatches": {},
+      "value_mismatches": {},
+      "max_abs_diffs": {}
+    },
+    "cba_contract_t0": {
+      "name": "repro_cba_contract_t0",
+      "passed": true,
+      "new_rows": 7377269,
+      "base_rows": 7377269,
+      "extra_in_new": 0,
+      "missing_in_new": 0,
+      "null_mismatches": {},
+      "value_mismatches": {},
+      "max_abs_diffs": {}
+    },
+    "applprev_t0": {
+      "name": "repro_applprev_t0",
+      "passed": true,
+      "new_rows": 5153192,
+      "base_rows": 5153192,
+      "extra_in_new": 0,
+      "missing_in_new": 0,
+      "null_mismatches": {},
+      "value_mismatches": {},
+      "max_abs_diffs": {}
+    },
+    "e08_runtime_sec": 163.62,
+    "applprev_runtime_sec": 4.65
+  },
+  "p1_3_regression": {
+    "passed": true,
+    "cohort_manifest_ok": true,
+    "cached_profiles": {
+      "pit1_comp_124": [
+        "pit1_comp_124_c22b8d8b595c"
+      ],
+      "comp_106": [
+        "comp_106_5753c8474b17"
+      ]
+    }
+  },
+  "resource_summary": {
+    "e08_peak_rss_gb": 1.263,
+    "e08_peak_uss_gb": 1.223,
+    "e08_peak_spill_mb": 0.0,
+    "e08_runtime_sec": 170.46,
+    "applprev_peak_rss_gb": 0.754,
+    "applprev_peak_uss_gb": 0.722,
+    "applprev_peak_spill_mb": 0.0,
+    "applprev_runtime_sec": 4.61,
+    "max_peak_uss_gb": 1.223,
+    "uss_budget_gb": 3.5
+  }
+}

@@ -220,7 +220,7 @@ def test_p1_3a_b_c_end_to_end_pit_strictness_and_vocab(tmp_path: Path) -> None:
     assert "has_tax_records" not in d08
     assert d08["deposit_record_count"][d08["case_id"].index(3)] == 0  # NULL openingdate excluded
 
-    # P1.3B: p2_depth2 has 0 PIT violations (excl >= m0); e08_8 raises NotImplementedError per B2
+    # P1.3B: p2_depth2 has 0 PIT violations (excl >= m0); e08_8 requires P1.4 extract_dir when called without it
     p2 = pq.read_table(cohort_dir / "p2_depth2.parquet").to_pydict()
     assert set(P2_28_FEATURES).issubset(set(p2))
     assert p2["cba2_pmts_dpd_1073P_parent_max_max"][p2["case_id"].index(1)] == 5.0
@@ -228,7 +228,7 @@ def test_p1_3a_b_c_end_to_end_pit_strictness_and_vocab(tmp_path: Path) -> None:
 
     con = duckdb.connect()
     try:
-        with pytest.raises(NotImplementedError, match="deferred to P1.4"):
+        with pytest.raises(ValueError, match="requires `extract_dir`"):
             create_profile_feature_view(
                 con,
                 profile_name="e08_8",

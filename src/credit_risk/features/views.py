@@ -8,8 +8,8 @@ from typing import Mapping, Sequence
 import duckdb
 
 from credit_risk.features.builders import compute_pit_policy_hash, compute_tabular_formula_hash
-from credit_risk.features.depth2_e08 import compute_p2_formula_hash
-from credit_risk.features.manifest import compute_file_sha256, verify_cohort_manifest
+from credit_risk.features.depth2_e08 import compute_e08_formula_hash, compute_p2_formula_hash
+from credit_risk.features.manifest import compute_file_sha256, verify_cohort_manifest, verify_extract_manifest
 from credit_risk.features.registry import FeatureProfileSpec, get_feature_profile
 from credit_risk.features.sources import (
     PINNED_AUTHORIZED_COHORT_COUNTS,
@@ -73,18 +73,58 @@ def create_profile_feature_view(
     allowed_splits: Sequence[str] | None = None,
     view_name: str | None = None,
     verify_cohort: bool = True,
+    extract_dir: str | Path | None = None,
     data_lock_path: Path | str | None = "DATA_LOCK.json",
     expected_source_lock_sha256: str | None = None,
     repo_root: Path | None = None,
     verify_lineage_hashes: bool = True,
 ) -> str:
     """Create a label-free DuckDB TEMP VIEW projecting `case_id` and exact Registry columns/dtypes."""
-    if profile_name == "e08_8":
-        raise NotImplementedError("Profile 'e08_8' is deferred to P1.4 per approved Decision B2.")
     profile: FeatureProfileSpec = get_feature_profile(profile_name)
+    resolved_lock = _resolve_lock_hash(data_lock_path, expected_source_lock_sha256, repo_root) if verify_cohort else None
+
+    if profile_name == "e08_8":
+        if extract_dir is None:
+            raise ValueError(
+                "Profile 'e08_8' requires `extract_dir` pointing to a verified P1.4 extract release "
+                "(containing `e08_static.parquet` and `extract_manifest.json`)."
+            )
+        e_dir = Path(extract_dir)
+        if verify_cohort:
+            verify_extract_manifest(
+                e_dir,
+                expected_source_lock_sha256=resolved_lock,
+                expected_split_map_sha256=expected_split_map_sha256,
+                expected_pit_policy_hash=compute_pit_policy_hash() if verify_lineage_hashes else None,
+                expected_e08_formula_hash=compute_e08_formula_hash() if verify_lineage_hashes else None,
+                required_files=("e08_static.parquet",),
+            )
+        e08_path = e_dir / "e08_static.parquet"
+        if not e08_path.is_file():
+            raise FileNotFoundError(f"Required extract file '{e08_path}' missing for profile 'e08_8'.")
+        sm_view = load_authorized_split_map(
+            con,
+            split_map_path,
+            allowed_splits=allowed_splits,
+            view_name=f"_vfv_sm_{profile_name}",
+            expected_sha256=expected_split_map_sha256,
+            expected_cohort_counts=expected_cohort_counts,
+            require_sha256=require_split_map_sha256,
+        )
+        select_cols = ["CAST(sm.case_id AS BIGINT) AS case_id"] + [
+            f'{_sql_cast_for_profile_dtype(f"e08.{col.name}", col.dtype)} AS "{col.name}"'
+            for col in profile.columns
+        ]
+        target_view = view_name or f"v_profile_{profile_name}"
+        con.execute(
+            f"CREATE OR REPLACE TEMP VIEW {target_view} AS "
+            f"SELECT {', '.join(select_cols)} FROM {sm_view} sm "
+            f"LEFT JOIN read_parquet({sql_quote(e08_path)}) e08 ON sm.case_id = e08.case_id"
+        )
+        return target_view
+
     c_dir = Path(cohort_dir)
     if verify_cohort:
-        resolved_lock = _resolve_lock_hash(data_lock_path, expected_source_lock_sha256, repo_root)
         verify_cohort_manifest(
             c_dir,
             expected_source_lock_sha256=resolved_lock,
