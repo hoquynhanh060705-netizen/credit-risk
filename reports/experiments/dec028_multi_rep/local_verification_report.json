@@ -1,0 +1,69 @@
+{
+  "dec_id": "DEC-EXP-028",
+  "test_rows": 0,
+  "all_passed": true,
+  "required_models_ok": true,
+  "missing_models": [],
+  "auc_repro_ok": true,
+  "auc_repro_mismatches": {},
+  "uss_gate_ok": true,
+  "holm_m7_ok": true,
+  "delong_repro_mismatches": {},
+  "holm_repro_mismatches": {},
+  "oof_psi_gate_ok": true,
+  "oof_psi_cap": 0.1,
+  "oof_to_stop_logit_psi_local": {
+    "E27-D": 0.002879,
+    "E28-A": 0.000992,
+    "E28-B": 0.004673,
+    "E28-C": 0.036448,
+    "E28-D": 0.03921,
+    "E28-E": 0.011552
+  },
+  "peak_rss_gb": 1.197,
+  "peak_uss_gb": 1.119,
+  "runtime_sec": 8.78,
+  "parity_checks": {
+    "E28-A": {
+      "passed": true,
+      "max_abs_raw_diff": 1.1102230246251565e-16,
+      "max_abs_cal_diff": 2.220446049250313e-16
+    },
+    "E28-B": {
+      "passed": true,
+      "sample_n": 5000,
+      "max_abs_cal_diff": 3.152870597933344e-08,
+      "abs_auc_diff": 0.0
+    },
+    "E28-C": {
+      "passed": true,
+      "sample_n": 5000,
+      "max_abs_cal_diff": 6.208038139110528e-08,
+      "abs_auc_diff": 0.0
+    },
+    "E28-D": {
+      "passed": true,
+      "sample_n": 5000,
+      "max_abs_cal_diff": 1.402519273219216e-07,
+      "abs_auc_diff": 1.1102230246251565e-16
+    },
+    "E28-E": {
+      "passed": true,
+      "sample_n": 5000,
+      "max_abs_cal_diff": 1.1573378627671715e-07,
+      "abs_auc_diff": 0.0
+    },
+    "E28-F": {
+      "passed": true,
+      "max_abs_cal_diff": 1.1102230246251565e-16,
+      "members": [
+        "E27-D",
+        "E28-A",
+        "E28-B",
+        "E28-C",
+        "E28-D",
+        "E28-E"
+      ]
+    }
+  }
+}

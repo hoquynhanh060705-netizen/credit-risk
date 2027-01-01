@@ -58,7 +58,7 @@ class TabMPreprocessor:
     def transform(self, df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
         if not self.num_cols:
             raise RuntimeError("TabMPreprocessor is not fitted")
-        x_num = df[self.num_cols].to_numpy(dtype=np.float32)  # fresh copy, safe to modify
+        x_num = df[self.num_cols].to_numpy(dtype=np.float32, copy=True)  # fresh copy, safe to modify
         nan = np.isnan(x_num)
         flags = nan[:, [self.num_cols.index(c) for c in self.missing_cols]]
         np.copyto(x_num, np.broadcast_to(self.medians, x_num.shape), where=nan)

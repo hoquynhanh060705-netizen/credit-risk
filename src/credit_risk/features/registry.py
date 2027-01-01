@@ -664,3 +664,128 @@ def get_feature_profile_v2(name: str) -> FeatureProfileSpecV2:
 def list_feature_profiles_v2() -> tuple[str, ...]:
     """Return all registered V2 feature profile names in deterministic order."""
     return tuple(FEATURE_PROFILES_V2.keys())
+
+
+# =====================================================================================================================
+# Multi-Representation Feature Store Profiles (DEC-EXP-028 — Tabular / Sequence / Set / Graph)
+# =====================================================================================================================
+# Strictly additive: P1.2 `FEATURE_PROFILES` & E27 `FEATURE_PROFILES_V2` remain byte-identical.
+
+from credit_risk.features.representation_contracts import (  # noqa: E402
+    ALL_REPRESENTATION_FGS,
+    EREL_V2_RELEASE_ID,
+    REP_CONTRACT_VERSION,
+    RepresentationFeatureGroupSpec,
+    RepresentationType,
+    compute_representation_contract_hash,
+)
+
+
+@dataclass(frozen=True)
+class RepresentationProfileSpecV2:
+    """Versioned, SHA-256-locked multi-representation Feature View linking Feature Store groups to E28 models."""
+
+    profile_name: str
+    model_id: str
+    representation_type: RepresentationType
+    version: str
+    release_id: str
+    tabular_profile: str
+    feature_groups: tuple[str, ...]
+    active_only_track: bool
+    pit_policy_v2_hash: str
+    representation_contract_sha256: str
+    profile_signature_sha256: str
+    description: str
+
+
+def _build_representation_profiles_v2() -> dict[str, RepresentationProfileSpecV2]:
+    pit_hash = compute_pit_policy_v2_hash()
+    rep_hash = compute_representation_contract_hash()
+    fg_names = {fg.name for fg in ALL_REPRESENTATION_FGS}
+    defs = (
+        (
+            "e28_tabular_199",
+            "E28-A/E28-B",
+            RepresentationType.TABULAR,
+            "e27_d_199",
+            (),
+            "Tabular 199 E27-D matrix (Algorithm-level: LR & TabM-mini+PLE vs frozen E27-D LGBM)",
+        ),
+        (
+            "e28_sequence_dual",
+            "E28-C",
+            RepresentationType.SEQUENCE,
+            "e27_d_199",
+            ("seq_applprev_pit_v2", "seq_cba2_active_monthly_pit_v2", "rep_case_meta_pit_v2"),
+            "Dual-Stream Sequence View (applprev < T0+14d + Bureau A Active monthly < M0 + case_anchor)",
+        ),
+        (
+            "e28_set_contracts_active",
+            "E28-D",
+            RepresentationType.SET,
+            "e27_d_199",
+            ("set_bureau_contracts_active_pit_v2", "rep_case_meta_pit_v2"),
+            "Permutation-Invariant Active Bureau Contract Set View (0 Closed RES-G3 + case_anchor)",
+        ),
+        (
+            "e28_graph_hetero_2hop",
+            "E28-E",
+            RepresentationType.GRAPH,
+            "e27_d_199",
+            (
+                "seq_applprev_pit_v2",
+                "set_bureau_contracts_active_pit_v2",
+                "graph_payment_months_active_pit_v2",
+                "rep_case_meta_pit_v2",
+            ),
+            "Hierarchical 2-Hop Case-Centric Ego-Graph View (PaymentMonth -> BureauContract <-> Case <-> PrevApp)",
+        ),
+    )
+    out: dict[str, RepresentationProfileSpecV2] = {}
+    for pname, mid, rtype, tab_p, fgs, desc in defs:
+        missing = [g for g in fgs if g not in fg_names]
+        if missing:
+            raise ValueError(f"Representation profile '{pname}' references unknown feature groups: {missing}")
+        sig_payload = {
+            "profile_name": pname,
+            "model_id": mid,
+            "representation_type": rtype.value,
+            "version": REP_CONTRACT_VERSION,
+            "release_id": EREL_V2_RELEASE_ID,
+            "tabular_profile": tab_p,
+            "feature_groups": list(fgs),
+            "pit_policy_v2_hash": pit_hash,
+            "representation_contract_sha256": rep_hash,
+        }
+        sig = hashlib.sha256(json.dumps(sig_payload, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+        out[pname] = RepresentationProfileSpecV2(
+            profile_name=pname,
+            model_id=mid,
+            representation_type=rtype,
+            version=REP_CONTRACT_VERSION,
+            release_id=EREL_V2_RELEASE_ID,
+            tabular_profile=tab_p,
+            feature_groups=fgs,
+            active_only_track=True,
+            pit_policy_v2_hash=pit_hash,
+            representation_contract_sha256=rep_hash,
+            profile_signature_sha256=sig,
+            description=desc,
+        )
+    return out
+
+
+REPRESENTATION_PROFILES_V2: dict[str, RepresentationProfileSpecV2] = _build_representation_profiles_v2()
+
+
+def get_representation_profile_v2(name: str) -> RepresentationProfileSpecV2:
+    """Return an immutable RepresentationProfileSpecV2 by canonical name (`e28_*`)."""
+    if name not in REPRESENTATION_PROFILES_V2:
+        raise KeyError(f"Unknown E28 representation profile '{name}'. Available: {sorted(REPRESENTATION_PROFILES_V2)}")
+    return REPRESENTATION_PROFILES_V2[name]
+
+
+def list_representation_profiles_v2() -> tuple[str, ...]:
+    """Return all registered E28 representation profile names in deterministic order."""
+    return tuple(REPRESENTATION_PROFILES_V2.keys())
