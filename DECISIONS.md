@@ -727,3 +727,75 @@ Use ID, date, problem, alternatives, choice, reason, consequences/limits, status
 - [V2 readiness](V2_READINESS_ASSESSMENT.md) and [remediation](V2_CODEX_REMEDIATION_LOG.md): all 40 implementation gates BLOCKED; not an accepted new feature architecture.
 - [D01-D08 synthesis](D01_D08_RESEARCH_SYNTHESIS.md) routes domain evidence; native decisions and issue registers under `reports/business_domain_research/` remain authoritative within their stated scope. Independent closure is pending.
 - [Multi-agent contracts](docs/multi_agent_governance.md): Phase A governance; runtime controls NOT_VERIFIED, Phases B/C NOT_STARTED.
+
+## DEC-TASK05-001 - Model Selection & Phase 3.1 Serving Readiness Assessment
+
+- Date: 2026-12-30; task: TASK-05 + PHASE3-1-SERVING-READINESS (`scripts/p3_1_serving_readiness_assessment.py`, [report](reports/experiments/phase3_serving_readiness/report.md), [summary](reports/experiments/phase3_serving_readiness/summary.json)).
+- Problem: Objectively separate Research Model vs Application Model across all historical and Batch FTI candidates after Phase 2 P1–P2 acceptance (`cde9852`), and evaluate readiness to replace `WEB_PROTO_B_PLATT` (`130` features) with `lgbm_106_comp106_v1` (`106` features).
+- Methodology & Classification Clarifications:
+  - Strict separation of **algorithm-level comparisons** on identical `comp_106` matrix (`lr_106` `0.728777` vs `lgbm_106` `0.765428` vs `tabm_106` `0.768674` vs `blend_106` `0.770554`) from **pipeline-level comparisons** across differing feature sets/regimes (`V5 134`, `WEB_PROTO_B_PLATT 130`, `D126 126`, `lgbm_124 124`, `lgbm_106 106`, `Comp106+D2+E08`).
+  - **D126 reclassification:** Verified `models/challenger_v5/gold_pit1/{C125,D126,E108}/feature_list.json` contain `0` `TAX5` features (`TAX5` already removed under `HARD_BLOCKED`). `D126` differs from `comp_106` by `20` columns (`UNRESOLVED18 + housing_type + ratio_annuity_to_monthly_income`), not `TAX5`.
+  - **`comp_106` is NOT PIT-clean:** `pit_certification: NONE`, `Production Eligible: NONE`, `promotion: NONE` (missing provider availability timestamps, missing reject inference, shared `TRAIN_STOP` for ES+Platt, and `95.9%` VALIDATION Bureau A `refreshdate >= date_decision` per `DEC-EXP-024`).
+- Choice (`PROPOSED` roles):
+  - **Application Candidate:** `lgbm_106_comp106_v1` (`ModelBundle`, 0 `.pkl`, `05_artifacts/mlflow_p2`, `PRED_20261229_lgbm106_comp106`, `0` `CONFIRMED4`/`TAX5`/`UNRESOLVED18`, TreeSHAP `1.732e-14`, Batch USS `1.772 GB`).
+  - **Current Serving Baseline:** `WEB_PROTO_B_PLATT` (retained unchanged until Phase 3.2 decision).
+  - **Research Champion (`Comp106`):** `blend_106` (strongest algorithm-level metric on `Comp106`, excluded from serving due to missing local weights, no native TreeSHAP, higher PSI `0.0105`).
+  - **Conditional Research Frontier:** `Comp106 + D2 + E08` (`DEC-EXP-024/025`, blocked from Application by `refreshdate >= T0` sensitivity and GNN explainability limits).
+  - **Reference Baselines:** `lr_106`, `lgbm_38`.
+- Phase 3.1 Verification Summary (`VALIDATION`, `n=226,794`, `test_rows=0`, Peak RSS `0.983 GB` / USS `0.931 GB`):
+  - Excluded `bureau_total_debt` and `ratio_total_debt_to_annual_income` verified absent in `comp_106`; `pit_applprev_applications_30d` lacks Vietnamese label in `FEATURE_METADATA_W4` and maps to `OTHER_CREDIT_SIGNALS` (`27` features).
+  - Offline What-If (`n=226,793` eligible, `unchanged` bundle parity `0.0`): non-monotone PD increases (`loan -10%`: `37.164%`, `max +0.120956`, `1,632` harmful action flips; `loan -30%`: `30.867%`, `max +0.165660`, `2,489` harmful flips; `income +10%`: `47.748%`, `1,509` harmful flips; `income +50%`: `44.607%`, `max +0.140869`, `2,843` harmful flips).
+  - Coverage/BadRate & 5-Seed Stability: `lgbm_106` approves `59.45%` (`<3%`) at `1.6228%` BadRate vs `tabm_106` (`56.37%` / `1.5246%`) and `WEB_PROTO_B_PLATT` (`63.43%` / `1.7092%`); `27.94%` of `lgbm_106` VALIDATION cases cluster in `[0.02, 0.04)`. Only seed-42 parquet of `lgbm_106` exists locally (`tier_flip=17.21%`, `action_flip=12.12%` in `results.json`); full 5-seed saved parquets (`D126`, `V5-134`) confirm `0.0000%` direct `APPROVE<->DECLINE` jumps across 10 seed pairs.
+- Consequences/limits: No API/frontend/serving/model/MLflow/TEST modifications performed. Phase 3.2 (Option A keep baseline vs Option B migrate after What-If/monotonicity & API/UI remediation) awaits Human decision.
+- Status: **PROPOSED** (TASK 05 role assignment awaiting Human approval; Phase 3.1 Serving Readiness Assessment COMPLETED).
+
+## DEC-EXP-026 - Business Feature Engineering V2 & Monotonicity Ablation (M0–M5 Core + M3B Research Extension)
+
+- Date: 2026-12-30; task: BUSINESS-V2-MONOTONICITY-ABLATION (`docs/plans/plan_business_v2_monotonicity_ablation.md`).
+- Problem: Phase 3.1 and `M0-CF` read-only (`reports/experiments/phase3_business_v2_plan/audit_and_m0cf.json`) proved that `lgbm_106_comp106_v1` exhibits `30.87%–48.37%` What-If monotonicity violations (`1,509–3,007` adverse action flips) that offline counterfactual fixes and `W-IN-DOMAIN` filtering alone cannot eliminate, while `Comp106` omits high-signal business features across loan structure, repayment capacity, internal delinquency/credit-seeking, employment tenure, and dynamic Bureau Depth-2 history. Phase 3.2 Serving Migration is paused pending this controlled ablation.
+- Choice (APPROVED WITH AMENDMENTS by Human on 2026-12-30):
+  - **D-V2-01 (Split Tier 1 vs Tier 2):** Separate Tier 1 Non-Bureau Business ADD (`7` features) from Tier 2 Bureau Depth-2 ADD (`3` features). Tier 2 is strictly a **Research Extension** retaining `SNAPSHOT_AFTER_T0_OBSERVED` (`UNVERIFIED`); never label it `Lag-Verified` or `PIT-clean`. Exclude Tier 3 Bureau D1 snapshot fields and `other_1` (`0` rows in `TRAIN_FIT`/`TRAIN_STOP`).
+  - **D-V2-02 (6 New LightGBM Fits on Kaggle CPU, seed 42, DEC-EXP-023 protocol):**
+    - `M0`: `Comp106` frozen baseline (`106` features, NO refit, reuse `lgbm_106_comp106_v1`).
+    - `M0-CF`: reuse read-only offline counterfactual evaluation (`audit_and_m0cf.json`).
+    - `M1`: `90` features (`Comp106 - 16 REMOVE`).
+    - `M2`: `90` features (`M1 + 9 REVISE`: `main_monthly_income < 1,000 -> NULL` for `DSR`/`CTI`, strict 4-date post-T0 masking on `7` `applprev_1` `currdebt`/`actualdpd` columns).
+    - `M3A`: `97` features (`M2 + 7 Tier 1 Business ADD`).
+    - `M3B`: `100` features (`M3A + 3 Tier 2 Bureau Research Extension ADD`).
+    - `M4`: `106` features (`Comp106 + monotone constraints`).
+    - `M5`: `97` features (`M3A + monotone constraints`).
+  - **D-V2-03 (`M6` TabM & `M7` Blend):** Prepare disabled-by-default hooks/code in the Kaggle notebook; **NOT_AUTHORIZED to run** until LightGBM ablation results are verified and Human grants follow-up approval.
+- **Pre-build Verification Findings (2026-12-30, `test_rows = 0`):**
+  - `pmtnum_254L`: `0` hits in `R_P0_02_AUDIT_REPORT.md`, `0` rows `<= 0` across all 3 splits.
+  - `applprev_1`: strict 4-date post-T0 masking (`approvaldate_319D >= T0`, `dateactivated_425D >= T0`, `dtlastpmt_581D >= T0`, `dtlastpmtallstes_3545839D >= T0`) + excluding unverified `K` closures applied to `currdebt_94A`, `actualdpd_943P`, `maxdpdtolerance_577P`, and `status_219L` (for `decline_rate`); PIT status stays `RECONSTRUCTED_EVENT_LT_T0` / `UNVERIFIED`, never upgraded to `PIT_VERIFIED`.
+  - `income < 1,000` NULL-transition crossings across `TRAIN_FIT` / `TRAIN_STOP` / `VALIDATION`: `0` cases cross `1,000` under `+10%` or `+50%` (max anomalous income `< 1,000` is `608`); `0%` violation remains an empirical AC to verify on both `W-FULL` and `W-IN-DOMAIN`, not an unverified assumption.
+- **Authority granted:** Step A (Local): implement V2 feature module & tests, materialize non-TEST union dataset reusing `FREL_20261229_p1_3` / `EREL_20261229_p1_4` (immutable), build contracts/manifests/repo package/Kaggle notebook, run unit & synthetic smoke tests; Step B (Kaggle executed by Human, verified locally): train exactly the 6 LightGBM configs (`M1`, `M2`, `M3A`, `M3B`, `M4`, `M5`) + 6 Platt calibrators, export pickle-free artifacts for local parity/SHAP/RAM/What-If verification.
+- **Explicit Prohibitions:** NO TEST/Lockbox access (`test_rows = 0`); NO mutation of `02_silver`, `FREL_20261229_p1_3`, `EREL_20261229_p1_4`, `05_artifacts/mlflow*`, `models/bundles/lgbm_106_comp106_v1`, `src/credit_risk/api/`, or frontend; NO model promotion (`promotion: NONE`), NO Phase 3.2 serving migration (`serving_change: NONE`), `pit_certification: NONE`, label `POST-LOCKBOX EXPLORATORY`.
+- Status: **ACCEPTED WITH AMENDMENTS** (Human approved on 2026-12-30; Step A Local COMPLETED, Step B Kaggle PENDING_EXECUTION, D-V2-03 M6/M7 NOT_STARTED).
+
+## DEC-PIT-001 - PIT Policy V2 & Lean Batch FTI Feature Store Refinement
+
+- Date: 2027-01-01; task: PIT-V2-FEATURE-STORE-REFINEMENT (`PIT_V2_FEATURE_STORE_DESIGN_AND_EXP027_PLAN.md`).
+- Problem: Legacy PIT Policy V1 hardcoded `date_offset = 0` on Home Credit 2024 `D`-suffix dates (which forensic `TRAIN_FIT` Holiday Litmus tests proved are shifted `+14d` relative to `base.date_decision`, except month-truncated `birth_259D`/`dateofbirth_337D`), conflated `CONTRACT_REFERENCE` / `EVENT_TIME` / `SNAPSHOT_METADATA` / `AVAILABILITY_TIME`, mixed PIT eligibility with DQ and temporal drift, and duplicated What-If ratio logic across 3 codepaths (SQL, `business_v2.py`, `api/service.py`).
+- Choice (ACCEPTED WITH CONDITIONS by Human on 2027-01-01 — `D-ARCH-01..03`):
+  - **PIT Policy V2 (`pit_policy.py` backward-compatible extension):** Keep P1.2 `SOURCE_PIT_POLICIES` and `compute_pit_policy_hash()` byte-immutable; add 4-class `DateColumnRole`, per-column verified `ColumnDateOffset` (`+14d` ONLY on evidenced columns, `0d` mandatory on `birth_259D`/`dateofbirth_337D` with explicit future-DOB guard `< t0_date`, `< M0` on Depth-2), synchronized SQL helpers (`shifted_t0_expr`, `event_lt_t0_eff_sql`, `days_since_t0_eff_sql`, `window_days_t0_eff_sql`, `dob_safe_age_years_sql`), and `DynamicSnapshotControl` strictly orthogonal to `offset_days` (S1 `PROVIDER_BACKED` vs S2 `UNRESOLVED_NO_LEDGER` Research-Only vs S3 `HARD_BLOCKED`/`REGIME_BREAK`).
+  - **3 Orthogonal Gates (`registry.py` V2 extension):** Separate `Gate 1 (PIT)`, `Gate 2 (DQ)`, `Gate 3 (Drift)` while preserving P1.2 `list_feature_profiles()`.
+  - **Zero-Skew Shared ODT (`src/credit_risk/features/on_demand.py`):** Single mixed-mode Python/NumPy source of truth for all 6 What-If ODTs (`implied_repay_multiple`, `debt_service_ratio`, `credit_to_income_ratio`, `net_income_after_req_annuity`, `ratio_internal_total_debt_to_income_t0d`, `total_monthly_obligations_to_income_t0d`), explicit 3-layer separation (`Model Inputs`, `Inference Helper Columns`, `Business Display Fields`), `feature_group_stats.json` (`TRAIN_FIT` only), append-only log schema, and 6-hash `ModelBundle.preprocessing`. Keep DuckDB + Parquet; reject Feast/Redis/KServe/Kafka/Iceberg.
+- Consequences/limits: `pit_certification: NONE` (`I1` — 0/17 tables have `availability_time`); `HARD_BLOCKED` (`CONFIRMED4`, `TAX5`, `other_1`) preserved; `api/` and historical releases remain immutable.
+- Status: **ACCEPTED WITH CONDITIONS** (Human approved `D-ARCH-01..03` on 2027-01-01; Stage 0–2 Local authorized).
+
+## DEC-EXP-027 - PIT Policy V2 Extended Feature Recovery Ablation (`E27-A/B0/B/C/D/D-RES`)
+
+- Date: 2027-01-01; task: DEC-EXP-027-STAGE0-2-LOCAL (`PIT_V2_FEATURE_STORE_DESIGN_AND_EXP027_PLAN.md`).
+- Problem: Quantify the exact discrimination, calibration, decision-quality, stability, and What-If monotonicity trade-offs across 6 nested PIT V2 profiles (`E27-A 49` `< E27-B0 68 == E27-B 68` `< E27-C 75` `< E27-D 199` `< E27-D-RES 253`) without O4 SQL masking, closed-slot contamination, or training-serving ODT skew.
+- Choice (ACCEPTED FOR STAGE 0–2 LOCAL ONLY by Human on 2027-01-01 — `D-ARCH-02`, `D-ARCH-04`, `D-ARCH-05`):
+  - **Locked 6-profile Feature Contract (`E27-v2.0`):** `E27-A (49, offset=0d, 6/6 mono)`, `E27-B0 (68, offset=0d, 6/6 mono)`, `E27-B (68, offset=+14d, 6/6 mono)`, `E27-C (75, +7 pure Active cba2 < M0, 6/6 mono)`, `E27-D (199 = 193 MIT + 6 ODT, 186 float32 + 13 category, 8/8 mono, Application)`, `E27-D-RES (253 = 199 + 54 Research-Only, 8/8 mono)`.
+  - **`D-ARCH-04`:** Retain `p1_empl_tenure_t0d` (`PSI_h1_h2 = 0.1384`) in `E27-D (199)` with mandatory `AC-10` `VALIDATION` drift audit (`<= 0.25`).
+  - **Authority granted (`D-ARCH-05` — Stage 0–2 LOCAL ONLY):** Update governance docs, implement PIT V2 / ODT / Contract / Registry / Builder / Verifier / Kaggle runner & notebook + unit tests, materialize non-TEST union dataset package (`data/kaggle_packages/dec_exp_027_pit_v2/`, `test_rows = 0`), run local checks (`fast_check`, `pytest`, `fast_verify --scope gold`), and stop for Claude Code independent review.
+  - **Explicit Prohibitions:** NO model training in this phase (`Stage 3` Kaggle awaits review & Human run), NO TEST/Lockbox access, NO mutation of `02_silver`, `FREL_20261229_p1_3`, `EREL_20261229_p1_4`, `05_artifacts/mlflow*`, `models/bundles/lgbm_106_comp106_v1`, `src/credit_risk/api/`, `frontend/`, or `business_v2.py`; `promotion: NONE`, `serving_change: NONE`, `pit_certification: NONE`, `POST-LOCKBOX EXPLORATORY`.
+- **Round 1 Independent Review (`docs/REVIEW_LOG.md#R56`, Claude Code `APPROVED WITH NOTES`, 0 BLOCKER, 4 MAJOR) & Human Closure (`R1 + R2-A + R3 + R4-A`, 2027-01-01):**
+  - `R1`: Wired `ac10_gate_ok` directly into `all_passed` in `scripts/exp027_verify_kaggle_outputs.py` (mandatory drift gate).
+  - `R2-A`: Preserved pre-registered Holm-Bonferroni family `m = 6` in `kaggle_exp027_pit_v2_ablation.py` by assigning conservative `p_value = 1.0` (`MISSING_REF_CONSERVATIVE_P1`) when `--m5-ref-preds` is absent.
+  - `R3`: Added offset-sensitive `profile_signature_sha256` to `FeatureProfileSpecV2` (`registry.py`) and verified both `date_offset_days` and `profile_signature_sha256` in `exp027_verify_kaggle_outputs.py` (distinguishing `E27-B` from `E27-B0`).
+  - `R4-A`: Verified across all `1,297,556` non-TEST rows that `0` rows exceed `T0 + 14d` on `static_cb_0.responsedate_1012D` (`0/720,000`), `cba1.refreshdate_3813885D` (`0/9,320,689`), `cba1.lastupdate_388D` (`0/5,178,044`), and `cbb1.lastupdate_260D` (`0/61,409`). Explicitly scoped `E27-B0` as an **event-time `offset=0d` sensitivity control on the 39 date-sensitive columns** (`applprev_1`, `person_1`, `cba1`), intentionally leaving `static_cb_0` unmasked because `99.73%` of rows have `responsedate_1012D in (T0, T0+14d]`. Refreshed `credit_risk_src.zip`, runner, `feature_contract_v2.json`, and `dataset_manifest.json` (`12/12` SHA-256, `144/144` zip exact parity) without re-materializing parquets.
+- Status: **ACCEPTED (Stage 0–2 LOCAL COMPLETED & R56 REMEDIATED; READY FOR STAGE 3 KAGGLE UPLOAD & EXECUTION)**. Handoff: `docs/handoffs/DEC_EXP_027_STAGE0_2_CLAUDE_CODE_REVIEW_HANDOFF.md`.

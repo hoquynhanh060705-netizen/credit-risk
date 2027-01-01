@@ -539,5 +539,128 @@ def get_feature_profile(name: str) -> FeatureProfileSpec:
 
 
 def list_feature_profiles() -> tuple[str, ...]:
-    """Return all registered feature profile names in deterministic order."""
+    """Return all registered P1.2 feature profile names in deterministic order."""
     return tuple(FEATURE_PROFILES.keys())
+
+
+# =====================================================================================================================
+# Feature Registry V2 (DEC-PIT-001 / DEC-EXP-027) — 3-Gate Profiles (`e27_a_49` .. `e27_d_res_253`)
+# =====================================================================================================================
+# Strictly additive: P1.2 `FEATURE_PROFILES` & `list_feature_profiles()` remain byte-identical.
+
+from credit_risk.features.on_demand import compute_odt_formula_hash  # noqa: E402
+from credit_risk.features.pit_policy import compute_pit_policy_v2_hash  # noqa: E402
+from credit_risk.features.pit_v2_contract import (  # noqa: E402
+    CONTRACT_V2_VERSION,
+    CONTRACTS_V2_BY_NAME,
+    FeatureContractV2,
+    get_e27_model_specs,
+    get_e27_monotone_constraints,
+)
+
+
+@dataclass(frozen=True)
+class FeatureProfileSpecV2:
+    """Versioned, SHA-256-locked Feature Profile V2 with 3 orthogonal gates & tight ODT/PIT hash coupling."""
+
+    profile_name: str
+    config_id: str
+    version: str
+    track: str  # APPLICATION | RESEARCH
+    date_offset_days: int
+    description: str
+    columns: tuple[FeatureContractV2, ...]
+    monotone_constraints: tuple[int, ...]
+    columns_sha256: str
+    lineage_sha256: str
+    monotone_constraints_sha256: str
+    profile_signature_sha256: str
+    pit_policy_v2_hash: str
+    odt_formula_hash: str
+
+    @property
+    def column_names(self) -> tuple[str, ...]:
+        return tuple(c.name for c in self.columns)
+
+    @property
+    def dtypes_by_name(self) -> dict[str, str]:
+        return {c.name: c.dtype for c in self.columns}
+
+
+def _compute_v2_columns_sha256(columns: Sequence[FeatureContractV2]) -> str:
+    payload = [[c.name, c.dtype] for c in columns]
+    return hashlib.sha256(json.dumps(payload, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _compute_v2_lineage_sha256(columns: Sequence[FeatureContractV2]) -> str:
+    payload = [
+        {
+            "name": c.name,
+            "dtype": c.dtype,
+            "group": c.group,
+            "pillar": c.pillar,
+            "transform_class": c.transform_class.value,
+            "source_columns": list(c.source_columns),
+            "derived_from": list(c.derived_from),
+            "pit_tier": c.pit_tier.value,
+            "dq_status": c.dq_status.value,
+            "drift_status": c.drift_status.value,
+            "monotone_sign": c.monotone_sign,
+            "snapshot_scope": c.snapshot_scope,
+        }
+        for c in columns
+    ]
+    return hashlib.sha256(json.dumps(payload, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _build_registry_v2() -> dict[str, FeatureProfileSpecV2]:
+    pit_v2_hash = compute_pit_policy_v2_hash()
+    odt_hash = compute_odt_formula_hash()
+    specs = get_e27_model_specs()
+    out: dict[str, FeatureProfileSpecV2] = {}
+    for cfg_id, spec in specs.items():
+        pname = str(spec["profile_name"])
+        cols = tuple(CONTRACTS_V2_BY_NAME[n] for n in spec["features"])
+        mono = tuple(get_e27_monotone_constraints(spec["features"]))
+        cols_sha = _compute_v2_columns_sha256(cols)
+        mono_sha = hashlib.sha256(json.dumps(list(mono), separators=(",", ":")).encode("utf-8")).hexdigest()
+        sig_payload = {
+            "profile_name": pname,
+            "version": CONTRACT_V2_VERSION,
+            "date_offset_days": int(spec["date_offset_days"]),
+            "columns_sha256": cols_sha,
+            "monotone_constraints_sha256": mono_sha,
+        }
+        profile_sig_sha = hashlib.sha256(json.dumps(sig_payload, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+        out[pname] = FeatureProfileSpecV2(
+            profile_name=pname,
+            config_id=cfg_id,
+            version=CONTRACT_V2_VERSION,
+            track=str(spec["track"]),
+            date_offset_days=int(spec["date_offset_days"]),
+            description=f"{cfg_id} ({spec['title']}, {len(cols)} features, offset={spec['date_offset_days']}d)",
+            columns=cols,
+            monotone_constraints=mono,
+            columns_sha256=cols_sha,
+            lineage_sha256=_compute_v2_lineage_sha256(cols),
+            monotone_constraints_sha256=mono_sha,
+            profile_signature_sha256=profile_sig_sha,
+            pit_policy_v2_hash=pit_v2_hash,
+            odt_formula_hash=odt_hash,
+        )
+    return out
+
+
+FEATURE_PROFILES_V2: dict[str, FeatureProfileSpecV2] = _build_registry_v2()
+
+
+def get_feature_profile_v2(name: str) -> FeatureProfileSpecV2:
+    """Return an immutable FeatureProfileSpecV2 by canonical V2 profile name (`e27_*`)."""
+    if name not in FEATURE_PROFILES_V2:
+        raise KeyError(f"Unknown V2 feature profile '{name}'. Available: {sorted(FEATURE_PROFILES_V2)}")
+    return FEATURE_PROFILES_V2[name]
+
+
+def list_feature_profiles_v2() -> tuple[str, ...]:
+    """Return all registered V2 feature profile names in deterministic order."""
+    return tuple(FEATURE_PROFILES_V2.keys())
